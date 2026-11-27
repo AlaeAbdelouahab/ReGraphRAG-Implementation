@@ -1,0 +1,1252 @@
+[
+  {
+    "source": "icmp",
+    "target": "error_and_control_messages",
+    "relation": "sends",
+    "source_ids": [
+      "d2"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "icmp",
+    "target": "network_layer",
+    "relation": "concerns",
+    "source_ids": [
+      "d2"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "icmp",
+    "target": "ipv4",
+    "relation": "is_implemented_in",
+    "source_ids": [
+      "d2"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "icmp",
+    "target": "ipv6",
+    "relation": "is_implemented_in",
+    "source_ids": [
+      "d2"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "netlink_sockets",
+    "target": "userspace",
+    "relation": "provide_communication_between",
+    "source_ids": [
+      "d2"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "netlink_sockets",
+    "target": "kernel",
+    "relation": "provide_communication_between",
+    "source_ids": [
+      "d2"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "netlink_sockets",
+    "target": "networking_subsystem",
+    "relation": "are_used_by",
+    "source_ids": [
+      "d2"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "generic_netlink_sockets",
+    "target": "netlink_sockets",
+    "relation": "are_advanced_form_of",
+    "source_ids": [
+      "d2"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "arp",
+    "target": "ipv4",
+    "relation": "is_used_in",
+    "source_ids": [
+      "d3"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ndisc",
+    "target": "ipv6",
+    "relation": "is_used_in",
+    "source_ids": [
+      "d3"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "dad",
+    "target": "ipv6",
+    "relation": "is_mechanism_of",
+    "source_ids": [
+      "d3"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ike_protocol",
+    "target": "userspace",
+    "relation": "is_implemented_in",
+    "source_ids": [
+      "d3"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "xfrm_framework",
+    "target": "ipsec",
+    "relation": "is_basis_of",
+    "source_ids": [
+      "d3"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "udp",
+    "target": "layer_4_protocol",
+    "relation": "is_a",
+    "source_ids": [
+      "d3"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "tcp",
+    "target": "layer_4_protocol",
+    "relation": "is_a",
+    "source_ids": [
+      "d3"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "sctp",
+    "target": "layer_4_protocol",
+    "relation": "is_a",
+    "source_ids": [
+      "d3"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "dccp",
+    "target": "layer_4_protocol",
+    "relation": "is_a",
+    "source_ids": [
+      "d3"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "generic_segmentation_offload",
+    "target": "large_packet",
+    "relation": "splits",
+    "source_ids": [
+      "d4"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "checksum",
+    "target": "packet_integrity",
+    "relation": "verifies",
+    "source_ids": [
+      "d4"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "openwrt",
+    "target": "wrt54gl_linksys_router",
+    "relation": "runs_on",
+    "source_ids": [
+      "d4"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "wrt54gl_linksys_router",
+    "target": "linux",
+    "relation": "runs",
+    "source_ids": [
+      "d4"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "android",
+    "target": "linux",
+    "relation": "is_based_on",
+    "source_ids": [
+      "d4"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "routing_subsystem",
+    "target": "packet",
+    "relation": "performs_lookup_for",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "routing_lookup",
+    "target": "forwarding_decision",
+    "relation": "determines",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "routing_lookup",
+    "target": "outgoing_interface",
+    "relation": "determines",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "nf_hook",
+    "target": "netfilter_hook_callback",
+    "relation": "invokes",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "nf_register_hook",
+    "target": "netfilter_hook_callback",
+    "relation": "registers",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "nf_inet_pre_routing",
+    "target": "routing_lookup",
+    "relation": "occurs_before",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "nf_drop",
+    "target": "packet_discard",
+    "relation": "causes",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "nf_accept",
+    "target": "continued_packet_traversal",
+    "relation": "allows",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "netfilter_subsystem",
+    "target": "iptables",
+    "relation": "is_infrastructure_for",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ipsec",
+    "target": "network_layer_security",
+    "relation": "provides",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ipsec",
+    "target": "esp",
+    "relation": "uses",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ipsec",
+    "target": "ah",
+    "relation": "uses",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ipsec",
+    "target": "transport_mode",
+    "relation": "has_mode",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ipsec",
+    "target": "tunnel_mode",
+    "relation": "has_mode",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ttl",
+    "target": "forwarding_device",
+    "relation": "is_decremented_in",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ttl",
+    "target": "icmpv4_time_exceeded_message",
+    "relation": "when_zero_triggers",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "hop_limit",
+    "target": "ttl",
+    "relation": "is_IPv6_equivalent_of",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "igmp",
+    "target": "ipv4_multicast_membership",
+    "relation": "handles",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "multicast_routing",
+    "target": "userspace_multicast_routing_daemon",
+    "relation": "requires",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "pimd",
+    "target": "userspace_multicast_routing_daemon",
+    "relation": "is_a",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "mrouted",
+    "target": "userspace_multicast_routing_daemon",
+    "relation": "is_a",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "sk_buff",
+    "target": "packet",
+    "relation": "represents",
+    "source_ids": [
+      "d6"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "netdev_alloc_skb",
+    "target": "sk_buff",
+    "relation": "allocates",
+    "source_ids": [
+      "d6"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "kfree_skb",
+    "target": "packet",
+    "relation": "discards",
+    "source_ids": [
+      "d6"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "eth_type_trans",
+    "target": "pkt_type",
+    "relation": "sets",
+    "source_ids": [
+      "d6"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "eth_type_trans",
+    "target": "protocol_field",
+    "relation": "sets",
+    "source_ids": [
+      "d6"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "eth_type_trans",
+    "target": "skb_data_pointer",
+    "relation": "advances",
+    "source_ids": [
+      "d6"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "skb_transport_header",
+    "target": "l4_header",
+    "relation": "fetches",
+    "source_ids": [
+      "d6"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "skb_network_header",
+    "target": "l3_header",
+    "relation": "fetches",
+    "source_ids": [
+      "d6"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "skb_mac_header",
+    "target": "l2_header",
+    "relation": "fetches",
+    "source_ids": [
+      "d6"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ethernet_header",
+    "target": "14_bytes",
+    "relation": "has_size",
+    "source_ids": [
+      "d6"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ipv4_header",
+    "target": "20_to_60_bytes",
+    "relation": "has_size",
+    "source_ids": [
+      "d6"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ip_options",
+    "target": "ipv4_header",
+    "relation": "expand",
+    "source_ids": [
+      "d6"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "udpv4_header",
+    "target": "8_bytes",
+    "relation": "has_size",
+    "source_ids": [
+      "d6"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "network_device_mtu",
+    "target": "fragmentation",
+    "relation": "may_require",
+    "source_ids": [
+      "d7"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ip_rcv",
+    "target": "ipv4_packet",
+    "relation": "handles",
+    "source_ids": [
+      "d7"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ipv6_rcv",
+    "target": "ipv6_packet",
+    "relation": "handles",
+    "source_ids": [
+      "d7"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ip_rcv",
+    "target": "sanity_checks",
+    "relation": "performs",
+    "source_ids": [
+      "d7"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ip_rcv",
+    "target": "nf_inet_pre_routing",
+    "relation": "passes_packet_to",
+    "source_ids": [
+      "d7"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ip_rcv_finish",
+    "target": "routing_lookup",
+    "relation": "performs",
+    "source_ids": [
+      "d7"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "routing_lookup",
+    "target": "dst_entry",
+    "relation": "builds",
+    "source_ids": [
+      "d7"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ipv4_address",
+    "target": "32_bit",
+    "relation": "has_size",
+    "source_ids": [
+      "d7"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ipv6_address",
+    "target": "128_bit",
+    "relation": "has_size",
+    "source_ids": [
+      "d7"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ipv6_header",
+    "target": "40_bytes_fixed",
+    "relation": "has_size",
+    "source_ids": [
+      "d7"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ipv6",
+    "target": "extension_headers",
+    "relation": "uses",
+    "source_ids": [
+      "d7"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "icmp",
+    "target": "neighbour_discovery",
+    "relation": "is_used_for",
+    "source_ids": [
+      "d7"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "icmp",
+    "target": "mld",
+    "relation": "is_used_for",
+    "source_ids": [
+      "d7"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "sctp",
+    "target": "lte",
+    "relation": "is_used_with",
+    "source_ids": [
+      "d7"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "layer_4_sockets",
+    "target": "locally_generated_packets",
+    "relation": "create",
+    "source_ids": [
+      "d8"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "struct_socket",
+    "target": "userspace",
+    "relation": "provides_interface_to",
+    "source_ids": [
+      "d8"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "struct_sock",
+    "target": "network_layer",
+    "relation": "provides_interface_to",
+    "source_ids": [
+      "d8"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "mac_address",
+    "target": "layer_2_network_interface",
+    "relation": "identifies",
+    "source_ids": [
+      "d8"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "neighbouring_subsystem",
+    "target": "mac_address",
+    "relation": "finds",
+    "source_ids": [
+      "d8"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "arp",
+    "target": "broadcast_requests",
+    "relation": "relies_on",
+    "source_ids": [
+      "d8"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ndisc",
+    "target": "icmpv6_requests",
+    "relation": "relies_on",
+    "source_ids": [
+      "d8"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "icmpv6_requests",
+    "target": "multicast_packets",
+    "relation": "are",
+    "source_ids": [
+      "d8"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "networking_subsystem",
+    "target": "netlink_sockets",
+    "relation": "uses",
+    "source_ids": [
+      "d8"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "netlink_sockets",
+    "target": "routes",
+    "relation": "manage",
+    "source_ids": [
+      "d8"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "iproute2",
+    "target": "netlink_sockets",
+    "relation": "is_based_on",
+    "source_ids": [
+      "d8"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "hwmp",
+    "target": "mesh_networking",
+    "relation": "is_used_by",
+    "source_ids": [
+      "d8"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "hwmp",
+    "target": "layer_2",
+    "relation": "works_at",
+    "source_ids": [
+      "d8"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "mac80211",
+    "target": "wireless_device_drivers",
+    "relation": "is_used_by",
+    "source_ids": [
+      "d8"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "routing_subsystem",
+    "target": "routing_lookup",
+    "relation": "performs",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "nf_drop",
+    "target": "packet",
+    "relation": "discards",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "nf_accept",
+    "target": "packet",
+    "relation": "lets_continue",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "netfilter_hook_callback",
+    "target": "netfilter_subsystem",
+    "relation": "belongs_to",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "nf_inet_pre_routing",
+    "target": "netfilter_subsystem",
+    "relation": "is_hook_point_of",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "nf_drop",
+    "target": "netfilter_hook_callback",
+    "relation": "is_verdict_of",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "nf_accept",
+    "target": "netfilter_hook_callback",
+    "relation": "is_verdict_of",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ipsec",
+    "target": "packet",
+    "relation": "influences",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ipv4_header",
+    "target": "ttl",
+    "relation": "has_field",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ipv6_header",
+    "target": "hop_limit",
+    "relation": "has_field",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ipv4_header",
+    "target": "checksum",
+    "relation": "has",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "icmpv4_time_exceeded_message",
+    "target": "icmp",
+    "relation": "is_type_of",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "fragmentation",
+    "target": "large_packet",
+    "relation": "applies_to",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "multicast_routing",
+    "target": "multicast_packets",
+    "relation": "forwards",
+    "source_ids": [
+      "d5"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "sk_buff",
+    "target": "l2_header",
+    "relation": "includes",
+    "source_ids": [
+      "d6"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "sk_buff",
+    "target": "l3_header",
+    "relation": "includes",
+    "source_ids": [
+      "d6"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "sk_buff",
+    "target": "l4_header",
+    "relation": "includes",
+    "source_ids": [
+      "d6"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "pkt_type",
+    "target": "sk_buff",
+    "relation": "is_member_of",
+    "source_ids": [
+      "d6"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "protocol_field",
+    "target": "sk_buff",
+    "relation": "is_member_of",
+    "source_ids": [
+      "d6"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "skb_data_pointer",
+    "target": "sk_buff",
+    "relation": "is_member_of",
+    "source_ids": [
+      "d6"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ethernet_header",
+    "target": "l2_header",
+    "relation": "is_a",
+    "source_ids": [
+      "d6"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ipv4_header",
+    "target": "l3_header",
+    "relation": "is_a",
+    "source_ids": [
+      "d6"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "udpv4_header",
+    "target": "l4_header",
+    "relation": "is_a",
+    "source_ids": [
+      "d6"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ipv4",
+    "target": "ipv4_header",
+    "relation": "adds",
+    "source_ids": [
+      "d6"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ipv4",
+    "target": "network_layer",
+    "relation": "is_protocol_of",
+    "source_ids": [
+      "d7"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ipv6",
+    "target": "network_layer",
+    "relation": "is_protocol_of",
+    "source_ids": [
+      "d7"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ipv4_packet",
+    "target": "packet",
+    "relation": "is_type_of",
+    "source_ids": [
+      "d7"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ipv6_packet",
+    "target": "packet",
+    "relation": "is_type_of",
+    "source_ids": [
+      "d7"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ipv4",
+    "target": "ipv4_address",
+    "relation": "has",
+    "source_ids": [
+      "d7"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ipv6",
+    "target": "ipv6_address",
+    "relation": "has",
+    "source_ids": [
+      "d7"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ipv6",
+    "target": "ipv6_header",
+    "relation": "has",
+    "source_ids": [
+      "d7"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "extension_headers",
+    "target": "ip_options",
+    "relation": "replace",
+    "source_ids": [
+      "d7"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "locally_generated_packets",
+    "target": "network_layer",
+    "relation": "are_passed_to",
+    "source_ids": [
+      "d8"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "layer_4_sockets",
+    "target": "tcp",
+    "relation": "include_sockets_of",
+    "source_ids": [
+      "d8"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "layer_4_sockets",
+    "target": "udp",
+    "relation": "include_sockets_of",
+    "source_ids": [
+      "d8"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ethernet_header",
+    "target": "mac_address",
+    "relation": "contains",
+    "source_ids": [
+      "d8"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "arp",
+    "target": "neighbour_discovery",
+    "relation": "handles",
+    "source_ids": [
+      "d8"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "ndisc",
+    "target": "neighbour_discovery",
+    "relation": "handles",
+    "source_ids": [
+      "d8"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "neighbouring_subsystem",
+    "target": "neighbour_discovery",
+    "relation": "handles",
+    "source_ids": [
+      "d8"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "wireless_subsystem",
+    "target": "mesh_networking",
+    "relation": "supports",
+    "source_ids": [
+      "d8"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  },
+  {
+    "source": "networking_subsystem",
+    "target": "linux",
+    "relation": "is_subsystem_of",
+    "source_ids": [
+      "d4"
+    ],
+    "edge_type": "original",
+    "weight": 1.0
+  }
+]

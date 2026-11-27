@@ -158,6 +158,8 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+.venv/
+.venv311/
 
 # Conda environments
 conda-meta/
@@ -221,3 +223,4 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+desktop.ini
