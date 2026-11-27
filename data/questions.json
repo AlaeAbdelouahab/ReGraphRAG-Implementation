@@ -1,0 +1,37 @@
+[
+  {
+    "id": "q1",
+    "type": "single_doc",
+    "supporting_doc_ids": ["d5"],
+    "question": "How does a netfilter hook callback influence the traversal of a received packet?",
+    "expected_answer": "The first netfilter hook point of a received packet is NF_INET_PRE_ROUTING, before the routing lookup. The callback is invoked by the NF_HOOK() macro, and its verdict decides what happens next: with NF_DROP the packet is discarded, with NF_ACCEPT it continues its traversal as usual. Callbacks are registered with nf_register_hook() or nf_register_hooks()."
+  },
+  {
+    "id": "q2",
+    "type": "single_doc",
+    "supporting_doc_ids": ["d6"],
+    "question": "What does the eth_type_trans() method do to an SKB before the packet is passed to Layer 3?",
+    "expected_answer": "It sets the pkt_type according to the destination Ethernet address (PACKET_MULTICAST, PACKET_BROADCAST or PACKET_HOST), sets the protocol field according to the ethertype of the Ethernet header, and advances skb->data by 14 bytes (ETH_HLEN) with skb_pull_inline(), so that it points to the network (L3) header."
+  },
+  {
+    "id": "q3",
+    "type": "multi_doc",
+    "supporting_doc_ids": ["d5", "d6", "d7"],
+    "question": "Describe the path of a received IPv4 packet from the network device driver to the routing lookup.",
+    "expected_answer": "The driver allocates an SKB, typically with netdev_alloc_skb(). eth_type_trans() sets pkt_type and protocol and advances skb->data to the L3 header. An IPv4 packet is handled by ip_rcv(), which mostly performs sanity checks. If a NF_INET_PRE_ROUTING hook callback is registered, it runs next and can discard the packet. Then ip_rcv_finish() performs the lookup in the routing subsystem, which builds a dst_entry object."
+  },
+  {
+    "id": "q4",
+    "type": "multi_doc",
+    "supporting_doc_ids": ["d6", "d7"],
+    "question": "How do the IPv4 header and the IPv6 header differ in size and in the way they can be extended?",
+    "expected_answer": "The IPv4 header is variable in length, from a minimum of 20 bytes up to 60 bytes when IP options are added, and processing IP options is complex and heavy for performance. The IPv6 header has a fixed length of 40 bytes and cannot be expanded; instead IPv6 uses extension headers, which are much more efficient than IP options. The IPv6 address is also 128 bits compared with 32 bits for IPv4."
+  },
+  {
+    "id": "q5",
+    "type": "multi_doc",
+    "supporting_doc_ids": ["d5", "d7", "d8"],
+    "question": "How do ICMP, neighbor discovery and multicast differ between IPv4 and IPv6?",
+    "expected_answer": "In IPv4, ICMP is used only for error reporting and informative messages, neighbor discovery is handled by ARP, which relies on broadcast requests, and multicast membership is handled by IGMP. In IPv6, ICMP is also used for Neighbour Discovery and for Multicast Listener Discovery (MLD); the NDISC protocol relies on ICMPv6 requests, which are in fact multicast packets."
+  }
+]

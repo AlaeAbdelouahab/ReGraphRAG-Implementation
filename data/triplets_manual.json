@@ -1,0 +1,752 @@
+[
+  {
+    "head": "ICMP",
+    "relation": "sends",
+    "tail": "error and control messages",
+    "doc_id": "d2"
+  },
+  {
+    "head": "ICMP",
+    "relation": "concerns",
+    "tail": "network layer",
+    "doc_id": "d2"
+  },
+  {
+    "head": "ICMP",
+    "relation": "is_implemented_in",
+    "tail": "IPv4",
+    "doc_id": "d2"
+  },
+  {
+    "head": "ICMP",
+    "relation": "is_implemented_in",
+    "tail": "IPv6",
+    "doc_id": "d2"
+  },
+  {
+    "head": "Netlink sockets",
+    "relation": "provide_communication_between",
+    "tail": "userspace",
+    "doc_id": "d2"
+  },
+  {
+    "head": "Netlink sockets",
+    "relation": "provide_communication_between",
+    "tail": "kernel",
+    "doc_id": "d2"
+  },
+  {
+    "head": "Netlink sockets",
+    "relation": "are_used_by",
+    "tail": "networking subsystem",
+    "doc_id": "d2"
+  },
+  {
+    "head": "Generic netlink sockets",
+    "relation": "are_advanced_form_of",
+    "tail": "Netlink sockets",
+    "doc_id": "d2"
+  },
+  {
+    "head": "ARP",
+    "relation": "is_used_in",
+    "tail": "IPv4",
+    "doc_id": "d3"
+  },
+  {
+    "head": "NDISC",
+    "relation": "is_used_in",
+    "tail": "IPv6",
+    "doc_id": "d3"
+  },
+  {
+    "head": "DAD",
+    "relation": "is_mechanism_of",
+    "tail": "IPv6",
+    "doc_id": "d3"
+  },
+  {
+    "head": "IKE protocol",
+    "relation": "is_implemented_in",
+    "tail": "userspace",
+    "doc_id": "d3"
+  },
+  {
+    "head": "XFRM framework",
+    "relation": "is_basis_of",
+    "tail": "IPsec subsystem",
+    "doc_id": "d3"
+  },
+  {
+    "head": "UDP",
+    "relation": "is_a",
+    "tail": "Layer 4 protocol",
+    "doc_id": "d3"
+  },
+  {
+    "head": "TCP",
+    "relation": "is_a",
+    "tail": "Layer 4 protocol",
+    "doc_id": "d3"
+  },
+  {
+    "head": "SCTP",
+    "relation": "is_a",
+    "tail": "Layer 4 protocol",
+    "doc_id": "d3"
+  },
+  {
+    "head": "DCCP",
+    "relation": "is_a",
+    "tail": "Layer 4 protocol",
+    "doc_id": "d3"
+  },
+  {
+    "head": "Generic Segmentation Offload",
+    "relation": "splits",
+    "tail": "large packet",
+    "doc_id": "d4"
+  },
+  {
+    "head": "checksum",
+    "relation": "verifies",
+    "tail": "packet integrity",
+    "doc_id": "d4"
+  },
+  {
+    "head": "OpenWrt",
+    "relation": "runs_on",
+    "tail": "WRT54GL Linksys router",
+    "doc_id": "d4"
+  },
+  {
+    "head": "WRT54GL Linksys router",
+    "relation": "runs",
+    "tail": "Linux",
+    "doc_id": "d4"
+  },
+  {
+    "head": "Android",
+    "relation": "is_based_on",
+    "tail": "Linux kernel",
+    "doc_id": "d4"
+  },
+  {
+    "head": "routing subsystem",
+    "relation": "performs_lookup_for",
+    "tail": "packet",
+    "doc_id": "d5"
+  },
+  {
+    "head": "routing lookup",
+    "relation": "determines",
+    "tail": "forwarding decision",
+    "doc_id": "d5"
+  },
+  {
+    "head": "routing lookup",
+    "relation": "determines",
+    "tail": "outgoing interface",
+    "doc_id": "d5"
+  },
+  {
+    "head": "NF_HOOK",
+    "relation": "invokes",
+    "tail": "netfilter hook callback",
+    "doc_id": "d5"
+  },
+  {
+    "head": "nf_register_hook",
+    "relation": "registers",
+    "tail": "netfilter hook callback",
+    "doc_id": "d5"
+  },
+  {
+    "head": "NF_INET_PRE_ROUTING",
+    "relation": "occurs_before",
+    "tail": "routing lookup",
+    "doc_id": "d5"
+  },
+  {
+    "head": "NF_DROP",
+    "relation": "causes",
+    "tail": "packet discard",
+    "doc_id": "d5"
+  },
+  {
+    "head": "NF_ACCEPT",
+    "relation": "allows",
+    "tail": "continued packet traversal",
+    "doc_id": "d5"
+  },
+  {
+    "head": "netfilter subsystem",
+    "relation": "is_infrastructure_for",
+    "tail": "iptables",
+    "doc_id": "d5"
+  },
+  {
+    "head": "IPsec",
+    "relation": "provides",
+    "tail": "network layer security",
+    "doc_id": "d5"
+  },
+  {
+    "head": "IPsec",
+    "relation": "uses",
+    "tail": "ESP",
+    "doc_id": "d5"
+  },
+  {
+    "head": "IPsec",
+    "relation": "uses",
+    "tail": "AH",
+    "doc_id": "d5"
+  },
+  {
+    "head": "IPsec",
+    "relation": "has_mode",
+    "tail": "transport mode",
+    "doc_id": "d5"
+  },
+  {
+    "head": "IPsec",
+    "relation": "has_mode",
+    "tail": "tunnel mode",
+    "doc_id": "d5"
+  },
+  {
+    "head": "ttl",
+    "relation": "is_decremented_in",
+    "tail": "forwarding device",
+    "doc_id": "d5"
+  },
+  {
+    "head": "ttl",
+    "relation": "when_zero_triggers",
+    "tail": "ICMPv4 Time Exceeded message",
+    "doc_id": "d5"
+  },
+  {
+    "head": "hop_limit",
+    "relation": "is_IPv6_equivalent_of",
+    "tail": "ttl",
+    "doc_id": "d5"
+  },
+  {
+    "head": "IGMP",
+    "relation": "handles",
+    "tail": "IPv4 multicast membership",
+    "doc_id": "d5"
+  },
+  {
+    "head": "multicast routing",
+    "relation": "requires",
+    "tail": "userspace multicast routing daemon",
+    "doc_id": "d5"
+  },
+  {
+    "head": "pimd",
+    "relation": "is_a",
+    "tail": "userspace multicast routing daemon",
+    "doc_id": "d5"
+  },
+  {
+    "head": "mrouted",
+    "relation": "is_a",
+    "tail": "userspace multicast routing daemon",
+    "doc_id": "d5"
+  },
+  {
+    "head": "sk_buff",
+    "relation": "represents",
+    "tail": "packet",
+    "doc_id": "d6"
+  },
+  {
+    "head": "netdev_alloc_skb",
+    "relation": "allocates",
+    "tail": "sk_buff",
+    "doc_id": "d6"
+  },
+  {
+    "head": "kfree_skb",
+    "relation": "discards",
+    "tail": "packet",
+    "doc_id": "d6"
+  },
+  {
+    "head": "eth_type_trans",
+    "relation": "sets",
+    "tail": "pkt_type",
+    "doc_id": "d6"
+  },
+  {
+    "head": "eth_type_trans",
+    "relation": "sets",
+    "tail": "protocol field",
+    "doc_id": "d6"
+  },
+  {
+    "head": "eth_type_trans",
+    "relation": "advances",
+    "tail": "skb->data pointer",
+    "doc_id": "d6"
+  },
+  {
+    "head": "skb_transport_header",
+    "relation": "fetches",
+    "tail": "L4 header",
+    "doc_id": "d6"
+  },
+  {
+    "head": "skb_network_header",
+    "relation": "fetches",
+    "tail": "L3 header",
+    "doc_id": "d6"
+  },
+  {
+    "head": "skb_mac_header",
+    "relation": "fetches",
+    "tail": "L2 header",
+    "doc_id": "d6"
+  },
+  {
+    "head": "Ethernet header",
+    "relation": "has_size",
+    "tail": "14 bytes",
+    "doc_id": "d6"
+  },
+  {
+    "head": "IPv4 header",
+    "relation": "has_size",
+    "tail": "20 to 60 bytes",
+    "doc_id": "d6"
+  },
+  {
+    "head": "IP options",
+    "relation": "expand",
+    "tail": "IPv4 header",
+    "doc_id": "d6"
+  },
+  {
+    "head": "UDPv4 header",
+    "relation": "has_size",
+    "tail": "8 bytes",
+    "doc_id": "d6"
+  },
+  {
+    "head": "network device MTU",
+    "relation": "may_require",
+    "tail": "fragmentation",
+    "doc_id": "d7"
+  },
+  {
+    "head": "ip_rcv",
+    "relation": "handles",
+    "tail": "IPv4 packet",
+    "doc_id": "d7"
+  },
+  {
+    "head": "ipv6_rcv",
+    "relation": "handles",
+    "tail": "IPv6 packet",
+    "doc_id": "d7"
+  },
+  {
+    "head": "ip_rcv",
+    "relation": "performs",
+    "tail": "sanity checks",
+    "doc_id": "d7"
+  },
+  {
+    "head": "ip_rcv",
+    "relation": "passes_packet_to",
+    "tail": "NF_INET_PRE_ROUTING",
+    "doc_id": "d7"
+  },
+  {
+    "head": "ip_rcv_finish",
+    "relation": "performs",
+    "tail": "routing lookup",
+    "doc_id": "d7"
+  },
+  {
+    "head": "routing lookup",
+    "relation": "builds",
+    "tail": "dst_entry",
+    "doc_id": "d7"
+  },
+  {
+    "head": "IPv4 address",
+    "relation": "has_size",
+    "tail": "32 bit",
+    "doc_id": "d7"
+  },
+  {
+    "head": "IPv6 address",
+    "relation": "has_size",
+    "tail": "128 bit",
+    "doc_id": "d7"
+  },
+  {
+    "head": "IPv6 header",
+    "relation": "has_size",
+    "tail": "40 bytes (fixed)",
+    "doc_id": "d7"
+  },
+  {
+    "head": "IPv6",
+    "relation": "uses",
+    "tail": "extension headers",
+    "doc_id": "d7"
+  },
+  {
+    "head": "ICMP in IPv6",
+    "relation": "is_used_for",
+    "tail": "Neighbour Discovery",
+    "doc_id": "d7"
+  },
+  {
+    "head": "ICMP in IPv6",
+    "relation": "is_used_for",
+    "tail": "MLD",
+    "doc_id": "d7"
+  },
+  {
+    "head": "SCTP",
+    "relation": "is_used_with",
+    "tail": "LTE",
+    "doc_id": "d7"
+  },
+  {
+    "head": "Layer 4 sockets",
+    "relation": "create",
+    "tail": "locally generated packets",
+    "doc_id": "d8"
+  },
+  {
+    "head": "struct socket",
+    "relation": "provides_interface_to",
+    "tail": "userspace",
+    "doc_id": "d8"
+  },
+  {
+    "head": "struct sock",
+    "relation": "provides_interface_to",
+    "tail": "Layer 3",
+    "doc_id": "d8"
+  },
+  {
+    "head": "MAC address",
+    "relation": "identifies",
+    "tail": "Layer 2 network interface",
+    "doc_id": "d8"
+  },
+  {
+    "head": "neighbouring subsystem",
+    "relation": "finds",
+    "tail": "MAC address",
+    "doc_id": "d8"
+  },
+  {
+    "head": "ARP",
+    "relation": "relies_on",
+    "tail": "broadcast requests",
+    "doc_id": "d8"
+  },
+  {
+    "head": "NDISC",
+    "relation": "relies_on",
+    "tail": "ICMPv6 requests",
+    "doc_id": "d8"
+  },
+  {
+    "head": "ICMPv6 requests",
+    "relation": "are",
+    "tail": "multicast packets",
+    "doc_id": "d8"
+  },
+  {
+    "head": "network stack",
+    "relation": "uses",
+    "tail": "Netlink sockets",
+    "doc_id": "d8"
+  },
+  {
+    "head": "Netlink sockets",
+    "relation": "manage",
+    "tail": "routes",
+    "doc_id": "d8"
+  },
+  {
+    "head": "iproute2",
+    "relation": "is_based_on",
+    "tail": "Netlink sockets",
+    "doc_id": "d8"
+  },
+  {
+    "head": "HWMP",
+    "relation": "is_used_by",
+    "tail": "Mesh networking",
+    "doc_id": "d8"
+  },
+  {
+    "head": "HWMP",
+    "relation": "works_at",
+    "tail": "Layer 2",
+    "doc_id": "d8"
+  },
+  {
+    "head": "mac80211",
+    "relation": "is_used_by",
+    "tail": "wireless device drivers",
+    "doc_id": "d8"
+  },
+  {
+    "head": "routing subsystem",
+    "relation": "performs",
+    "tail": "routing lookup",
+    "doc_id": "d5"
+  },
+  {
+    "head": "NF_DROP",
+    "relation": "discards",
+    "tail": "packet",
+    "doc_id": "d5"
+  },
+  {
+    "head": "NF_ACCEPT",
+    "relation": "lets_continue",
+    "tail": "packet",
+    "doc_id": "d5"
+  },
+  {
+    "head": "netfilter hook callback",
+    "relation": "belongs_to",
+    "tail": "netfilter subsystem",
+    "doc_id": "d5"
+  },
+  {
+    "head": "NF_INET_PRE_ROUTING",
+    "relation": "is_hook_point_of",
+    "tail": "netfilter subsystem",
+    "doc_id": "d5"
+  },
+  {
+    "head": "NF_DROP",
+    "relation": "is_verdict_of",
+    "tail": "netfilter hook callback",
+    "doc_id": "d5"
+  },
+  {
+    "head": "NF_ACCEPT",
+    "relation": "is_verdict_of",
+    "tail": "netfilter hook callback",
+    "doc_id": "d5"
+  },
+  {
+    "head": "IPsec",
+    "relation": "influences",
+    "tail": "packet",
+    "doc_id": "d5"
+  },
+  {
+    "head": "IPv4 header",
+    "relation": "has_field",
+    "tail": "ttl",
+    "doc_id": "d5"
+  },
+  {
+    "head": "IPv6 header",
+    "relation": "has_field",
+    "tail": "hop_limit",
+    "doc_id": "d5"
+  },
+  {
+    "head": "IPv4 header",
+    "relation": "has",
+    "tail": "checksum",
+    "doc_id": "d5"
+  },
+  {
+    "head": "ICMPv4 Time Exceeded message",
+    "relation": "is_type_of",
+    "tail": "ICMP",
+    "doc_id": "d5"
+  },
+  {
+    "head": "fragmentation",
+    "relation": "applies_to",
+    "tail": "large packet",
+    "doc_id": "d5"
+  },
+  {
+    "head": "multicast routing",
+    "relation": "forwards",
+    "tail": "multicast packets",
+    "doc_id": "d5"
+  },
+  {
+    "head": "sk_buff",
+    "relation": "includes",
+    "tail": "L2 header",
+    "doc_id": "d6"
+  },
+  {
+    "head": "sk_buff",
+    "relation": "includes",
+    "tail": "L3 header",
+    "doc_id": "d6"
+  },
+  {
+    "head": "sk_buff",
+    "relation": "includes",
+    "tail": "L4 header",
+    "doc_id": "d6"
+  },
+  {
+    "head": "pkt_type",
+    "relation": "is_member_of",
+    "tail": "sk_buff",
+    "doc_id": "d6"
+  },
+  {
+    "head": "protocol field",
+    "relation": "is_member_of",
+    "tail": "sk_buff",
+    "doc_id": "d6"
+  },
+  {
+    "head": "skb->data pointer",
+    "relation": "is_member_of",
+    "tail": "sk_buff",
+    "doc_id": "d6"
+  },
+  {
+    "head": "Ethernet header",
+    "relation": "is_a",
+    "tail": "L2 header",
+    "doc_id": "d6"
+  },
+  {
+    "head": "IPv4 header",
+    "relation": "is_a",
+    "tail": "L3 header",
+    "doc_id": "d6"
+  },
+  {
+    "head": "UDPv4 header",
+    "relation": "is_a",
+    "tail": "L4 header",
+    "doc_id": "d6"
+  },
+  {
+    "head": "IPv4",
+    "relation": "adds",
+    "tail": "IPv4 header",
+    "doc_id": "d6"
+  },
+  {
+    "head": "IPv4",
+    "relation": "is_protocol_of",
+    "tail": "network layer",
+    "doc_id": "d7"
+  },
+  {
+    "head": "IPv6",
+    "relation": "is_protocol_of",
+    "tail": "network layer",
+    "doc_id": "d7"
+  },
+  {
+    "head": "IPv4 packet",
+    "relation": "is_type_of",
+    "tail": "packet",
+    "doc_id": "d7"
+  },
+  {
+    "head": "IPv6 packet",
+    "relation": "is_type_of",
+    "tail": "packet",
+    "doc_id": "d7"
+  },
+  {
+    "head": "IPv4",
+    "relation": "has",
+    "tail": "IPv4 address",
+    "doc_id": "d7"
+  },
+  {
+    "head": "IPv6",
+    "relation": "has",
+    "tail": "IPv6 address",
+    "doc_id": "d7"
+  },
+  {
+    "head": "IPv6",
+    "relation": "has",
+    "tail": "IPv6 header",
+    "doc_id": "d7"
+  },
+  {
+    "head": "extension headers",
+    "relation": "replace",
+    "tail": "IP options",
+    "doc_id": "d7"
+  },
+  {
+    "head": "locally generated packets",
+    "relation": "are_passed_to",
+    "tail": "network layer",
+    "doc_id": "d8"
+  },
+  {
+    "head": "Layer 4 sockets",
+    "relation": "include_sockets_of",
+    "tail": "TCP",
+    "doc_id": "d8"
+  },
+  {
+    "head": "Layer 4 sockets",
+    "relation": "include_sockets_of",
+    "tail": "UDP",
+    "doc_id": "d8"
+  },
+  {
+    "head": "Ethernet header",
+    "relation": "contains",
+    "tail": "MAC address",
+    "doc_id": "d8"
+  },
+  {
+    "head": "ARP",
+    "relation": "handles",
+    "tail": "Neighbour Discovery",
+    "doc_id": "d8"
+  },
+  {
+    "head": "NDISC",
+    "relation": "handles",
+    "tail": "Neighbour Discovery",
+    "doc_id": "d8"
+  },
+  {
+    "head": "neighbouring subsystem",
+    "relation": "handles",
+    "tail": "Neighbour Discovery",
+    "doc_id": "d8"
+  },
+  {
+    "head": "wireless subsystem",
+    "relation": "supports",
+    "tail": "Mesh networking",
+    "doc_id": "d8"
+  },
+  {
+    "head": "network stack",
+    "relation": "is_subsystem_of",
+    "tail": "Linux kernel",
+    "doc_id": "d4"
+  }
+]

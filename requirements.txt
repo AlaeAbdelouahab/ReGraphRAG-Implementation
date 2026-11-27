@@ -1,0 +1,6 @@
+networkx>=3.2
+numpy>=1.26
+matplotlib>=3.8
+sentence-transformers>=2.7
+huggingface_hub>=0.23
+pytest>=8.0

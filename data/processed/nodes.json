@@ -1,0 +1,963 @@
+[
+  {
+    "node_id": "icmp",
+    "name": "ICMP",
+    "description": "Internet Control Message Protocol, which sends error and control messages about the network layer; implemented in IPv4 and in IPv6.",
+    "source_ids": [
+      "d2",
+      "d7",
+      "d5"
+    ]
+  },
+  {
+    "node_id": "error_and_control_messages",
+    "name": "error and control messages",
+    "description": "Messages about the network layer (L3) sent by ICMP to keep the system behaving correctly.",
+    "source_ids": [
+      "d2"
+    ]
+  },
+  {
+    "node_id": "network_layer",
+    "name": "network layer",
+    "description": "Layer 3 of the stack, which is IPv4 or IPv6; received packets are passed to it by the device driver.",
+    "source_ids": [
+      "d2",
+      "d8",
+      "d7"
+    ]
+  },
+  {
+    "node_id": "ipv4",
+    "name": "IPv4",
+    "description": "Internet Protocol version 4, a network layer protocol with 32-bit addresses and a variable-length header.",
+    "source_ids": [
+      "d2",
+      "d3",
+      "d6",
+      "d7"
+    ]
+  },
+  {
+    "node_id": "ipv6",
+    "name": "IPv6",
+    "description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "source_ids": [
+      "d2",
+      "d3",
+      "d7"
+    ]
+  },
+  {
+    "node_id": "netlink_sockets",
+    "name": "Netlink sockets",
+    "description": "Sockets that provide bidirectional communication between userspace and the kernel, used to add or delete routes and more.",
+    "source_ids": [
+      "d2",
+      "d8"
+    ]
+  },
+  {
+    "node_id": "userspace",
+    "name": "userspace",
+    "description": "Space where applications and daemons run; it communicates with the kernel through netlink sockets.",
+    "source_ids": [
+      "d2",
+      "d3",
+      "d8"
+    ]
+  },
+  {
+    "node_id": "kernel",
+    "name": "kernel",
+    "description": "The Linux kernel side of the communication with userspace through netlink sockets.",
+    "source_ids": [
+      "d2"
+    ]
+  },
+  {
+    "node_id": "networking_subsystem",
+    "name": "networking subsystem",
+    "description": "Kernel subsystem that uses netlink sockets, like other subsystems.",
+    "source_ids": [
+      "d2",
+      "d8",
+      "d4"
+    ]
+  },
+  {
+    "node_id": "generic_netlink_sockets",
+    "name": "Generic netlink sockets",
+    "description": "Advanced form of netlink sockets, met in the kernel networking source code.",
+    "source_ids": [
+      "d2"
+    ]
+  },
+  {
+    "node_id": "arp",
+    "name": "ARP",
+    "description": "Address Resolution Protocol used in IPv4 to find a MAC address from an IP address, by sending broadcast requests.",
+    "source_ids": [
+      "d3",
+      "d8"
+    ]
+  },
+  {
+    "node_id": "ndisc",
+    "name": "NDISC",
+    "description": "Neighbour Discovery protocol used in IPv6, which relies on ICMPv6 requests.",
+    "source_ids": [
+      "d3",
+      "d8"
+    ]
+  },
+  {
+    "node_id": "dad",
+    "name": "DAD",
+    "description": "Duplicate Address Detection, a mechanism of IPv6 that checks that an address is not already in use.",
+    "source_ids": [
+      "d3"
+    ]
+  },
+  {
+    "node_id": "ike_protocol",
+    "name": "IKE protocol",
+    "description": "Key exchange protocol of IPsec, implemented in userspace.",
+    "source_ids": [
+      "d3"
+    ]
+  },
+  {
+    "node_id": "xfrm_framework",
+    "name": "XFRM framework",
+    "description": "Framework that is the basis of the Linux IPsec subsystem, with XFRM policy and XFRM state structures.",
+    "source_ids": [
+      "d3"
+    ]
+  },
+  {
+    "node_id": "ipsec",
+    "name": "IPsec",
+    "description": "Network layer security solution using the ESP and AH protocols, with transport mode and tunnel mode; it can influence packet traversal.",
+    "source_ids": [
+      "d3",
+      "d5"
+    ]
+  },
+  {
+    "node_id": "udp",
+    "name": "UDP",
+    "description": "User Datagram Protocol, one of the most commonly used Layer 4 protocols, with datagram sockets.",
+    "source_ids": [
+      "d3",
+      "d8"
+    ]
+  },
+  {
+    "node_id": "layer_4_protocol",
+    "name": "Layer 4 protocol",
+    "description": "Transport layer protocol such as UDP, TCP, SCTP or DCCP.",
+    "source_ids": [
+      "d3"
+    ]
+  },
+  {
+    "node_id": "tcp",
+    "name": "TCP",
+    "description": "Transmission Control Protocol, one of the most commonly used Layer 4 protocols, with stream sockets.",
+    "source_ids": [
+      "d3",
+      "d8"
+    ]
+  },
+  {
+    "node_id": "sctp",
+    "name": "SCTP",
+    "description": "Stream Control Transmission Protocol, a newer Layer 4 protocol used with LTE.",
+    "source_ids": [
+      "d3",
+      "d7"
+    ]
+  },
+  {
+    "node_id": "dccp",
+    "name": "DCCP",
+    "description": "Datagram Congestion Control Protocol, a newer Layer 4 protocol that adopts some TCP and some UDP features.",
+    "source_ids": [
+      "d3"
+    ]
+  },
+  {
+    "node_id": "generic_segmentation_offload",
+    "name": "Generic Segmentation Offload",
+    "description": "Kernel networking feature, implemented by some hardware vendors, that divides a large packet into smaller ones in the Tx path.",
+    "source_ids": [
+      "d4"
+    ]
+  },
+  {
+    "node_id": "large_packet",
+    "name": "large packet",
+    "description": "A packet bigger than what can be sent, which can be fragmented or divided by segmentation offload.",
+    "source_ids": [
+      "d4",
+      "d5"
+    ]
+  },
+  {
+    "node_id": "checksum",
+    "name": "checksum",
+    "description": "Mechanism that verifies a packet was not damaged in transit by computing a value from the packet and attaching it to it.",
+    "source_ids": [
+      "d4",
+      "d5"
+    ]
+  },
+  {
+    "node_id": "packet_integrity",
+    "name": "packet integrity",
+    "description": "Property that a packet was not damaged in transit, verified by a checksum.",
+    "source_ids": [
+      "d4"
+    ]
+  },
+  {
+    "node_id": "openwrt",
+    "name": "OpenWrt",
+    "description": "Open source Linux-based operating system that can run on the WRT54GL Linksys router.",
+    "source_ids": [
+      "d4"
+    ]
+  },
+  {
+    "node_id": "wrt54gl_linksys_router",
+    "name": "WRT54GL Linksys router",
+    "description": "Wireless router that runs Linux, and on which OpenWrt can run.",
+    "source_ids": [
+      "d4"
+    ]
+  },
+  {
+    "node_id": "linux",
+    "name": "Linux",
+    "description": "Open source operating system whose kernel contains the networking stack; it runs on routers such as the WRT54GL Linksys.",
+    "source_ids": [
+      "d4"
+    ]
+  },
+  {
+    "node_id": "android",
+    "name": "Android",
+    "description": "Operating system based on the Linux kernel, common in tablets and smartphones.",
+    "source_ids": [
+      "d4"
+    ]
+  },
+  {
+    "node_id": "routing_subsystem",
+    "name": "routing subsystem",
+    "description": "Kernel subsystem that performs a lookup for each incoming or outgoing packet.",
+    "source_ids": [
+      "d5"
+    ]
+  },
+  {
+    "node_id": "packet",
+    "name": "packet",
+    "description": "Unit of data traversing the network stack, represented by an sk_buff in the kernel.",
+    "source_ids": [
+      "d5",
+      "d6",
+      "d7"
+    ]
+  },
+  {
+    "node_id": "routing_lookup",
+    "name": "routing lookup",
+    "description": "Lookup in the routing subsystem for each packet, which builds a dst_entry and decides forwarding and outgoing interface.",
+    "source_ids": [
+      "d5",
+      "d7"
+    ]
+  },
+  {
+    "node_id": "forwarding_decision",
+    "name": "forwarding decision",
+    "description": "Decision on whether a packet should be forwarded, taken from the result of the routing lookup.",
+    "source_ids": [
+      "d5"
+    ]
+  },
+  {
+    "node_id": "outgoing_interface",
+    "name": "outgoing interface",
+    "description": "Interface on which a packet is sent, determined by the routing lookup.",
+    "source_ids": [
+      "d5"
+    ]
+  },
+  {
+    "node_id": "nf_hook",
+    "name": "NF_HOOK",
+    "description": "Macro that invokes netfilter hook callbacks.",
+    "source_ids": [
+      "d5"
+    ]
+  },
+  {
+    "node_id": "netfilter_hook_callback",
+    "name": "netfilter hook callback",
+    "description": "Callback registered at one of the five netfilter hook points that returns a verdict deciding the packet's fate.",
+    "source_ids": [
+      "d5"
+    ]
+  },
+  {
+    "node_id": "nf_register_hook",
+    "name": "nf_register_hook",
+    "description": "Method that registers a netfilter hook callback.",
+    "source_ids": [
+      "d5"
+    ]
+  },
+  {
+    "node_id": "nf_inet_pre_routing",
+    "name": "NF_INET_PRE_ROUTING",
+    "description": "First netfilter hook point of a received packet, before the routing lookup.",
+    "source_ids": [
+      "d5",
+      "d7"
+    ]
+  },
+  {
+    "node_id": "nf_drop",
+    "name": "NF_DROP",
+    "description": "Netfilter verdict value: the packet is discarded.",
+    "source_ids": [
+      "d5"
+    ]
+  },
+  {
+    "node_id": "packet_discard",
+    "name": "packet discard",
+    "description": "A packet is dropped, for example after the NF_DROP verdict or when the ttl reaches 0.",
+    "source_ids": [
+      "d5"
+    ]
+  },
+  {
+    "node_id": "nf_accept",
+    "name": "NF_ACCEPT",
+    "description": "Netfilter verdict value: the packet continues its traversal as usual.",
+    "source_ids": [
+      "d5"
+    ]
+  },
+  {
+    "node_id": "continued_packet_traversal",
+    "name": "continued packet traversal",
+    "description": "The packet keeps going through the network stack as usual after a netfilter callback accepts it.",
+    "source_ids": [
+      "d5"
+    ]
+  },
+  {
+    "node_id": "netfilter_subsystem",
+    "name": "netfilter subsystem",
+    "description": "Kernel infrastructure for iptables, with hook points, connection tracking and NAT.",
+    "source_ids": [
+      "d5"
+    ]
+  },
+  {
+    "node_id": "iptables",
+    "name": "iptables",
+    "description": "Well-known userspace package whose infrastructure is the kernel netfilter subsystem.",
+    "source_ids": [
+      "d5"
+    ]
+  },
+  {
+    "node_id": "network_layer_security",
+    "name": "network layer security",
+    "description": "Security provided at Layer 3 by IPsec.",
+    "source_ids": [
+      "d5"
+    ]
+  },
+  {
+    "node_id": "esp",
+    "name": "ESP",
+    "description": "Encapsulating Security Payload, one of the two protocols used by IPsec, with AH.",
+    "source_ids": [
+      "d5"
+    ]
+  },
+  {
+    "node_id": "ah",
+    "name": "AH",
+    "description": "Authentication Header, one of the two protocols used by IPsec, with ESP.",
+    "source_ids": [
+      "d5"
+    ]
+  },
+  {
+    "node_id": "transport_mode",
+    "name": "transport mode",
+    "description": "One of the two modes of IPsec operation.",
+    "source_ids": [
+      "d5"
+    ]
+  },
+  {
+    "node_id": "tunnel_mode",
+    "name": "tunnel mode",
+    "description": "One of the two modes of IPsec operation, used as a basis for VPN solutions.",
+    "source_ids": [
+      "d5"
+    ]
+  },
+  {
+    "node_id": "ttl",
+    "name": "ttl",
+    "description": "Field of the IPv4 header decremented by 1 in each forwarding device; when it reaches 0 the packet is discarded.",
+    "source_ids": [
+      "d5"
+    ]
+  },
+  {
+    "node_id": "forwarding_device",
+    "name": "forwarding device",
+    "description": "A device that forwards packets; each one decrements the ttl of a forwarded IPv4 packet by 1.",
+    "source_ids": [
+      "d5"
+    ]
+  },
+  {
+    "node_id": "icmpv4_time_exceeded_message",
+    "name": "ICMPv4 Time Exceeded message",
+    "description": "ICMPv4 message with the code TTL Count Exceeded, sent back when the ttl of a packet reaches 0.",
+    "source_ids": [
+      "d5"
+    ]
+  },
+  {
+    "node_id": "hop_limit",
+    "name": "hop_limit",
+    "description": "Hop counter in the IPv6 header, the equivalent of the IPv4 ttl.",
+    "source_ids": [
+      "d5"
+    ]
+  },
+  {
+    "node_id": "igmp",
+    "name": "IGMP",
+    "description": "Internet Group Management Protocol, which handles multicast membership in IPv4 (hosts joining and leaving groups).",
+    "source_ids": [
+      "d5"
+    ]
+  },
+  {
+    "node_id": "ipv4_multicast_membership",
+    "name": "IPv4 multicast membership",
+    "description": "Membership of hosts in IPv4 multicast groups, handled by IGMP.",
+    "source_ids": [
+      "d5"
+    ]
+  },
+  {
+    "node_id": "multicast_routing",
+    "name": "multicast routing",
+    "description": "Case where the host acts as a multicast router and forwards multicast traffic, together with a userspace routing daemon.",
+    "source_ids": [
+      "d5"
+    ]
+  },
+  {
+    "node_id": "userspace_multicast_routing_daemon",
+    "name": "userspace multicast routing daemon",
+    "description": "Daemon such as pimd or mrouted that works with the kernel for multicast routing.",
+    "source_ids": [
+      "d5"
+    ]
+  },
+  {
+    "node_id": "pimd",
+    "name": "pimd",
+    "description": "Userspace multicast routing daemon.",
+    "source_ids": [
+      "d5"
+    ]
+  },
+  {
+    "node_id": "mrouted",
+    "name": "mrouted",
+    "description": "Userspace multicast routing daemon.",
+    "source_ids": [
+      "d5"
+    ]
+  },
+  {
+    "node_id": "sk_buff",
+    "name": "sk_buff",
+    "description": "Socket buffer (SKB), the kernel structure representing an incoming or outgoing packet with its headers and payload.",
+    "source_ids": [
+      "d6"
+    ]
+  },
+  {
+    "node_id": "netdev_alloc_skb",
+    "name": "netdev_alloc_skb",
+    "description": "Method called by the network device driver to allocate an SKB when a packet is received.",
+    "source_ids": [
+      "d6"
+    ]
+  },
+  {
+    "node_id": "kfree_skb",
+    "name": "kfree_skb",
+    "description": "Kernel method that frees an SKB, used when a packet is discarded.",
+    "source_ids": [
+      "d6"
+    ]
+  },
+  {
+    "node_id": "eth_type_trans",
+    "name": "eth_type_trans",
+    "description": "Kernel method called in the Rx path of Ethernet drivers that sets pkt_type and the protocol field and advances skb->data past the Ethernet header.",
+    "source_ids": [
+      "d6"
+    ]
+  },
+  {
+    "node_id": "pkt_type",
+    "name": "pkt_type",
+    "description": "SKB member set by eth_type_trans: PACKET_MULTICAST, PACKET_BROADCAST or PACKET_HOST, from the destination Ethernet address.",
+    "source_ids": [
+      "d6"
+    ]
+  },
+  {
+    "node_id": "protocol_field",
+    "name": "protocol field",
+    "description": "SKB member set by eth_type_trans according to the ethertype of the Ethernet header.",
+    "source_ids": [
+      "d6"
+    ]
+  },
+  {
+    "node_id": "skb_data_pointer",
+    "name": "skb->data pointer",
+    "description": "Pointer of the SKB to the header of the layer in which the packet currently resides.",
+    "source_ids": [
+      "d6"
+    ]
+  },
+  {
+    "node_id": "skb_transport_header",
+    "name": "skb_transport_header",
+    "description": "SKB API method that fetches the L4 (transport) header.",
+    "source_ids": [
+      "d6"
+    ]
+  },
+  {
+    "node_id": "l4_header",
+    "name": "L4 header",
+    "description": "Layer 4 (transport) header of a packet, fetched with skb_transport_header().",
+    "source_ids": [
+      "d6"
+    ]
+  },
+  {
+    "node_id": "skb_network_header",
+    "name": "skb_network_header",
+    "description": "SKB API method that fetches the L3 (network) header.",
+    "source_ids": [
+      "d6"
+    ]
+  },
+  {
+    "node_id": "l3_header",
+    "name": "L3 header",
+    "description": "Layer 3 (network) header of a packet, fetched with skb_network_header().",
+    "source_ids": [
+      "d6"
+    ]
+  },
+  {
+    "node_id": "skb_mac_header",
+    "name": "skb_mac_header",
+    "description": "SKB API method that fetches the L2 (MAC) header.",
+    "source_ids": [
+      "d6"
+    ]
+  },
+  {
+    "node_id": "l2_header",
+    "name": "L2 header",
+    "description": "Layer 2 (MAC) header of a packet, fetched with skb_mac_header().",
+    "source_ids": [
+      "d6"
+    ]
+  },
+  {
+    "node_id": "ethernet_header",
+    "name": "Ethernet header",
+    "description": "Layer 2 header at the start of each Ethernet packet, 14 bytes long, holding the Ethernet type and the source and destination MAC addresses.",
+    "source_ids": [
+      "d6",
+      "d8"
+    ]
+  },
+  {
+    "node_id": "14_bytes",
+    "name": "14 bytes",
+    "description": "Size of an Ethernet header: Ethernet type (2 bytes), source MAC (6 bytes) and destination MAC (6 bytes).",
+    "source_ids": [
+      "d6"
+    ]
+  },
+  {
+    "node_id": "ipv4_header",
+    "name": "IPv4 header",
+    "description": "Layer 3 header of an IPv4 packet, 20 to 60 bytes, containing the ttl field and a checksum.",
+    "source_ids": [
+      "d6",
+      "d5"
+    ]
+  },
+  {
+    "node_id": "20_to_60_bytes",
+    "name": "20 to 60 bytes",
+    "description": "Size range of an IPv4 header: 20 bytes minimum, up to 60 bytes when IP options are added.",
+    "source_ids": [
+      "d6"
+    ]
+  },
+  {
+    "node_id": "ip_options",
+    "name": "IP options",
+    "description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "source_ids": [
+      "d6",
+      "d7"
+    ]
+  },
+  {
+    "node_id": "udpv4_header",
+    "name": "UDPv4 header",
+    "description": "Layer 4 header of a UDP packet over IPv4, 8 bytes.",
+    "source_ids": [
+      "d6"
+    ]
+  },
+  {
+    "node_id": "8_bytes",
+    "name": "8 bytes",
+    "description": "Size of a UDPv4 header (Layer 4).",
+    "source_ids": [
+      "d6"
+    ]
+  },
+  {
+    "node_id": "network_device_mtu",
+    "name": "network device MTU",
+    "description": "Maximum transmission unit of a network device, which may require fragmentation of larger packets.",
+    "source_ids": [
+      "d7"
+    ]
+  },
+  {
+    "node_id": "fragmentation",
+    "name": "fragmentation",
+    "description": "Splitting a large packet into smaller ones before it is sent; it can be required by the MTU of the network device.",
+    "source_ids": [
+      "d7",
+      "d5"
+    ]
+  },
+  {
+    "node_id": "ip_rcv",
+    "name": "ip_rcv",
+    "description": "Handler of received IPv4 packets: performs sanity checks then passes the packet to the NF_INET_PRE_ROUTING hook.",
+    "source_ids": [
+      "d7"
+    ]
+  },
+  {
+    "node_id": "ipv4_packet",
+    "name": "IPv4 packet",
+    "description": "Packet of the IPv4 protocol, handled by the ip_rcv method when received.",
+    "source_ids": [
+      "d7"
+    ]
+  },
+  {
+    "node_id": "ipv6_rcv",
+    "name": "ipv6_rcv",
+    "description": "Handler of received IPv6 packets.",
+    "source_ids": [
+      "d7"
+    ]
+  },
+  {
+    "node_id": "ipv6_packet",
+    "name": "IPv6 packet",
+    "description": "Packet of the IPv6 protocol, handled by the ipv6_rcv method when received.",
+    "source_ids": [
+      "d7"
+    ]
+  },
+  {
+    "node_id": "sanity_checks",
+    "name": "sanity checks",
+    "description": "Checks done by ip_rcv on a received IPv4 packet before moving on.",
+    "source_ids": [
+      "d7"
+    ]
+  },
+  {
+    "node_id": "ip_rcv_finish",
+    "name": "ip_rcv_finish",
+    "description": "Method called after the pre-routing hook, where the lookup in the routing subsystem is performed.",
+    "source_ids": [
+      "d7"
+    ]
+  },
+  {
+    "node_id": "dst_entry",
+    "name": "dst_entry",
+    "description": "Destination cache entry built by a lookup in the routing subsystem, with input and output callbacks.",
+    "source_ids": [
+      "d7"
+    ]
+  },
+  {
+    "node_id": "ipv4_address",
+    "name": "IPv4 address",
+    "description": "32-bit address of the IPv4 protocol.",
+    "source_ids": [
+      "d7"
+    ]
+  },
+  {
+    "node_id": "32_bit",
+    "name": "32 bit",
+    "description": "Length of an IPv4 address, which limits the IPv4 address space.",
+    "source_ids": [
+      "d7"
+    ]
+  },
+  {
+    "node_id": "ipv6_address",
+    "name": "IPv6 address",
+    "description": "128-bit address of the IPv6 protocol.",
+    "source_ids": [
+      "d7"
+    ]
+  },
+  {
+    "node_id": "128_bit",
+    "name": "128 bit",
+    "description": "Length of an IPv6 address, which gives IPv6 a huge address space compared to IPv4.",
+    "source_ids": [
+      "d7"
+    ]
+  },
+  {
+    "node_id": "ipv6_header",
+    "name": "IPv6 header",
+    "description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "source_ids": [
+      "d7",
+      "d5"
+    ]
+  },
+  {
+    "node_id": "40_bytes_fixed",
+    "name": "40 bytes (fixed)",
+    "description": "Fixed size of the IPv6 header, which cannot be expanded.",
+    "source_ids": [
+      "d7"
+    ]
+  },
+  {
+    "node_id": "extension_headers",
+    "name": "extension headers",
+    "description": "IPv6 mechanism for adding options, more efficient than IP options in IPv4.",
+    "source_ids": [
+      "d7"
+    ]
+  },
+  {
+    "node_id": "neighbour_discovery",
+    "name": "Neighbour Discovery",
+    "description": "Finding the MAC address of a neighbour from its IP address, handled by ARP in IPv4 and NDISC in IPv6.",
+    "source_ids": [
+      "d7",
+      "d8"
+    ]
+  },
+  {
+    "node_id": "mld",
+    "name": "MLD",
+    "description": "Multicast Listener Discovery, an IPv6 protocol that uses ICMP.",
+    "source_ids": [
+      "d7"
+    ]
+  },
+  {
+    "node_id": "lte",
+    "name": "LTE",
+    "description": "Long Term Evolution protocol, used in conjunction with SCTP.",
+    "source_ids": [
+      "d7"
+    ]
+  },
+  {
+    "node_id": "layer_4_sockets",
+    "name": "Layer 4 sockets",
+    "description": "Sockets (for example TCP or UDP sockets) created by userspace applications that generate local packets.",
+    "source_ids": [
+      "d8"
+    ]
+  },
+  {
+    "node_id": "locally_generated_packets",
+    "name": "locally generated packets",
+    "description": "Packets created by Layer 4 sockets on the local host and passed to the network layer, then to the device driver.",
+    "source_ids": [
+      "d8"
+    ]
+  },
+  {
+    "node_id": "struct_socket",
+    "name": "struct socket",
+    "description": "Kernel structure that provides an interface to userspace.",
+    "source_ids": [
+      "d8"
+    ]
+  },
+  {
+    "node_id": "struct_sock",
+    "name": "struct sock",
+    "description": "Kernel structure that provides an interface to Layer 3.",
+    "source_ids": [
+      "d8"
+    ]
+  },
+  {
+    "node_id": "mac_address",
+    "name": "MAC address",
+    "description": "48-bit Layer 2 address of an Ethernet interface, found from an IP address by the neighbouring subsystem.",
+    "source_ids": [
+      "d8"
+    ]
+  },
+  {
+    "node_id": "layer_2_network_interface",
+    "name": "Layer 2 network interface",
+    "description": "Network interface identified by its L2 address; for Ethernet this is a 48-bit MAC address.",
+    "source_ids": [
+      "d8"
+    ]
+  },
+  {
+    "node_id": "neighbouring_subsystem",
+    "name": "neighbouring subsystem",
+    "description": "Kernel subsystem that finds the MAC address of a host from its IP address, using ARP or NDISC.",
+    "source_ids": [
+      "d8"
+    ]
+  },
+  {
+    "node_id": "broadcast_requests",
+    "name": "broadcast requests",
+    "description": "Requests sent to all hosts of the local network, used by ARP.",
+    "source_ids": [
+      "d8"
+    ]
+  },
+  {
+    "node_id": "icmpv6_requests",
+    "name": "ICMPv6 requests",
+    "description": "Requests used by the NDISC protocol in IPv6, which are in fact multicast packets.",
+    "source_ids": [
+      "d8"
+    ]
+  },
+  {
+    "node_id": "multicast_packets",
+    "name": "multicast packets",
+    "description": "Packets that can be processed by a group of hosts, as opposed to unicast packets.",
+    "source_ids": [
+      "d8",
+      "d5"
+    ]
+  },
+  {
+    "node_id": "routes",
+    "name": "routes",
+    "description": "Entries of the routing system that can be added or deleted from userspace through netlink sockets.",
+    "source_ids": [
+      "d8"
+    ]
+  },
+  {
+    "node_id": "iproute2",
+    "name": "iproute2",
+    "description": "Userspace package based on netlink sockets, used to configure networking in the kernel.",
+    "source_ids": [
+      "d8"
+    ]
+  },
+  {
+    "node_id": "hwmp",
+    "name": "HWMP",
+    "description": "Hybrid Wireless Mesh Protocol, a Layer 2 routing protocol for wireless mesh networks that deals with MAC addresses.",
+    "source_ids": [
+      "d8"
+    ]
+  },
+  {
+    "node_id": "mesh_networking",
+    "name": "Mesh networking",
+    "description": "Special wireless topology supported by the Linux wireless subsystem, using the HWMP routing protocol.",
+    "source_ids": [
+      "d8"
+    ]
+  },
+  {
+    "node_id": "layer_2",
+    "name": "Layer 2",
+    "description": "Link layer, where devices use MAC addresses.",
+    "source_ids": [
+      "d8"
+    ]
+  },
+  {
+    "node_id": "mac80211",
+    "name": "mac80211",
+    "description": "Wireless framework used by wireless device drivers (IEEE 802.11).",
+    "source_ids": [
+      "d8"
+    ]
+  },
+  {
+    "node_id": "wireless_device_drivers",
+    "name": "wireless device drivers",
+    "description": "Drivers of wireless devices that use the mac80211 framework.",
+    "source_ids": [
+      "d8"
+    ]
+  },
+  {
+    "node_id": "wireless_subsystem",
+    "name": "wireless subsystem",
+    "description": "Linux subsystem for IEEE 802.11 with its own tree and mailing list, supporting power save mode and special topologies such as mesh.",
+    "source_ids": [
+      "d8"
+    ]
+  }
+]

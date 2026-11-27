@@ -1,0 +1,8 @@
+{
+  "IPsec subsystem": "IPsec",
+  "Linux kernel": "Linux",
+  "Layer 3": "network layer",
+  "ICMP in IPv6": "ICMP",
+  "Neighbor Discovery": "Neighbour Discovery",
+  "network stack": "networking subsystem"
+}

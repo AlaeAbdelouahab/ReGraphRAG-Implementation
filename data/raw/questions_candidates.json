@@ -1,0 +1,50 @@
+[
+  {
+    "question": "What are some advanced topics covered in the book related to Linux Kernel Networking?",
+    "answers": [
+      "Advanced topics covered in the book include Linux namespaces, network namespaces, cgroups, Busy Poll Sockets, the Bluetooth subsystem, the IEEE 802.15.4 subsystem, and Near Field Communication (NFC) subsystem."
+    ]
+  },
+  {
+    "question": "How does the book address the implementation of IPv6 in comparison to IPv4?",
+    "answers": [
+      "The book discusses the implementation of IPv6, highlighting its larger address space, fixed-length header, and additional features like Neighbor Discovery and Multicast Listener Discovery, which enhance and replace certain functionalities of IPv4."
+    ]
+  },
+  {
+    "question": "What are IP options and why might they be used?",
+    "answers": [
+      "IP options are optional fields in the IPv4 header that enable advanced features like strict or loose routing, record routing, time stamping, and router alert. They are used for specific networking tasks that require additional control over packet handling."
+    ]
+  },
+  {
+    "question": "What role do netlink sockets play in Linux Kernel Networking?",
+    "answers": [
+      "Netlink sockets provide a bidirectional communication channel between userspace and the kernel, allowing for tasks such as adding or deleting routes, configuring neighboring tables, and setting IPsec policies and states."
+    ]
+  },
+  {
+    "question": "What is the significance of the ICMP protocol in Linux Kernel Networking?",
+    "answers": [
+      "The ICMP protocol is significant in Linux Kernel Networking for sending error and control messages about the network layer, helping to keep the system behaving correctly by providing feedback about problems in the communication environment."
+    ]
+  },
+  {
+    "question": "Describe the structure and function of the IPv4 header.",
+    "answers": [
+      "The IPv4 header consists of fields such as version, IHL (Internet Header Length), Type of Service (TOS), total length, identification, flags, fragment offset, TTL (Time To Live), protocol, header checksum, source address, and destination address. It provides essential information for routing and handling packets in the network."
+    ]
+  },
+  {
+    "question": "What is the primary purpose of the Linux Kernel Networking stack as described in the book?",
+    "answers": [
+      "The primary purpose of the Linux Kernel Networking stack is to handle the traversal of packets in the network stack and interact with various networking layers and subsystems, describing how various networking protocols are implemented."
+    ]
+  },
+  {
+    "question": "Explain the process of IPv4 fragmentation and defragmentation.",
+    "answers": [
+      "IPv4 fragmentation occurs when a packet is larger than the MTU (Maximum Transmission Unit) of the outgoing interface, and it needs to be broken into smaller fragments. Defragmentation is the process of reassembling these fragments back into the original packet at the destination."
+    ]
+  }
+]
