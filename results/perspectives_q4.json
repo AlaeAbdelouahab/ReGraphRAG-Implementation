@@ -1,0 +1,16 @@
+{
+  "Header Size and Format": [
+    "What is the difference in base and maximum byte size between an IPv4 header and an IPv6 header?",
+    "Why does the IPv4 header have a variable length while the IPv6 base header is fixed in size?",
+    "How does the Internet Header Length (IHL) field in IPv4 manage header sizing?"
+  ],
+  "Extension Mechanisms": [
+    "How are optional features and parameters implemented within the IPv4 header?",
+    "How do IPv6 extension headers use the Next Header field to chain additional information?",
+    "What types of extension headers are available in IPv6 compared to IPv4 options?"
+  ],
+  "Routing and Processing Efficiency": [
+    "How does the processing of IPv4 options by intermediate routers differ from IPv6 extension headers?",
+    "What architectural benefits does the fixed IPv6 header design offer for router forwarding performance?"
+  ]
+}

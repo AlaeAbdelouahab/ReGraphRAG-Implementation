@@ -1,0 +1,16 @@
+{
+  "Driver and Hardware Ingestion": [
+    "How does the network interface card driver process incoming packets using NAPI and ring buffers?",
+    "How is a socket buffer (sk_buff) allocated and populated by the network driver upon packet arrival?",
+    "What function hands off the received packet from the device driver to the generic network stack?"
+  ],
+  "Core Network Layer Demultiplexing": [
+    "How does __netif_receive_skb_core determine the packet protocol and handle traffic control ingress?",
+    "How does the Linux kernel route an incoming Ethernet frame to the IPv4 protocol handler?"
+  ],
+  "IPv4 Ingress Processing and Routing Lookup": [
+    "What header validations and checksum verifications are performed by ip_rcv?",
+    "How do Netfilter PREROUTING hooks interact with incoming IPv4 packets before routing?",
+    "How does ip_rcv_finish perform the FIB routing lookup using ip_route_input_noref?"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "SKB Pointer and Header Modifications": [
+    "How does eth_type_trans modify the data pointer and pull the Ethernet header in an sk_buff?",
+    "How does eth_type_trans set the mac_header pointer inside a Linux sk_buff?",
+    "Which struct sk_buff metadata fields are directly updated by eth_type_trans?"
+  ],
+  "Protocol Identification and Assignment": [
+    "How does eth_type_trans determine and return the Layer 3 protocol value for skb->protocol?",
+    "How does eth_type_trans distinguish between Ethernet II frames and IEEE 802.3 frames?",
+    "How does eth_type_trans handle VLAN-tagged packets when determining the protocol?"
+  ],
+  "Packet Classification and Addressing": [
+    "How does eth_type_trans determine and assign skb->pkt_type based on the destination MAC address?",
+    "What criteria does eth_type_trans use to classify a packet as PACKET_BROADCAST, PACKET_MULTICAST, or PACKET_OTHERHOST?",
+    "How does eth_type_trans handle promiscuous mode when checking destination Ethernet addresses?"
+  ]
+}
