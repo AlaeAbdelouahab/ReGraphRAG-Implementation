@@ -1,26 +1,35 @@
+"""Tests des embeddings (étape 4) : modèle all-MiniLM-L6-v2, phrases en anglais."""
 import numpy as np
+import pytest
 from sentence_transformers import SentenceTransformer
 
-EMBEDDING_MODEL="sentence-transformers/all-MiniLM-L6-v2"
-_model=SentenceTransformer(EMBEDDING_MODEL)
+EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
-def embed(texte):
-    "Transformer un texte en vecteur normalisé (longueur 1)"
-    return _model.encode(texte, normalize_embeddings=True)
+PHRASES = {
+    "A": "ICMP sends error messages",
+    "B": "ICMP is used to report network errors",
+    "C": "Nadia cooks in Rabat",
+}
 
-if __name__=="__main__":
-    phrases= {
-        "A": "ICMP sends error messages",
-        "B": "ICMP is used to report network errors",
-        "C": "Nadia cooks in Rabat",
-    }
 
-    v ={nom: embed(texte) for nom,texte in phrases.items()}
-    print (v)
+@pytest.fixture(scope="module")
+def vecteurs():
+    """Charge le modèle une seule fois pour tous les tests de ce fichier."""
+    modele = SentenceTransformer(EMBEDDING_MODEL)
+    return {nom: modele.encode(t, normalize_embeddings=True) for nom, t in PHRASES.items()}
 
-print("Taille d'un vecteur :", v["A"].shape)
-print("Longueur du vecteur :", round(float(np.linalg.norm(v["A"])), 3))
 
-print("A vs B (même sens)    :", round(float(np.dot(v["A"], v["B"])), 3))
-print("A vs C (sans rapport) :", round(float(np.dot(v["A"], v["C"])), 3))
- 
+def test_taille_du_vecteur(vecteurs):
+    assert vecteurs["A"].shape == (384,)
+
+
+def test_vecteur_normalise(vecteurs):
+    assert np.linalg.norm(vecteurs["A"]) == pytest.approx(1.0, abs=1e-3)
+
+
+def test_phrases_proches_plus_similaires_que_phrases_eloignees(vecteurs):
+    sim_ab = float(np.dot(vecteurs["A"], vecteurs["B"]))   # même sens
+    sim_ac = float(np.dot(vecteurs["A"], vecteurs["C"]))   # sans rapport
+    assert sim_ab > sim_ac
+    assert sim_ab > 0.5
+    assert sim_ac < 0.3
