@@ -1,0 +1,16 @@
+{
+  "Hook Verdicts and Control Flow": [
+    "What verdict values can a Netfilter hook callback return to the Linux kernel?",
+    "How do verdicts like NF_DROP, NF_QUEUE, and NF_STOLEN alter packet traversal?",
+    "What happens to a received packet when a Netfilter callback returns NF_REPEAT?"
+  ],
+  "Packet and Metadata Modification": [
+    "How can a Netfilter hook callback modify an sk_buff structure during packet processing?",
+    "How does packet header mangling in a Netfilter hook influence subsequent routing decisions?",
+    "How does connection tracking state modification inside Netfilter hooks impact packet handling?"
+  ],
+  "Hook Architecture and Execution Ordering": [
+    "Where are the Netfilter hook points positioned in the Linux IPv4 and IPv6 receive paths?",
+    "How does the priority order of registered Netfilter callbacks determine packet processing sequence?"
+  ]
+}

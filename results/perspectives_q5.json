@@ -1,0 +1,16 @@
+{
+  "ICMP Protocol Differences": [
+    "What are the primary functional differences between ICMPv4 and ICMPv6?",
+    "How does ICMPv6 handle path MTU discovery compared to ICMPv4?"
+  ],
+  "Address Resolution and Neighbor Discovery": [
+    "How does IPv6 Neighbor Discovery Protocol (NDP) replace the functionality of IPv4 ARP?",
+    "What ICMPv6 messages are used for neighbor solicitation and router discovery in IPv6?",
+    "How does neighbor unreachability detection in IPv6 compare to IPv4 layer 2 resolution mechanisms?"
+  ],
+  "Multicast Architecture and Broadcast Elimination": [
+    "How does IPv6 use multicast to eliminate the broadcast mechanism used in IPv4?",
+    "What are the differences between IPv4 IGMP and IPv6 Multicast Listener Discovery (MLD)?",
+    "How does the IPv6 solicited-node multicast address operate compared to IPv4 multicast?"
+  ]
+}
