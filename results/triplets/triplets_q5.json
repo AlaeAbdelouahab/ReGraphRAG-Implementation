@@ -1,0 +1,1062 @@
+[
+  {
+    "subject": "ipv6_rcv",
+    "predicate": "handles",
+    "object": "IPv6 packet",
+    "subject_id": "ipv6_rcv",
+    "object_id": "ipv6_packet",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 packet",
+    "predicate": "is_type_of",
+    "object": "packet",
+    "subject_id": "ipv6_packet",
+    "object_id": "packet",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "is_implemented_in",
+    "object": "IPv4",
+    "subject_id": "icmp",
+    "object_id": "ipv4",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "is_implemented_in",
+    "object": "IPv6",
+    "subject_id": "icmp",
+    "object_id": "ipv6",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "is_used_for",
+    "object": "MLD",
+    "subject_id": "icmp",
+    "object_id": "mld",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "is_used_for",
+    "object": "Neighbour Discovery",
+    "subject_id": "icmp",
+    "object_id": "neighbour_discovery",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "concerns",
+    "object": "network layer",
+    "subject_id": "icmp",
+    "object_id": "network_layer",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "uses",
+    "object": "extension headers",
+    "subject_id": "ipv6",
+    "object_id": "extension_headers",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 address",
+    "predicate": "has_size",
+    "object": "128 bit",
+    "subject_id": "ipv6_address",
+    "object_id": "128_bit",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has",
+    "object": "IPv6 address",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_address",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has",
+    "object": "IPv4 address",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_address",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "is_used_in",
+    "object": "IPv6",
+    "subject_id": "ndisc",
+    "object_id": "ipv6",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "DAD",
+    "predicate": "is_mechanism_of",
+    "object": "IPv6",
+    "subject_id": "dad",
+    "object_id": "ipv6",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has",
+    "object": "IPv6 header",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_header",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "MLD",
+    "predicate": "semantically_related_to",
+    "object": "IGMP",
+    "subject_id": "mld",
+    "object_id": "igmp",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "semantic_bridge",
+    "source_ids": [],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "adds",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ip_rcv",
+    "predicate": "handles",
+    "object": "IPv4 packet",
+    "subject_id": "ip_rcv",
+    "object_id": "ipv4_packet",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 packet",
+    "predicate": "is_type_of",
+    "object": "packet",
+    "subject_id": "ipv4_packet",
+    "object_id": "packet",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "Layer 4 sockets",
+    "predicate": "include_sockets_of",
+    "object": "TCP",
+    "subject_id": "layer_4_sockets",
+    "object_id": "tcp",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "Layer 4 sockets",
+    "predicate": "create",
+    "object": "locally generated packets",
+    "subject_id": "layer_4_sockets",
+    "object_id": "locally_generated_packets",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "TCP",
+    "predicate": "is_a",
+    "object": "Layer 4 protocol",
+    "subject_id": "tcp",
+    "object_id": "layer_4_protocol",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "UDPv4 header",
+    "predicate": "is_a",
+    "object": "L4 header",
+    "subject_id": "udpv4_header",
+    "object_id": "l4_header",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "relies_on",
+    "object": "ICMPv6 requests",
+    "subject_id": "ndisc",
+    "object_id": "icmpv6_requests",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "handles",
+    "object": "Neighbour Discovery",
+    "subject_id": "ndisc",
+    "object_id": "neighbour_discovery",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ip_rcv",
+    "predicate": "passes_packet_to",
+    "object": "NF_INET_PRE_ROUTING",
+    "subject_id": "ip_rcv",
+    "object_id": "nf_inet_pre_routing",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 header",
+    "predicate": "has_size",
+    "object": "40 bytes (fixed)",
+    "subject_id": "ipv6_header",
+    "object_id": "40_bytes_fixed",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ip_rcv_finish",
+    "predicate": "performs",
+    "object": "routing lookup",
+    "subject_id": "ip_rcv_finish",
+    "object_id": "routing_lookup",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "network device MTU",
+    "predicate": "semantically_related_to",
+    "object": "packet",
+    "subject_id": "network_device_mtu",
+    "object_id": "packet",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "semantic_bridge",
+    "source_ids": [],
+    "score": null
+  },
+  {
+    "subject": "sk_buff",
+    "predicate": "represents",
+    "object": "packet",
+    "subject_id": "sk_buff",
+    "object_id": "packet",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "locally generated packets",
+    "predicate": "are_passed_to",
+    "object": "network layer",
+    "subject_id": "locally_generated_packets",
+    "object_id": "network_layer",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NF_INET_PRE_ROUTING",
+    "predicate": "occurs_before",
+    "object": "routing lookup",
+    "subject_id": "nf_inet_pre_routing",
+    "object_id": "routing_lookup",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "sk_buff",
+    "predicate": "includes",
+    "object": "L4 header",
+    "subject_id": "sk_buff",
+    "object_id": "l4_header",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "sk_buff",
+    "predicate": "includes",
+    "object": "L3 header",
+    "subject_id": "sk_buff",
+    "object_id": "l3_header",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "is_a",
+    "object": "L3 header",
+    "subject_id": "ipv4_header",
+    "object_id": "l3_header",
+    "perspective": "ICMP Protocol Evolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ARP",
+    "predicate": "handles",
+    "object": "Neighbour Discovery",
+    "subject_id": "arp",
+    "object_id": "neighbour_discovery",
+    "perspective": "Address Resolution and Neighbor Discovery",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "handles",
+    "object": "Neighbour Discovery",
+    "subject_id": "ndisc",
+    "object_id": "neighbour_discovery",
+    "perspective": "Address Resolution and Neighbor Discovery",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 address",
+    "predicate": "has_size",
+    "object": "128 bit",
+    "subject_id": "ipv6_address",
+    "object_id": "128_bit",
+    "perspective": "Address Resolution and Neighbor Discovery",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has",
+    "object": "IPv6 address",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_address",
+    "perspective": "Address Resolution and Neighbor Discovery",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "uses",
+    "object": "extension headers",
+    "subject_id": "ipv6",
+    "object_id": "extension_headers",
+    "perspective": "Address Resolution and Neighbor Discovery",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "extension headers",
+    "predicate": "replace",
+    "object": "IP options",
+    "subject_id": "extension_headers",
+    "object_id": "ip_options",
+    "perspective": "Address Resolution and Neighbor Discovery",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has",
+    "object": "IPv4 address",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_address",
+    "perspective": "Address Resolution and Neighbor Discovery",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "DAD",
+    "predicate": "is_mechanism_of",
+    "object": "IPv6",
+    "subject_id": "dad",
+    "object_id": "ipv6",
+    "perspective": "Address Resolution and Neighbor Discovery",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "is_used_in",
+    "object": "IPv6",
+    "subject_id": "ndisc",
+    "object_id": "ipv6",
+    "perspective": "Address Resolution and Neighbor Discovery",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "is_implemented_in",
+    "object": "IPv6",
+    "subject_id": "icmp",
+    "object_id": "ipv6",
+    "perspective": "Address Resolution and Neighbor Discovery",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has",
+    "object": "IPv6 header",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_header",
+    "perspective": "Address Resolution and Neighbor Discovery",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ARP",
+    "predicate": "is_used_in",
+    "object": "IPv4",
+    "subject_id": "arp",
+    "object_id": "ipv4",
+    "perspective": "Address Resolution and Neighbor Discovery",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "is_implemented_in",
+    "object": "IPv4",
+    "subject_id": "icmp",
+    "object_id": "ipv4",
+    "perspective": "Address Resolution and Neighbor Discovery",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "adds",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "perspective": "Address Resolution and Neighbor Discovery",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "relies_on",
+    "object": "ICMPv6 requests",
+    "subject_id": "ndisc",
+    "object_id": "icmpv6_requests",
+    "perspective": "Address Resolution and Neighbor Discovery",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ipv6_rcv",
+    "predicate": "handles",
+    "object": "IPv6 packet",
+    "subject_id": "ipv6_rcv",
+    "object_id": "ipv6_packet",
+    "perspective": "Address Resolution and Neighbor Discovery",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 packet",
+    "predicate": "is_type_of",
+    "object": "packet",
+    "subject_id": "ipv6_packet",
+    "object_id": "packet",
+    "perspective": "Address Resolution and Neighbor Discovery",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "is_used_for",
+    "object": "MLD",
+    "subject_id": "icmp",
+    "object_id": "mld",
+    "perspective": "Address Resolution and Neighbor Discovery",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 header",
+    "predicate": "has_size",
+    "object": "40 bytes (fixed)",
+    "subject_id": "ipv6_header",
+    "object_id": "40_bytes_fixed",
+    "perspective": "Address Resolution and Neighbor Discovery",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 packet",
+    "predicate": "is_type_of",
+    "object": "packet",
+    "subject_id": "ipv4_packet",
+    "object_id": "packet",
+    "perspective": "Address Resolution and Neighbor Discovery",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "sk_buff",
+    "predicate": "represents",
+    "object": "packet",
+    "subject_id": "sk_buff",
+    "object_id": "packet",
+    "perspective": "Address Resolution and Neighbor Discovery",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "is_a",
+    "object": "L3 header",
+    "subject_id": "ipv4_header",
+    "object_id": "l3_header",
+    "perspective": "Address Resolution and Neighbor Discovery",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "sk_buff",
+    "predicate": "includes",
+    "object": "L3 header",
+    "subject_id": "sk_buff",
+    "object_id": "l3_header",
+    "perspective": "Address Resolution and Neighbor Discovery",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ipv6_rcv",
+    "predicate": "handles",
+    "object": "IPv6 packet",
+    "subject_id": "ipv6_rcv",
+    "object_id": "ipv6_packet",
+    "perspective": "Multicast Architecture and Broadcast Elimination",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 packet",
+    "predicate": "is_type_of",
+    "object": "packet",
+    "subject_id": "ipv6_packet",
+    "object_id": "packet",
+    "perspective": "Multicast Architecture and Broadcast Elimination",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "pimd",
+    "predicate": "is_a",
+    "object": "userspace multicast routing daemon",
+    "subject_id": "pimd",
+    "object_id": "userspace_multicast_routing_daemon",
+    "perspective": "Multicast Architecture and Broadcast Elimination",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "uses",
+    "object": "extension headers",
+    "subject_id": "ipv6",
+    "object_id": "extension_headers",
+    "perspective": "Multicast Architecture and Broadcast Elimination",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "multicast routing",
+    "predicate": "requires",
+    "object": "userspace multicast routing daemon",
+    "subject_id": "multicast_routing",
+    "object_id": "userspace_multicast_routing_daemon",
+    "perspective": "Multicast Architecture and Broadcast Elimination",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "mrouted",
+    "predicate": "is_a",
+    "object": "userspace multicast routing daemon",
+    "subject_id": "mrouted",
+    "object_id": "userspace_multicast_routing_daemon",
+    "perspective": "Multicast Architecture and Broadcast Elimination",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "userspace multicast routing daemon",
+    "predicate": "semantically_related_to",
+    "object": "IGMP",
+    "subject_id": "userspace_multicast_routing_daemon",
+    "object_id": "igmp",
+    "perspective": "Multicast Architecture and Broadcast Elimination",
+    "edge_type": "semantic_bridge",
+    "source_ids": [],
+    "score": null
+  },
+  {
+    "subject": "multicast routing",
+    "predicate": "forwards",
+    "object": "multicast packets",
+    "subject_id": "multicast_routing",
+    "object_id": "multicast_packets",
+    "perspective": "Multicast Architecture and Broadcast Elimination",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "is_used_in",
+    "object": "IPv6",
+    "subject_id": "ndisc",
+    "object_id": "ipv6",
+    "perspective": "Multicast Architecture and Broadcast Elimination",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "is_implemented_in",
+    "object": "IPv6",
+    "subject_id": "icmp",
+    "object_id": "ipv6",
+    "perspective": "Multicast Architecture and Broadcast Elimination",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has",
+    "object": "IPv6 header",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_header",
+    "perspective": "Multicast Architecture and Broadcast Elimination",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "relies_on",
+    "object": "ICMPv6 requests",
+    "subject_id": "ndisc",
+    "object_id": "icmpv6_requests",
+    "perspective": "Multicast Architecture and Broadcast Elimination",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "handles",
+    "object": "Neighbour Discovery",
+    "subject_id": "ndisc",
+    "object_id": "neighbour_discovery",
+    "perspective": "Multicast Architecture and Broadcast Elimination",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMPv6 requests",
+    "predicate": "are",
+    "object": "multicast packets",
+    "subject_id": "icmpv6_requests",
+    "object_id": "multicast_packets",
+    "perspective": "Multicast Architecture and Broadcast Elimination",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IGMP",
+    "predicate": "handles",
+    "object": "IPv4 multicast membership",
+    "subject_id": "igmp",
+    "object_id": "ipv4_multicast_membership",
+    "perspective": "Multicast Architecture and Broadcast Elimination",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "is_used_for",
+    "object": "MLD",
+    "subject_id": "icmp",
+    "object_id": "mld",
+    "perspective": "Multicast Architecture and Broadcast Elimination",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 header",
+    "predicate": "has_size",
+    "object": "40 bytes (fixed)",
+    "subject_id": "ipv6_header",
+    "object_id": "40_bytes_fixed",
+    "perspective": "Multicast Architecture and Broadcast Elimination",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "is_implemented_in",
+    "object": "IPv4",
+    "subject_id": "icmp",
+    "object_id": "ipv4",
+    "perspective": "Multicast Architecture and Broadcast Elimination",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ARP",
+    "predicate": "is_used_in",
+    "object": "IPv4",
+    "subject_id": "arp",
+    "object_id": "ipv4",
+    "perspective": "Multicast Architecture and Broadcast Elimination",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "adds",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "perspective": "Multicast Architecture and Broadcast Elimination",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 packet",
+    "predicate": "is_type_of",
+    "object": "packet",
+    "subject_id": "ipv4_packet",
+    "object_id": "packet",
+    "perspective": "Multicast Architecture and Broadcast Elimination",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ARP",
+    "predicate": "relies_on",
+    "object": "broadcast requests",
+    "subject_id": "arp",
+    "object_id": "broadcast_requests",
+    "perspective": "Multicast Architecture and Broadcast Elimination",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "sk_buff",
+    "predicate": "represents",
+    "object": "packet",
+    "subject_id": "sk_buff",
+    "object_id": "packet",
+    "perspective": "Multicast Architecture and Broadcast Elimination",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "sk_buff",
+    "predicate": "includes",
+    "object": "L3 header",
+    "subject_id": "sk_buff",
+    "object_id": "l3_header",
+    "perspective": "Multicast Architecture and Broadcast Elimination",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "is_a",
+    "object": "L3 header",
+    "subject_id": "ipv4_header",
+    "object_id": "l3_header",
+    "perspective": "Multicast Architecture and Broadcast Elimination",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  }
+]

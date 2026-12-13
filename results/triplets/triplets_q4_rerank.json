@@ -1,0 +1,184 @@
+[
+  {
+    "subject": "IPv6 header",
+    "predicate": "has_size",
+    "object": "40 bytes (fixed)",
+    "subject_id": "ipv6_header",
+    "object_id": "40_bytes_fixed",
+    "perspective": "Header Size and Field Structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.7541871070861816
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "uses",
+    "object": "extension headers",
+    "subject_id": "ipv6",
+    "object_id": "extension_headers",
+    "perspective": "Extension Mechanisms",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.7908070087432861
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_size",
+    "object": "20 to 60 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "20_to_60_bytes",
+    "perspective": "Header Size and Field Structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.7249382138252258
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "adds",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "perspective": "Header Size and Field Structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.6586291790008545
+  },
+  {
+    "subject": "IP options",
+    "predicate": "expand",
+    "object": "IPv4 header",
+    "subject_id": "ip_options",
+    "object_id": "ipv4_header",
+    "perspective": "Extension Mechanisms",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.6612100601196289
+  },
+  {
+    "subject": "IPv6 address",
+    "predicate": "has_size",
+    "object": "128 bit",
+    "subject_id": "ipv6_address",
+    "object_id": "128_bit",
+    "perspective": "Header Size and Field Structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.6105656027793884
+  },
+  {
+    "subject": "UDPv4 header",
+    "predicate": "has_size",
+    "object": "8 bytes",
+    "subject_id": "udpv4_header",
+    "object_id": "8_bytes",
+    "perspective": "Header Size and Field Structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.6088341474533081
+  },
+  {
+    "subject": "IPv4 address",
+    "predicate": "has_size",
+    "object": "32 bit",
+    "subject_id": "ipv4_address",
+    "object_id": "32_bit",
+    "perspective": "Header Size and Field Structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.5394275188446045
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_field",
+    "object": "ttl",
+    "subject_id": "ipv4_header",
+    "object_id": "ttl",
+    "perspective": "Header Size and Field Structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.5338759422302246
+  },
+  {
+    "subject": "Ethernet header",
+    "predicate": "has_size",
+    "object": "14 bytes",
+    "subject_id": "ethernet_header",
+    "object_id": "14_bytes",
+    "perspective": "Header Size and Field Structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.5161681771278381
+  },
+  {
+    "subject": "IPv6 header",
+    "predicate": "has_field",
+    "object": "hop_limit",
+    "subject_id": "ipv6_header",
+    "object_id": "hop_limit",
+    "perspective": "Extension Mechanisms",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.6443322896957397
+  },
+  {
+    "subject": "extension headers",
+    "predicate": "replace",
+    "object": "IP options",
+    "subject_id": "extension_headers",
+    "object_id": "ip_options",
+    "perspective": "Performance and Network Impact",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.5477843284606934
+  },
+  {
+    "subject": "DAD",
+    "predicate": "is_mechanism_of",
+    "object": "IPv6",
+    "subject_id": "dad",
+    "object_id": "ipv6",
+    "perspective": "Performance and Network Impact",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.5486639738082886
+  },
+  {
+    "subject": "ipv6_rcv",
+    "predicate": "handles",
+    "object": "IPv6 packet",
+    "subject_id": "ipv6_rcv",
+    "object_id": "ipv6_packet",
+    "perspective": "Extension Mechanisms",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.5021967887878418
+  }
+]

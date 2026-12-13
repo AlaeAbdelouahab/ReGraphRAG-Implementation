@@ -1,0 +1,16 @@
+{
+  "Header Size and Field Structure": [
+    "What is the standard base size of an IPv4 header compared to an IPv6 header?",
+    "Why does the IPv6 base header have a fixed length while the IPv4 header has a variable length?",
+    "What fields are present in the IPv4 base header that were removed from the IPv6 base header?"
+  ],
+  "Extension Mechanisms": [
+    "How does IPv4 implement optional features using the Options field?",
+    "How does IPv6 chain extension headers using the Next Header field?",
+    "What are the differences in how intermediate routers process IPv4 options versus IPv6 extension headers?"
+  ],
+  "Performance and Network Impact": [
+    "How does the fixed header size of IPv6 improve hardware-based packet processing over IPv4?",
+    "What are the routing and security challenges associated with IPv6 extension headers compared to IPv4 options?"
+  ]
+}

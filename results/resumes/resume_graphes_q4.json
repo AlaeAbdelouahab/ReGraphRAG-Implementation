@@ -1,0 +1,23 @@
+{
+  "Header Size and Field Structure": {
+    "noeuds": 24,
+    "aretes": 23,
+    "aretes_originales": 23,
+    "ponts_semantiques": 0,
+    "composantes": 1
+  },
+  "Extension Mechanisms": {
+    "noeuds": 30,
+    "aretes": 29,
+    "aretes_originales": 29,
+    "ponts_semantiques": 0,
+    "composantes": 1
+  },
+  "Performance and Network Impact": {
+    "noeuds": 22,
+    "aretes": 21,
+    "aretes_originales": 21,
+    "ponts_semantiques": 0,
+    "composantes": 1
+  }
+}

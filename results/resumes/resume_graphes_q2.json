@@ -1,0 +1,23 @@
+{
+  "Header and Pointer Manipulation": {
+    "noeuds": 17,
+    "aretes": 18,
+    "aretes_originales": 17,
+    "ponts_semantiques": 1,
+    "composantes": 1
+  },
+  "Protocol and Packet Classification": {
+    "noeuds": 18,
+    "aretes": 19,
+    "aretes_originales": 18,
+    "ponts_semantiques": 1,
+    "composantes": 1
+  },
+  "Network Stack Receive Flow": {
+    "noeuds": 29,
+    "aretes": 30,
+    "aretes_originales": 28,
+    "ponts_semantiques": 2,
+    "composantes": 1
+  }
+}

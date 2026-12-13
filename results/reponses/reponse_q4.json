@@ -1,0 +1,9 @@
+{
+  "question": "How do the IPv4 header and the IPv6 header differ in size and in the way they can be extended?",
+  "answer": "The IPv4 and IPv6 headers differ in size and extension mechanisms as follows:\n\n- Header Size: The IPv4 header has a variable size ranging from 20 to 60 bytes [d6], whereas the IPv6 header has a fixed size of 40 bytes [d7].\n- Extension Mechanism: The IPv4 header is expanded using IP options [d6]. In contrast, IPv6 uses extension headers [d7], which replace IP options [d7].",
+  "sources_used": [
+    "d6",
+    "d7"
+  ],
+  "missing": []
+}

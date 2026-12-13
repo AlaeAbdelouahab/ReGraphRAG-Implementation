@@ -1,0 +1,14 @@
+{
+  "Header and Pointer Manipulation": [
+    "How does eth_type_trans() modify the sk_buff data pointer and MAC header?",
+    "Why does eth_type_trans() call skb_pull on an incoming Ethernet packet?"
+  ],
+  "Protocol and Packet Classification": [
+    "How does eth_type_trans() determine and set skb->protocol in the Linux kernel?",
+    "How does eth_type_trans() classify skb->pkt_type based on the Ethernet destination address?"
+  ],
+  "Network Stack Receive Flow": [
+    "Where is eth_type_trans() invoked within the Linux network driver RX path?",
+    "How does the output of eth_type_trans() prepare an sk_buff for netif_receive_skb()?"
+  ]
+}

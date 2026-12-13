@@ -33,5 +33,11 @@
     "supporting_doc_ids": ["d5", "d7", "d8"],
     "question": "How do ICMP, neighbor discovery and multicast differ between IPv4 and IPv6?",
     "expected_answer": "In IPv4, ICMP is used only for error reporting and informative messages, neighbor discovery is handled by ARP, which relies on broadcast requests, and multicast membership is handled by IGMP. In IPv6, ICMP is also used for Neighbour Discovery and for Multicast Listener Discovery (MLD); the NDISC protocol relies on ICMPv6 requests, which are in fact multicast packets."
+  },
+   {
+    "id": "q6",
+    "type": "multi_doc",
+    "supporting_doc_ids": ["d5", "d7", "d8"],
+    "question": "How does the Linux kernel handle a received IPv6 packet differently from an IPv4 packet, from ipv6_rcv or ip_rcv up to the routing decision?"
   }
 ]

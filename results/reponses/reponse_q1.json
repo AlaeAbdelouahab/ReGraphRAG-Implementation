@@ -1,0 +1,8 @@
+{
+  "question": "How does a netfilter hook callback influence the traversal of a received packet?",
+  "answer": "A netfilter hook callback influences the traversal of a packet by returning a verdict [d5]. If it returns the verdict NF ACCEPT, it allows continued packet traversal [d5]. If it returns the verdict NF DROP, it causes the packet to be discarded [d5].",
+  "sources_used": [
+    "d5"
+  ],
+  "missing": []
+}

@@ -1,0 +1,16 @@
+{
+  "Netfilter Return Verdicts": [
+    "What are the standard verdict values returned by a netfilter hook callback?",
+    "How does returning NF_ACCEPT or NF_DROP affect the lifecycle of an incoming packet?",
+    "What happens to packet traversal when a netfilter callback returns NF_QUEUE or NF_STOLEN?"
+  ],
+  "Packet and Metadata Modification": [
+    "How does modifying IP or transport headers inside a netfilter callback impact packet traversal?",
+    "How does setting an nfmark in a netfilter hook callback influence subsequent routing decisions?",
+    "How can netfilter hook callbacks interact with connection tracking to alter packet flow?"
+  ],
+  "Hook Stages and Registration Priority": [
+    "What sequence of netfilter hooks does an incoming packet encounter in the Linux network stack?",
+    "How does hook priority determine the execution order of multiple netfilter callbacks on a received packet?"
+  ]
+}

@@ -3,6 +3,7 @@ import json
 import sys
 from pathlib import Path
 
+import networkx as nx
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -105,3 +106,77 @@ def test_llm_abandonne_si_503_persistant(monkeypatch):
     with pytest.raises(FausseErreurApi):
         pa.llm("prompt")
     assert faux.appels == pa.MAX_TENTATIVES_API
+
+
+# --- Des perspectives aux graphes (M2 est simulé : pas de modèle à charger) ---
+def test_resumer_graphe_compte_ponts_et_composantes():
+    g = nx.Graph()
+    g.add_edge("a", "b", edge_type="original")
+    g.add_edge("b", "c", edge_type="semantic_bridge")
+    g.add_node("isole")                                  # une 2e composante connexe
+    assert pa.resumer_graphe(g) == {
+        "noeuds": 4,
+        "aretes": 2,
+        "aretes_originales": 1,
+        "ponts_semantiques": 1,
+        "composantes": 2,
+    }
+
+
+def test_charger_perspectives_relit_le_fichier_sans_appeler_le_llm(monkeypatch, tmp_path):
+    pa.sauvegarder(BON, tmp_path / "perspectives_q7.json")
+    monkeypatch.setattr(pa, "DOSSIER_PERSPECTIVES", tmp_path)
+    monkeypatch.setattr(pa, "llm", lambda prompt: pytest.fail("le LLM ne doit pas être appelé"))
+    assert pa.charger_perspectives("q7") == BON
+
+
+def test_charger_perspectives_genere_puis_sauvegarde_si_absent(monkeypatch, tmp_path):
+    monkeypatch.setattr(pa, "DOSSIER_PERSPECTIVES", tmp_path)
+    monkeypatch.setattr(pa, "charger_question", lambda qid: "any question")
+    monkeypatch.setattr(pa, "llm", lambda prompt: BON)
+    assert pa.charger_perspectives("q8") == BON
+    assert (tmp_path / "perspectives_q8.json").exists()
+
+
+def test_cle_absente_leve_une_erreur_sans_reessayer(monkeypatch):
+    monkeypatch.setattr(pa, "_client", None)
+    monkeypatch.setattr(pa, "load_dotenv", lambda: None)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    with pytest.raises(RuntimeError, match="GEMINI_API_KEY"):
+        pa.generer_perspectives("any question")
+
+
+# --- Des graphes aux triplets ---
+def _petit_graphe():
+    g = nx.Graph()
+    g.add_node("icmp", name="ICMP")
+    g.add_node("msg", name="Error messages")
+    g.add_node("ndisc", name="NDISC")
+    # Arête ajoutée dans l'ordre inverse du sens réel (msg, icmp) : networkx ne retient pas le sens
+    g.add_edge("msg", "icmp", relation="sends", edge_type="original", source_ids=["d2"])
+    g.add_edge("icmp", "ndisc", relation="semantically_related_to",
+               edge_type="semantic_bridge", source_ids=[])
+    return g
+
+
+def test_triplet_original_remis_dans_le_bon_sens():
+    sens = {frozenset(("icmp", "msg")): ("icmp", "msg")}      # sens réel : icmp -> msg
+    triplets = pa.graphe_vers_triplets(_petit_graphe(), "P1", sens)
+    fait = next(t for t in triplets if t["edge_type"] == "original")
+    assert (fait["subject"], fait["predicate"], fait["object"]) == ("ICMP", "sends", "Error messages")
+    assert fait["source_ids"] == ["d2"] and fait["perspective"] == "P1" and fait["score"] is None
+
+
+def test_pont_semantique_garde_sans_provenance():
+    triplets = pa.graphe_vers_triplets(_petit_graphe(), "P1", {})
+    pont = next(t for t in triplets if t["edge_type"] == "semantic_bridge")
+    assert pont["source_ids"] == [] and pont["predicate"] == "semantically_related_to"
+
+
+def test_sens_des_triplets_identique_a_edges_json_sur_le_vrai_graphe():
+    from src.corpus_graph import load_graph_and_embeddings
+    G, _, _ = load_graph_and_embeddings()
+    triplets = pa.graphe_vers_triplets(G, "tout")
+    originaux = {(t["subject_id"], t["object_id"]) for t in triplets if t["edge_type"] == "original"}
+    attendus = {(a["source"], a["target"]) for a in json.loads(pa.ARETES.read_text(encoding="utf-8"))}
+    assert originaux <= attendus and len(originaux) == G.number_of_edges()

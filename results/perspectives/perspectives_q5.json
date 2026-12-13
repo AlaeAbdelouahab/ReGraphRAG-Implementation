@@ -1,0 +1,17 @@
+{
+  "ICMP Protocol Evolution": [
+    "What are the primary differences in roles and packet types between ICMPv4 and ICMPv6?",
+    "How does ICMPv6 integrate functionality that was previously handled by separate protocols in IPv4?",
+    "How does Path MTU Discovery rely on ICMP differently in IPv4 compared to IPv6?"
+  ],
+  "Address Resolution and Neighbor Discovery": [
+    "How does the IPv6 Neighbor Discovery Protocol replace the IPv4 Address Resolution Protocol?",
+    "How do router solicitation and advertisement mechanisms differ between IPv4 and IPv6?",
+    "What are the differences in Duplicate Address Detection between IPv4 and IPv6?"
+  ],
+  "Multicast Architecture and Broadcast Elimination": [
+    "How does IPv6 eliminate subnet-wide broadcast traffic using multicast?",
+    "What are the differences between IPv4 IGMP and IPv6 Multicast Listener Discovery?",
+    "How does solicited-node multicast in IPv6 compare to IPv4 broadcast for local network queries?"
+  ]
+}

@@ -1,0 +1,158 @@
+[
+  {
+    "subject": "NF_ACCEPT",
+    "predicate": "is_verdict_of",
+    "object": "netfilter hook callback",
+    "subject_id": "nf_accept",
+    "object_id": "netfilter_hook_callback",
+    "perspective": "Packet and Metadata Modification",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.7199411392211914
+  },
+  {
+    "subject": "NF_HOOK",
+    "predicate": "invokes",
+    "object": "netfilter hook callback",
+    "subject_id": "nf_hook",
+    "object_id": "netfilter_hook_callback",
+    "perspective": "Packet and Metadata Modification",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.737287163734436
+  },
+  {
+    "subject": "netfilter hook callback",
+    "predicate": "belongs_to",
+    "object": "netfilter subsystem",
+    "subject_id": "netfilter_hook_callback",
+    "object_id": "netfilter_subsystem",
+    "perspective": "Packet and Metadata Modification",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.7288064956665039
+  },
+  {
+    "subject": "NF_DROP",
+    "predicate": "is_verdict_of",
+    "object": "netfilter hook callback",
+    "subject_id": "nf_drop",
+    "object_id": "netfilter_hook_callback",
+    "perspective": "Packet and Metadata Modification",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.6790469884872437
+  },
+  {
+    "subject": "NF_ACCEPT",
+    "predicate": "allows",
+    "object": "continued packet traversal",
+    "subject_id": "nf_accept",
+    "object_id": "continued_packet_traversal",
+    "perspective": "Netfilter Return Verdicts",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.6001291871070862
+  },
+  {
+    "subject": "nf_register_hook",
+    "predicate": "registers",
+    "object": "netfilter hook callback",
+    "subject_id": "nf_register_hook",
+    "object_id": "netfilter_hook_callback",
+    "perspective": "Packet and Metadata Modification",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.6268858909606934
+  },
+  {
+    "subject": "netfilter subsystem",
+    "predicate": "is_infrastructure_for",
+    "object": "iptables",
+    "subject_id": "netfilter_subsystem",
+    "object_id": "iptables",
+    "perspective": "Hook Stages and Registration Priority",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.6117154359817505
+  },
+  {
+    "subject": "NF_DROP",
+    "predicate": "causes",
+    "object": "packet discard",
+    "subject_id": "nf_drop",
+    "object_id": "packet_discard",
+    "perspective": "Netfilter Return Verdicts",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.5466120839118958
+  },
+  {
+    "subject": "NF_INET_PRE_ROUTING",
+    "predicate": "is_hook_point_of",
+    "object": "netfilter subsystem",
+    "subject_id": "nf_inet_pre_routing",
+    "object_id": "netfilter_subsystem",
+    "perspective": "Packet and Metadata Modification",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.5875107049942017
+  },
+  {
+    "subject": "NF_DROP",
+    "predicate": "discards",
+    "object": "packet",
+    "subject_id": "nf_drop",
+    "object_id": "packet",
+    "perspective": "Netfilter Return Verdicts",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.5313467979431152
+  },
+  {
+    "subject": "routing subsystem",
+    "predicate": "performs_lookup_for",
+    "object": "packet",
+    "subject_id": "routing_subsystem",
+    "object_id": "packet",
+    "perspective": "Packet and Metadata Modification",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.4393438696861267
+  },
+  {
+    "subject": "routing lookup",
+    "predicate": "determines",
+    "object": "outgoing interface",
+    "subject_id": "routing_lookup",
+    "object_id": "outgoing_interface",
+    "perspective": "Packet and Metadata Modification",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.40553826093673706
+  }
+]
