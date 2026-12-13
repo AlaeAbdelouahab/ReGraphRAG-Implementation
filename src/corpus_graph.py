@@ -152,13 +152,27 @@ def extract_entities_relations(docs, triplets, aliases=None, descriptions=None):
 
 # ---------------------------------------------------------------- 3. Graphe, stats
 def build_graph(nodes, edges, directed=False):
+    """Graphe NetworkX. Une arête NetworkX = une paire de noeuds (topologie).
+
+    Toutes les relations orientées d'une paire sont conservées dans l'attribut
+    "relations" ; "relation" et "source_ids" gardent leur rôle d'avant (1re relation,
+    union des sources) pour que le code existant ne change pas.
+    """
     G = nx.DiGraph() if directed else nx.Graph()
     for n in nodes:
         G.add_node(n["node_id"], name=n["name"], description=n["description"], source_ids=n["source_ids"])
     for e in edges:
-        if e["source"] in G and e["target"] in G and not G.has_edge(e["source"], e["target"]):
-            G.add_edge(e["source"], e["target"], relation=e["relation"], source_ids=e["source_ids"],
-                       edge_type=e["edge_type"], weight=e["weight"])
+        if e["source"] not in G or e["target"] not in G:
+            continue
+        rel = {"source": e["source"], "relation": e["relation"], "target": e["target"],
+               "source_ids": list(e["source_ids"])}
+        if G.has_edge(e["source"], e["target"]):
+            attrs = G.edges[e["source"], e["target"]]
+            attrs["relations"].append(rel)
+            attrs["source_ids"] = sorted(set(attrs["source_ids"]) | set(e["source_ids"]))
+        else:
+            G.add_edge(e["source"], e["target"], relation=e["relation"], source_ids=list(e["source_ids"]),
+                       edge_type=e["edge_type"], weight=e["weight"], relations=[rel])
     return G
 
 
