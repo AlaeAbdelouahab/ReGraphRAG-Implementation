@@ -1,16 +1,17 @@
 {
-  "Netfilter Return Verdicts": [
-    "What are the standard verdict values returned by a netfilter hook callback?",
-    "How does returning NF_ACCEPT or NF_DROP affect the lifecycle of an incoming packet?",
-    "What happens to packet traversal when a netfilter callback returns NF_QUEUE or NF_STOLEN?"
+  "Netfilter Verdict Codes and Execution Flow": [
+    "What are the standard return verdicts of a Linux Netfilter hook callback and their effects?",
+    "How does returning NF_QUEUE or NF_STOLEN from a Netfilter callback alter packet traversal?",
+    "What occurs within the kernel networking stack when a Netfilter hook returns NF_DROP?"
   ],
-  "Packet and Metadata Modification": [
-    "How does modifying IP or transport headers inside a netfilter callback impact packet traversal?",
-    "How does setting an nfmark in a netfilter hook callback influence subsequent routing decisions?",
-    "How can netfilter hook callbacks interact with connection tracking to alter packet flow?"
+  "Hook Locations and Routing Pipeline Interaction": [
+    "Which Netfilter hook points process an incoming packet from ingress to local delivery?",
+    "How does a hook callback executed at NF_INET_PRE_ROUTING influence IP routing decisions?",
+    "How does Netfilter callback priority determine the order of packet traversal through registered hooks?"
   ],
-  "Hook Stages and Registration Priority": [
-    "What sequence of netfilter hooks does an incoming packet encounter in the Linux network stack?",
-    "How does hook priority determine the execution order of multiple netfilter callbacks on a received packet?"
+  "Packet Manipulation and Metadata Modification": [
+    "How do sk_buff header modifications inside a Netfilter callback change downstream packet handling?",
+    "How does altering skb mark or nfmark in a Netfilter callback affect policy routing?",
+    "How can a Netfilter hook callback associate connection tracking states with a received packet?"
   ]
 }

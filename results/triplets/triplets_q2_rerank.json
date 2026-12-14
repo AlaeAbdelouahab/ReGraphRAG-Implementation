@@ -5,51 +5,12 @@
     "object": "skb->data pointer",
     "subject_id": "eth_type_trans",
     "object_id": "skb_data_pointer",
-    "perspective": "Header and Pointer Manipulation",
+    "perspective": "SKB Buffer and Header Manipulation",
     "edge_type": "original",
     "source_ids": [
       "d6"
     ],
-    "score": 0.6836475133895874
-  },
-  {
-    "subject": "sk_buff",
-    "predicate": "represents",
-    "object": "packet",
-    "subject_id": "sk_buff",
-    "object_id": "packet",
-    "perspective": "Network Stack Receive Flow",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": 0.5533685088157654
-  },
-  {
-    "subject": "skb->data pointer",
-    "predicate": "is_member_of",
-    "object": "sk_buff",
-    "subject_id": "skb_data_pointer",
-    "object_id": "sk_buff",
-    "perspective": "Header and Pointer Manipulation",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": 0.5267527103424072
-  },
-  {
-    "subject": "eth_type_trans",
-    "predicate": "sets",
-    "object": "pkt_type",
-    "subject_id": "eth_type_trans",
-    "object_id": "pkt_type",
-    "perspective": "Protocol and Packet Classification",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": 0.6050504446029663
+    "score": 0.6767209768295288
   },
   {
     "subject": "eth_type_trans",
@@ -57,12 +18,51 @@
     "object": "protocol field",
     "subject_id": "eth_type_trans",
     "object_id": "protocol_field",
-    "perspective": "Protocol and Packet Classification",
+    "perspective": "Protocol Detection and Ethertype Resolution",
     "edge_type": "original",
     "source_ids": [
       "d6"
     ],
-    "score": 0.5858765840530396
+    "score": 0.5924981832504272
+  },
+  {
+    "subject": "sk_buff",
+    "predicate": "represents",
+    "object": "packet",
+    "subject_id": "sk_buff",
+    "object_id": "packet",
+    "perspective": "Packet Addressing and Classification",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.596335768699646
+  },
+  {
+    "subject": "eth_type_trans",
+    "predicate": "sets",
+    "object": "pkt_type",
+    "subject_id": "eth_type_trans",
+    "object_id": "pkt_type",
+    "perspective": "Packet Addressing and Classification",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.5995673537254333
+  },
+  {
+    "subject": "skb->data pointer",
+    "predicate": "is_member_of",
+    "object": "sk_buff",
+    "subject_id": "skb_data_pointer",
+    "object_id": "sk_buff",
+    "perspective": "SKB Buffer and Header Manipulation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.531120240688324
   },
   {
     "subject": "protocol field",
@@ -70,25 +70,12 @@
     "object": "sk_buff",
     "subject_id": "protocol_field",
     "object_id": "sk_buff",
-    "perspective": "Network Stack Receive Flow",
+    "perspective": "Packet Addressing and Classification",
     "edge_type": "original",
     "source_ids": [
       "d6"
     ],
-    "score": 0.5016709566116333
-  },
-  {
-    "subject": "skb_network_header",
-    "predicate": "fetches",
-    "object": "L3 header",
-    "subject_id": "skb_network_header",
-    "object_id": "l3_header",
-    "perspective": "Network Stack Receive Flow",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": 0.4693033993244171
+    "score": 0.5274869799613953
   },
   {
     "subject": "pkt_type",
@@ -96,38 +83,12 @@
     "object": "sk_buff",
     "subject_id": "pkt_type",
     "object_id": "sk_buff",
-    "perspective": "Header and Pointer Manipulation",
+    "perspective": "Packet Addressing and Classification",
     "edge_type": "original",
     "source_ids": [
       "d6"
     ],
-    "score": 0.4491122364997864
-  },
-  {
-    "subject": "kfree_skb",
-    "predicate": "discards",
-    "object": "packet",
-    "subject_id": "kfree_skb",
-    "object_id": "packet",
-    "perspective": "Network Stack Receive Flow",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": 0.47019845247268677
-  },
-  {
-    "subject": "skb_transport_header",
-    "predicate": "fetches",
-    "object": "L4 header",
-    "subject_id": "skb_transport_header",
-    "object_id": "l4_header",
-    "perspective": "Network Stack Receive Flow",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": 0.45481395721435547
+    "score": 0.45925265550613403
   },
   {
     "subject": "netdev_alloc_skb",
@@ -135,110 +96,51 @@
     "object": "sk_buff",
     "subject_id": "netdev_alloc_skb",
     "object_id": "sk_buff",
-    "perspective": "Network Stack Receive Flow",
+    "perspective": "SKB Buffer and Header Manipulation",
     "edge_type": "original",
     "source_ids": [
       "d6"
     ],
-    "score": 0.43945059180259705
+    "score": 0.4213217794895172
   },
   {
-    "subject": "sk_buff",
-    "predicate": "includes",
-    "object": "L3 header",
-    "subject_id": "sk_buff",
-    "object_id": "l3_header",
-    "perspective": "Header and Pointer Manipulation",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": 0.40498343110084534
-  },
-  {
-    "subject": "skb_mac_header",
+    "subject": "skb_transport_header",
     "predicate": "fetches",
-    "object": "L2 header",
-    "subject_id": "skb_mac_header",
-    "object_id": "l2_header",
-    "perspective": "Header and Pointer Manipulation",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": 0.3962239623069763
-  },
-  {
-    "subject": "packet",
-    "predicate": "semantically_related_to",
-    "object": "large packet",
-    "subject_id": "packet",
-    "object_id": "large_packet",
-    "perspective": "Header and Pointer Manipulation",
-    "edge_type": "semantic_bridge",
-    "source_ids": [],
-    "score": 0.3845004439353943
-  },
-  {
-    "subject": "sk_buff",
-    "predicate": "includes",
     "object": "L4 header",
-    "subject_id": "sk_buff",
+    "subject_id": "skb_transport_header",
     "object_id": "l4_header",
-    "perspective": "Header and Pointer Manipulation",
+    "perspective": "Protocol Detection and Ethertype Resolution",
     "edge_type": "original",
     "source_ids": [
       "d6"
     ],
-    "score": 0.37879300117492676
+    "score": 0.46872612833976746
   },
   {
-    "subject": "packet",
-    "predicate": "semantically_related_to",
-    "object": "kernel",
-    "subject_id": "packet",
-    "object_id": "kernel",
-    "perspective": "Protocol and Packet Classification",
-    "edge_type": "semantic_bridge",
-    "source_ids": [],
-    "score": 0.4549106955528259
-  },
-  {
-    "subject": "Netlink sockets",
-    "predicate": "provide_communication_between",
-    "object": "kernel",
-    "subject_id": "netlink_sockets",
-    "object_id": "kernel",
-    "perspective": "Protocol and Packet Classification",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": 0.3699371814727783
-  },
-  {
-    "subject": "Generic netlink sockets",
-    "predicate": "are_advanced_form_of",
-    "object": "Netlink sockets",
-    "subject_id": "generic_netlink_sockets",
-    "object_id": "netlink_sockets",
-    "perspective": "Protocol and Packet Classification",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": 0.3526607155799866
-  },
-  {
-    "subject": "kernel",
-    "predicate": "semantically_related_to",
+    "subject": "kfree_skb",
+    "predicate": "discards",
     "object": "packet",
-    "subject_id": "kernel",
+    "subject_id": "kfree_skb",
     "object_id": "packet",
-    "perspective": "Network Stack Receive Flow",
-    "edge_type": "semantic_bridge",
-    "source_ids": [],
-    "score": 0.4207688570022583
+    "perspective": "Packet Addressing and Classification",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.47735029458999634
+  },
+  {
+    "subject": "skb_network_header",
+    "predicate": "fetches",
+    "object": "L3 header",
+    "subject_id": "skb_network_header",
+    "object_id": "l3_header",
+    "perspective": "Protocol Detection and Ethertype Resolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.480312705039978
   },
   {
     "subject": "locally generated packets",
@@ -246,24 +148,22 @@
     "object": "network layer",
     "subject_id": "locally_generated_packets",
     "object_id": "network_layer",
-    "perspective": "Network Stack Receive Flow",
+    "perspective": "Protocol Detection and Ethertype Resolution",
     "edge_type": "original",
     "source_ids": [
       "d8"
     ],
-    "score": 0.39976516366004944
+    "score": 0.41456496715545654
   },
   {
-    "subject": "IPsec",
-    "predicate": "has_mode",
-    "object": "transport mode",
-    "subject_id": "ipsec",
-    "object_id": "transport_mode",
-    "perspective": "Network Stack Receive Flow",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": 0.36660003662109375
+    "subject": "eth_type_trans",
+    "predicate": "semantically_related_to",
+    "object": "Generic netlink sockets",
+    "subject_id": "eth_type_trans",
+    "object_id": "generic_netlink_sockets",
+    "perspective": "Packet Addressing and Classification",
+    "edge_type": "semantic_bridge",
+    "source_ids": [],
+    "score": 0.5674563646316528
   }
 ]
