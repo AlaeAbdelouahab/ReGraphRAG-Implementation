@@ -30,13 +30,27 @@ class Node(TypedDict):
     source_ids: list[str]  # Identifiants des passages où apparaît l'entité.
 
 
-class OriginalEdgeAttributes(TypedDict):
-    """Attributs d'une relation originale dans le graphe NetworkX."""
+class OrientedRelation(TypedDict):
+    """Une relation orientée du corpus (sujet -> objet), avec sa provenance."""
 
-    relation: str                   # Relation extraite du corpus (snake_case).
-    source_ids: list[str]           # Passages justifiant la relation.
+    source: str            # node_id du sujet.
+    relation: str          # Relation extraite du corpus (snake_case).
+    target: str            # node_id de l'objet.
+    source_ids: list[str]  # Passages justifiant cette relation.
+
+
+class OriginalEdgeAttributes(TypedDict):
+    """Attributs d'une arête originale du graphe NetworkX (non orienté).
+
+    Une arête NetworkX relie une paire de noeuds ; "relations" garde TOUTES les
+    relations orientées de cette paire (le graphe seul ne conserve pas le sens).
+    """
+
+    relation: str                   # 1re relation de la paire (compatibilité).
+    source_ids: list[str]           # Union des passages justifiant les relations.
     edge_type: Literal["original"]
     weight: float                   # Coût Dijkstra : 1.0 par saut actuellement.
+    relations: list[OrientedRelation]  # Toutes les relations orientées de la paire.
 
 
 class Edge(OriginalEdgeAttributes):

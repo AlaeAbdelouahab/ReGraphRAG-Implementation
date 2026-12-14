@@ -77,3 +77,16 @@ def test_unknown_doc_id_is_rejected():
         assert False, "un doc_id inconnu doit lever une erreur"
     except ValueError as e:
         assert "d9" in str(e)
+
+def test_build_graph_garde_toutes_les_relations_orientees_d_une_paire():
+    nodes = [{"node_id": i, "name": i, "description": i, "source_ids": ["d1"]} for i in ("a", "b")]
+    e = lambda s, r, t, d: {"source": s, "relation": r, "target": t, "source_ids": [d],
+                            "edge_type": "original", "weight": 1.0}
+    edges = [e("a", "uses", "b", "d1"), e("b", "is_used_by", "a", "d2"), e("a", "part_of", "b", "d3")]
+    G = cg.build_graph(nodes, edges)
+    assert G.number_of_edges() == 1                       # topologie inchangée : une paire = une arête
+    attrs = G.edges["a", "b"]
+    assert [(r["source"], r["relation"], r["target"]) for r in attrs["relations"]] == [
+        ("a", "uses", "b"), ("b", "is_used_by", "a"), ("a", "part_of", "b")]
+    assert attrs["relation"] == "uses" and attrs["weight"] == 1.0   # champs d'avant inchangés (Dijkstra)
+    assert attrs["source_ids"] == ["d1", "d2", "d3"]
