@@ -1,0 +1,7 @@
+{
+  "pimd daemon": "pimd",
+  "mrouted daemon": "mrouted",
+  "internet group management protocol (igmp) protocol": "IGMP",
+  "netfilter hook callback": "netfilter hook",
+  "skb": "sk_buff"
+}

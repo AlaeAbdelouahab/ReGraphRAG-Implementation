@@ -50,19 +50,34 @@ TEXT:
 
 
 # ---------------------------------------------------------------- LLM (meme appel que l'equipe : Gemini, JSON)
+class DailyQuotaExceeded(Exception):
+    """Quota journalier epuise : inutile de reessayer avant demain."""
+
+
 def call_with_retries(fn, attempts=6, base_delay=10, sleep=time.sleep):
-    """Reessaie quand le service est surcharge (503), limite (429) ou renvoie un JSON invalide.
-    Attente : 10 s, 20 s, 40 s, 60 s, 60 s entre deux essais."""
+    """Reessaie : service surcharge (5xx), limite par minute (429) ou JSON invalide.
+    Quota journalier epuise : arret immediat. Autres erreurs (cle invalide, requete incorrecte) : arret immediat."""
     for attempt in range(attempts):
         try:
             return fn()
         except Exception as e:
-            if attempt == attempts - 1:
+            msg = str(e)
+            if "PerDay" in msg or "per day" in msg.lower():
+                raise DailyQuotaExceeded(msg[:200]) from e
+            code = getattr(e, "code", None)
+            if code is None:
+                code = next((c for c in (429, 500, 502, 503, 504) if str(c) in msg[:20]), None)
+            reseau = (isinstance(e, (ConnectionError, TimeoutError, OSError))
+          or type(e).__module__.split(".")[0] in ("httpx", "httpx2", "httpcore", "httpcore2", "h11"))
+            temporaire = (code in (429, 500, 502, 503, 504)
+              or isinstance(e, json.JSONDecodeError)
+              or reseau)
+            if not temporaire or attempt == attempts - 1:
                 raise
             wait = min(60, base_delay * 2 ** attempt)
             print(f"  essai {attempt + 1}/{attempts} echoue ({type(e).__name__}) : nouvel essai dans {wait} s")
             sleep(wait)
-
+    
 
 def make_gemini_llm(model=None):
     """Retourne llm(prompt) -> dict. La cle est lue dans .env (GEMINI_API_KEY), jamais dans le code."""
@@ -126,25 +141,47 @@ def split_chunks(text, max_words=180):
     return chunks
 
 
-def extract_triplets(docs, llm, cache_path=AUTO / "llm_cache.json", refresh=False):
-    """Un appel LLM par passage ; la reponse est gardee dans un cache (pas de nouvel appel si le texte n'a pas change)."""
+def extract_triplets(docs, llm, cache_path=AUTO / "llm_cache.json", refresh=False, max_calls=None, cache_only=False):
+    """Un appel LLM par morceau ; reponses gardees dans un cache.
+    max_calls : nombre maximal d'appels pour cette execution. Si le quota journalier est atteint,
+    on s'arrete proprement : les morceaux deja en cache sont gardes, les autres seront faits au prochain lancement."""
     cache_path = Path(cache_path)
     cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
     triplets, seen = [], set()
+    calls, stopped, missing = 0, False, 0
     for d in docs:
         for i, chunk in enumerate(split_chunks(d["text"]), start=1):
             key = d["doc_id"] + ":" + hashlib.md5((PROMPT + chunk).encode("utf-8")).hexdigest()[:10]
+            if cache_only and key not in cache:     # mode --cache-only : on n'appelle jamais le LLM
+                missing += 1
+                continue
             if refresh or key not in cache:
+                if stopped or (max_calls is not None and calls >= max_calls):
+                    stopped = True
+                    continue
                 print(f"appel du LLM pour {d['doc_id']} (morceau {i}) ...")
-                cache[key] = llm(PROMPT.format(text=chunk))     # les reessais sont geres dans make_gemini_llm
+                try:
+                    cache[key] = llm(PROMPT.format(text=chunk))
+                except DailyQuotaExceeded as e:
+                    print(f"  quota journalier atteint, arret : {e}")
+                    stopped = True
+                    continue
+                calls += 1
                 cache_path.parent.mkdir(parents=True, exist_ok=True)
                 cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
+            if key not in cache:
+                continue
             for t in clean_result(cache[key], d["doc_id"]):
                 k = (d["doc_id"], t["head"].lower(), t["relation"], t["tail"].lower())
-                if k not in seen:               # meme triplet trouve dans deux morceaux : on le garde une fois
+                if k not in seen:
                     seen.add(k)
                     triplets.append(t)
+    if missing:
+              print(f"{missing} morceaux absents du cache, ignores (--cache-only).")
+    if stopped:
+        print("EXTRACTION INCOMPLETE : relance la meme commande quand le quota est revenu (le cache evite de tout refaire).")
     return triplets
+    
 
 
 # ---------------------------------------------------------------- Comparaison avec le graphe manuel

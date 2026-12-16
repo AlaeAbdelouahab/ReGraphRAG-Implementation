@@ -18,9 +18,9 @@ if __name__=="__main__":
     v ={nom: embed(texte) for nom,texte in phrases.items()}
     print (v)
 
-print("Taille d'un vecteur :", v["A"].shape)
-print("Longueur du vecteur :", round(float(np.linalg.norm(v["A"])), 3))
+    print("Taille d'un vecteur :", v["A"].shape)
+    print("Longueur du vecteur :", round(float(np.linalg.norm(v["A"])), 3))
 
-print("A vs B (même sens)    :", round(float(np.dot(v["A"], v["B"])), 3))
-print("A vs C (sans rapport) :", round(float(np.dot(v["A"], v["C"])), 3))
+    print("A vs B (même sens)    :", round(float(np.dot(v["A"], v["B"])), 3))
+    print("A vs C (sans rapport) :", round(float(np.dot(v["A"], v["C"])), 3))
  

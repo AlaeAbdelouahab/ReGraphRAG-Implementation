@@ -1,0 +1,4532 @@
+{
+ "d5:5ffaf15e7e": {
+  "entities": [
+   {
+    "name": "routing subsystem",
+    "description": "A subsystem where lookups are performed for incoming and outgoing packets to determine forwarding and interface selection."
+   },
+   {
+    "name": "netfilter subsystem",
+    "description": "A kernel subsystem providing hook callbacks and serving as the infrastructure for the iptables userspace package."
+   },
+   {
+    "name": "netfilter hooks",
+    "description": "Callbacks located at five points in the network stack that influence packet traversal based on their verdicts."
+   },
+   {
+    "name": "NF_INET_PRE_ROUTING",
+    "description": "The first netfilter hook point encountered by a received packet before a routing lookup is performed."
+   },
+   {
+    "name": "NF_HOOK()",
+    "description": "A macro that invokes netfilter hook callbacks."
+   },
+   {
+    "name": "NF_DROP",
+    "description": "A netfilter callback verdict that causes a packet to be discarded."
+   },
+   {
+    "name": "NF_ACCEPT",
+    "description": "A netfilter callback verdict that allows a packet to continue its traversal as usual."
+   },
+   {
+    "name": "nf_register_hook()",
+    "description": "A method used to register netfilter hook callbacks."
+   },
+   {
+    "name": "nf_register_hooks()",
+    "description": "A method used to register netfilter hook callbacks."
+   },
+   {
+    "name": "iptables",
+    "description": "A userspace package for which the kernel netfilter subsystem serves as the infrastructure."
+   },
+   {
+    "name": "connection tracking layer",
+    "description": "A layer of netfilter described in the context of the netfilter subsystem."
+   },
+   {
+    "name": "IPsec subsystem",
+    "description": "A subsystem that can influence packet traversal when a packet matches a configured IPsec policy."
+   },
+   {
+    "name": "IPsec",
+    "description": "A network layer security solution that has transport and tunnel modes and is mandatory in IPv6."
+   },
+   {
+    "name": "ESP",
+    "description": "A protocol used by IPsec to provide network layer security."
+   },
+   {
+    "name": "AH",
+    "description": "A protocol used by IPsec to provide network layer security."
+   },
+   {
+    "name": "IPv4",
+    "description": "A network protocol specification where IPsec is optional."
+   },
+   {
+    "name": "IPv6",
+    "description": "A network protocol specification according to which IPsec is mandatory."
+   },
+   {
+    "name": "ttl",
+    "description": "A field in the IPv4 header that is decremented by 1 at each forwarding device."
+   },
+   {
+    "name": "IPv4 header",
+    "description": "A packet header containing fields such as ttl and a checksum."
+   },
+   {
+    "name": "checksum",
+    "description": "A value of the IPv4 header that must be recalculated when the ttl is decremented."
+   },
+   {
+    "name": "ICMPv4",
+    "description": "A protocol used to send a Time Exceeded message when a forwarded packet's ttl reaches 0."
+   },
+   {
+    "name": "hop_limit",
+    "description": "The hop counter in the IPv6 header analogous to the IPv4 ttl field."
+   },
+   {
+    "name": "IPv6 header",
+    "description": "A network layer header that contains the hop_limit hop counter."
+   },
+   {
+    "name": "IGMP",
+    "description": "The protocol that handles multicast membership in IPv4."
+   },
+   {
+    "name": "pimd",
+    "description": "A userspace multicast routing daemon used when a host is configured as a multicast router."
+   },
+   {
+    "name": "mrouted",
+    "description": "A userspace multicast routing daemon used in multicast routing."
+   }
+  ],
+  "relations": [
+   {
+    "head": "NF_HOOK()",
+    "relation": "invokes",
+    "tail": "netfilter hooks"
+   },
+   {
+    "head": "nf_register_hook()",
+    "relation": "registers",
+    "tail": "netfilter hooks"
+   },
+   {
+    "head": "nf_register_hooks()",
+    "relation": "registers",
+    "tail": "netfilter hooks"
+   },
+   {
+    "head": "NF_INET_PRE_ROUTING",
+    "relation": "is_point_of",
+    "tail": "netfilter hooks"
+   },
+   {
+    "head": "netfilter hooks",
+    "relation": "are_callbacks_of",
+    "tail": "netfilter subsystem"
+   },
+   {
+    "head": "netfilter subsystem",
+    "relation": "is_infrastructure_for",
+    "tail": "iptables"
+   },
+   {
+    "head": "connection tracking layer",
+    "relation": "is_part_of",
+    "tail": "netfilter subsystem"
+   },
+   {
+    "head": "IPsec",
+    "relation": "uses",
+    "tail": "ESP"
+   },
+   {
+    "head": "IPsec",
+    "relation": "uses",
+    "tail": "AH"
+   },
+   {
+    "head": "IPsec",
+    "relation": "is_mandatory_in",
+    "tail": "IPv6"
+   },
+   {
+    "head": "IPsec",
+    "relation": "is_optional_in",
+    "tail": "IPv4"
+   },
+   {
+    "head": "ttl",
+    "relation": "is_member_of",
+    "tail": "IPv4 header"
+   },
+   {
+    "head": "checksum",
+    "relation": "depends_on",
+    "tail": "IPv4 header"
+   },
+   {
+    "head": "checksum",
+    "relation": "depends_on",
+    "tail": "ttl"
+   },
+   {
+    "head": "hop_limit",
+    "relation": "is_part_of",
+    "tail": "IPv6 header"
+   },
+   {
+    "head": "IGMP",
+    "relation": "handles_multicast_membership_in",
+    "tail": "IPv4"
+   }
+  ]
+ },
+ "d5:6df8dfe308": {
+  "entities": [
+   {
+    "name": "packet",
+    "description": "Units of data that can be destined to or received on the local host, passed through protocol layers, or forwarded."
+   },
+   {
+    "name": "local host",
+    "description": "The local machine to which packets can be destined, on which outgoing packets are generated, or on which packets are received."
+   },
+   {
+    "name": "network layer (L3)",
+    "description": "The layer to which packets destined to the local host are passed, and from which they are passed to the transport layer (L4)."
+   },
+   {
+    "name": "transport layer (L4)",
+    "description": "The layer to which packets are passed from the network layer (L3)."
+   },
+   {
+    "name": "outgoing packet",
+    "description": "Packets that are generated on the local host and sent outside."
+   }
+  ],
+  "relations": [
+   {
+    "head": "packet",
+    "relation": "destined_to",
+    "tail": "local host"
+   },
+   {
+    "head": "packet",
+    "relation": "passed_to",
+    "tail": "network layer (L3)"
+   },
+   {
+    "head": "network layer (L3)",
+    "relation": "passes_to",
+    "tail": "transport layer (L4)"
+   },
+   {
+    "head": "outgoing packet",
+    "relation": "generated_on",
+    "tail": "local host"
+   },
+   {
+    "head": "packet",
+    "relation": "received_on",
+    "tail": "local host"
+   }
+  ]
+ },
+ "d5:3cd10273f2": {
+  "entities": [
+   {
+    "name": "packet",
+    "description": "An incoming or outgoing network data unit that traverses the network stack."
+   },
+   {
+    "name": "routing subsystem",
+    "description": "A subsystem where lookups are performed for each packet to determine forwarding and interface decisions."
+   },
+   {
+    "name": "network stack",
+    "description": "The networking framework traversed by packets, containing five netfilter hook points."
+   },
+   {
+    "name": "netfilter subsystem",
+    "description": "A kernel subsystem providing infrastructure for iptables, containing hook callbacks and a connection tracking layer."
+   },
+   {
+    "name": "netfilter hook",
+    "description": "A callback of the netfilter subsystem that handles packets at designated points in the network stack."
+   },
+   {
+    "name": "NF_INET_PRE_ROUTING",
+    "description": "The first netfilter hook point encountered by a received packet before a routing lookup is performed."
+   },
+   {
+    "name": "NF_HOOK()",
+    "description": "A macro that invokes a netfilter hook callback to handle a packet."
+   },
+   {
+    "name": "verdict",
+    "description": "The result returned by a netfilter callback that determines the subsequent traversal of a packet in the networking stack."
+   },
+   {
+    "name": "NF_DROP",
+    "description": "A verdict that causes a packet to be discarded."
+   },
+   {
+    "name": "NF_ACCEPT",
+    "description": "A verdict that allows a packet to continue its traversal as usual."
+   },
+   {
+    "name": "nf_register_hook()",
+    "description": "A method used to register netfilter hook callbacks."
+   },
+   {
+    "name": "nf_register_hooks()",
+    "description": "A method used to register netfilter hook callbacks."
+   },
+   {
+    "name": "netfilter kernel module",
+    "description": "A kernel module in which invocations of nf_register_hook() or nf_register_hooks() are encountered."
+   },
+   {
+    "name": "iptables",
+    "description": "A userspace package for which the kernel netfilter subsystem serves as the infrastructure."
+   },
+   {
+    "name": "connection tracking layer",
+    "description": "A layer belonging to the netfilter subsystem."
+   }
+  ],
+  "relations": [
+   {
+    "head": "packet",
+    "relation": "undergoes_lookup_in",
+    "tail": "routing subsystem"
+   },
+   {
+    "head": "routing subsystem",
+    "relation": "determines_traversal_of",
+    "tail": "packet"
+   },
+   {
+    "head": "netfilter hook",
+    "relation": "is_callback_of",
+    "tail": "netfilter subsystem"
+   },
+   {
+    "head": "netfilter hook",
+    "relation": "registered_in",
+    "tail": "network stack"
+   },
+   {
+    "head": "NF_INET_PRE_ROUTING",
+    "relation": "is_first_hook_point_of",
+    "tail": "packet"
+   },
+   {
+    "head": "NF_INET_PRE_ROUTING",
+    "relation": "occurs_before_lookup_in",
+    "tail": "routing subsystem"
+   },
+   {
+    "head": "NF_HOOK()",
+    "relation": "invokes",
+    "tail": "netfilter hook"
+   },
+   {
+    "head": "netfilter hook",
+    "relation": "handles",
+    "tail": "packet"
+   },
+   {
+    "head": "netfilter hook",
+    "relation": "returns",
+    "tail": "verdict"
+   },
+   {
+    "head": "verdict",
+    "relation": "determines_traversal_of",
+    "tail": "packet"
+   },
+   {
+    "head": "NF_DROP",
+    "relation": "discards",
+    "tail": "packet"
+   },
+   {
+    "head": "NF_ACCEPT",
+    "relation": "allows_traversal_of",
+    "tail": "packet"
+   },
+   {
+    "head": "nf_register_hook()",
+    "relation": "registers",
+    "tail": "netfilter hook"
+   },
+   {
+    "head": "nf_register_hooks()",
+    "relation": "registers",
+    "tail": "netfilter hook"
+   },
+   {
+    "head": "netfilter kernel module",
+    "relation": "invokes",
+    "tail": "nf_register_hook()"
+   },
+   {
+    "head": "netfilter kernel module",
+    "relation": "invokes",
+    "tail": "nf_register_hooks()"
+   },
+   {
+    "head": "netfilter subsystem",
+    "relation": "is_infrastructure_for",
+    "tail": "iptables"
+   },
+   {
+    "head": "netfilter subsystem",
+    "relation": "includes",
+    "tail": "connection tracking layer"
+   }
+  ]
+ },
+ "d5:7baf1b33d1": {
+  "entities": [
+   {
+    "name": "netfilter hooks",
+    "description": "Hooks that can influence packet traversal."
+   },
+   {
+    "name": "packet traversal",
+    "description": "The processing path of packets that can be influenced by netfilter hooks and the IPsec subsystem."
+   },
+   {
+    "name": "IPsec subsystem",
+    "description": "A subsystem that can influence packet traversal, such as when a packet matches a configured IPsec policy."
+   },
+   {
+    "name": "IPsec policy",
+    "description": "A configured policy that, when matched, allows the IPsec subsystem to influence packet traversal."
+   },
+   {
+    "name": "IPsec",
+    "description": "A network layer security solution that uses ESP and AH, supports transport and tunnel modes, and serves as a basis for many VPN solutions."
+   },
+   {
+    "name": "ESP",
+    "description": "A protocol used by IPsec."
+   },
+   {
+    "name": "AH",
+    "description": "A protocol used by IPsec."
+   },
+   {
+    "name": "IPv6",
+    "description": "A protocol specification according to which IPsec is mandatory."
+   },
+   {
+    "name": "IPv4",
+    "description": "A protocol specification in which IPsec is optional, though implemented by most operating systems including Linux."
+   },
+   {
+    "name": "Linux",
+    "description": "An operating system that implemented IPsec in IPv4."
+   },
+   {
+    "name": "transport mode",
+    "description": "One of the two modes of operation of IPsec."
+   },
+   {
+    "name": "tunnel mode",
+    "description": "One of the two modes of operation of IPsec."
+   },
+   {
+    "name": "virtual private network (VPN)",
+    "description": "Solutions for which IPsec is used as a basis."
+   },
+   {
+    "name": "NAT",
+    "description": "Network address translation through which problems occur when working with IPsec."
+   },
+   {
+    "name": "IPsec NAT traversal",
+    "description": "A solution for problems that occur when working with IPsec through a NAT."
+   }
+  ],
+  "relations": [
+   {
+    "head": "netfilter hooks",
+    "relation": "influences",
+    "tail": "packet traversal"
+   },
+   {
+    "head": "IPsec subsystem",
+    "relation": "influences",
+    "tail": "packet traversal"
+   },
+   {
+    "head": "packet traversal",
+    "relation": "matches",
+    "tail": "IPsec policy"
+   },
+   {
+    "head": "IPsec",
+    "relation": "uses",
+    "tail": "ESP"
+   },
+   {
+    "head": "IPsec",
+    "relation": "uses",
+    "tail": "AH"
+   },
+   {
+    "head": "IPsec",
+    "relation": "is_mandatory_in",
+    "tail": "IPv6"
+   },
+   {
+    "head": "IPsec",
+    "relation": "is_optional_in",
+    "tail": "IPv4"
+   },
+   {
+    "head": "Linux",
+    "relation": "implemented",
+    "tail": "IPsec"
+   },
+   {
+    "head": "IPsec",
+    "relation": "has_mode_of_operation",
+    "tail": "transport mode"
+   },
+   {
+    "head": "IPsec",
+    "relation": "has_mode_of_operation",
+    "tail": "tunnel mode"
+   },
+   {
+    "head": "IPsec",
+    "relation": "used_as_basis_for",
+    "tail": "virtual private network (VPN)"
+   },
+   {
+    "head": "IPsec NAT traversal",
+    "relation": "solves_problems_through",
+    "tail": "NAT"
+   }
+  ]
+ },
+ "d5:58c024879f": {
+  "entities": [
+   {
+    "name": "packet",
+    "description": "A unit of data being forwarded whose traversal can be influenced by header fields and which is discarded when ttl reaches 0."
+   },
+   {
+    "name": "ttl",
+    "description": "A field and member of the IPv4 header that is decremented by 1 in each forwarding device and causes packet discard when reaching 0."
+   },
+   {
+    "name": "IPv4 header",
+    "description": "A header of a forwarded packet that contains the ttl member and a checksum."
+   },
+   {
+    "name": "forwarding device",
+    "description": "A device that forwards packets and decrements the ttl field by 1."
+   },
+   {
+    "name": "checksum",
+    "description": "A field of the IPv4 header that depends on the IPv4 header and must be recalculated when the ttl is decremented."
+   },
+   {
+    "name": "ICMPv4 message",
+    "description": "A message sent back when the ttl reaches 0 to avoid an endless journey of a forwarded packet."
+   },
+   {
+    "name": "Time Exceeded",
+    "description": "A message type of the ICMPv4 message sent back when ttl reaches 0."
+   },
+   {
+    "name": "TTL Count Exceeded",
+    "description": "A code included in the ICMPv4 Time Exceeded message."
+   },
+   {
+    "name": "IPv4 subsystem",
+    "description": "A subsystem that deals with IPv4 header and ttl processing."
+   },
+   {
+    "name": "IPv6",
+    "description": "A protocol that has an IPv6 header and supports ICMP."
+   },
+   {
+    "name": "IPv6 header",
+    "description": "A header in IPv6 that contains the hop_limit hop counter."
+   },
+   {
+    "name": "hop_limit",
+    "description": "The hop counter in the IPv6 header that is the IPv6 equivalent of ttl."
+   },
+   {
+    "name": "IPv6 subsystem",
+    "description": "A subsystem that deals with IPv6 and its hop_limit."
+   },
+   {
+    "name": "ICMP",
+    "description": "A protocol utilized in both IPv4 and IPv6."
+   },
+   {
+    "name": "IPv4",
+    "description": "A protocol environment that includes the IPv4 header, ICMP, and the IPv4 subsystem."
+   }
+  ],
+  "relations": [
+   {
+    "head": "ttl",
+    "relation": "is_field_in",
+    "tail": "IPv4 header"
+   },
+   {
+    "head": "ttl",
+    "relation": "is_member_of",
+    "tail": "IPv4 header"
+   },
+   {
+    "head": "IPv4 header",
+    "relation": "is_header_of",
+    "tail": "packet"
+   },
+   {
+    "head": "ttl",
+    "relation": "influences_traversal_of",
+    "tail": "packet"
+   },
+   {
+    "head": "forwarding device",
+    "relation": "decrements",
+    "tail": "ttl"
+   },
+   {
+    "head": "forwarding device",
+    "relation": "forwards",
+    "tail": "packet"
+   },
+   {
+    "head": "ttl",
+    "relation": "triggers_discard_of",
+    "tail": "packet"
+   },
+   {
+    "head": "ttl",
+    "relation": "triggers_send_of",
+    "tail": "ICMPv4 message"
+   },
+   {
+    "head": "ICMPv4 message",
+    "relation": "is_message_of",
+    "tail": "Time Exceeded"
+   },
+   {
+    "head": "ICMPv4 message",
+    "relation": "has_code",
+    "tail": "TTL Count Exceeded"
+   },
+   {
+    "head": "checksum",
+    "relation": "is_checksum_of",
+    "tail": "IPv4 header"
+   },
+   {
+    "head": "checksum",
+    "relation": "depends_on",
+    "tail": "IPv4 header"
+   },
+   {
+    "head": "IPv4 subsystem",
+    "relation": "deals_with",
+    "tail": "IPv4 header"
+   },
+   {
+    "head": "hop_limit",
+    "relation": "is_hop_counter_in",
+    "tail": "IPv6 header"
+   },
+   {
+    "head": "IPv6 header",
+    "relation": "belongs_to",
+    "tail": "IPv6"
+   },
+   {
+    "head": "IPv6 subsystem",
+    "relation": "deals_with",
+    "tail": "IPv6"
+   },
+   {
+    "head": "IPv6 subsystem",
+    "relation": "deals_with",
+    "tail": "hop_limit"
+   },
+   {
+    "head": "ICMP",
+    "relation": "operates_in",
+    "tail": "IPv4"
+   },
+   {
+    "head": "ICMP",
+    "relation": "operates_in",
+    "tail": "IPv6"
+   }
+  ]
+ },
+ "d5:d1ed2cb017": {
+  "entities": [
+   {
+    "name": "packet",
+    "description": "A unit of network data that traverses the networking stack through either the receive path or the transmit path."
+   },
+   {
+    "name": "networking stack",
+    "description": "The subsystem traversed by packets during receive or transmit operations."
+   },
+   {
+    "name": "receive path",
+    "description": "A path in the networking stack also known as the Rx path or ingress traffic."
+   },
+   {
+    "name": "transmit path",
+    "description": "A path in the networking stack also known as the Tx path or egress traffic."
+   },
+   {
+    "name": "multicast packet",
+    "description": "A type of packet that can be processed by a group of hosts."
+   },
+   {
+    "name": "unicast packet",
+    "description": "A packet destined to a specified host."
+   },
+   {
+    "name": "multicast",
+    "description": "A communication method used in streaming media applications to consume fewer network resources."
+   },
+   {
+    "name": "host",
+    "description": "A network node that joins and leaves multicast groups and can be configured as a multicast router."
+   },
+   {
+    "name": "multicast group",
+    "description": "A group of hosts that can process multicast packets and can be joined or left by a host."
+   },
+   {
+    "name": "IPv4",
+    "description": "A network protocol layer in which multicast traffic is handled and the Internet Group Management Protocol (IGMP) protocol manages multicast membership."
+   },
+   {
+    "name": "Internet Group Management Protocol (IGMP) protocol",
+    "description": "A protocol that handles multicast membership in IPv4."
+   },
+   {
+    "name": "multicast membership",
+    "description": "The status of hosts belonging to multicast groups, handled in IPv4 by the Internet Group Management Protocol (IGMP) protocol."
+   },
+   {
+    "name": "multicast router",
+    "description": "A role configured on a host where multicast traffic is forwarded rather than delivered to the local host."
+   },
+   {
+    "name": "multicast traffic",
+    "description": "Network traffic destined for a multicast group that is forwarded when a host acts as a multicast router."
+   },
+   {
+    "name": "userspace multicast routing daemon",
+    "description": "A daemon in userspace used in conjunction with multicast routing when a host is configured as a multicast router."
+   },
+   {
+    "name": "pimd daemon",
+    "description": "A userspace multicast routing daemon handled in conjunction with multicast routing."
+   },
+   {
+    "name": "mrouted daemon",
+    "description": "A userspace multicast routing daemon handled in conjunction with multicast routing."
+   },
+   {
+    "name": "multicast routing",
+    "description": "A routing mechanism applied when a host acts as a multicast router in conjunction with a userspace multicast routing daemon."
+   }
+  ],
+  "relations": [
+   {
+    "head": "packet",
+    "relation": "traverses",
+    "tail": "networking stack"
+   },
+   {
+    "head": "packet",
+    "relation": "traverses",
+    "tail": "receive path"
+   },
+   {
+    "head": "packet",
+    "relation": "traverses",
+    "tail": "transmit path"
+   },
+   {
+    "head": "multicast packet",
+    "relation": "processed_by",
+    "tail": "host"
+   },
+   {
+    "head": "unicast packet",
+    "relation": "destined_to",
+    "tail": "host"
+   },
+   {
+    "head": "host",
+    "relation": "joins",
+    "tail": "multicast group"
+   },
+   {
+    "head": "host",
+    "relation": "leaves",
+    "tail": "multicast group"
+   },
+   {
+    "head": "Internet Group Management Protocol (IGMP) protocol",
+    "relation": "handles",
+    "tail": "multicast membership"
+   },
+   {
+    "head": "Internet Group Management Protocol (IGMP) protocol",
+    "relation": "operates_in",
+    "tail": "IPv4"
+   },
+   {
+    "head": "multicast traffic",
+    "relation": "handled_in",
+    "tail": "IPv4"
+   },
+   {
+    "head": "host",
+    "relation": "configured_as",
+    "tail": "multicast router"
+   },
+   {
+    "head": "multicast router",
+    "relation": "forwards",
+    "tail": "multicast traffic"
+   },
+   {
+    "head": "multicast router",
+    "relation": "does_not_deliver_to",
+    "tail": "host"
+   },
+   {
+    "head": "multicast routing",
+    "relation": "handled_in_conjunction_with",
+    "tail": "userspace multicast routing daemon"
+   },
+   {
+    "head": "pimd daemon",
+    "relation": "is_a",
+    "tail": "userspace multicast routing daemon"
+   },
+   {
+    "head": "mrouted daemon",
+    "relation": "is_a",
+    "tail": "userspace multicast routing daemon"
+   }
+  ]
+ },
+ "d5:ee44e3eed3": {
+  "entities": [
+   {
+    "name": "packet",
+    "description": "Data units that can be received destined to the local host, passed between layers, generated and transmitted outside, or forwarded."
+   },
+   {
+    "name": "local host",
+    "description": "The system that receives, generates, transmits, or forwards packets."
+   },
+   {
+    "name": "L3",
+    "description": "The network layer that receives packets destined to the local host and passes them to L4."
+   },
+   {
+    "name": "L4",
+    "description": "The transport layer that receives packets from L3."
+   }
+  ],
+  "relations": [
+   {
+    "head": "packet",
+    "relation": "destined_to",
+    "tail": "local host"
+   },
+   {
+    "head": "packet",
+    "relation": "passed_to",
+    "tail": "L3"
+   },
+   {
+    "head": "L3",
+    "relation": "passes_to",
+    "tail": "L4"
+   },
+   {
+    "head": "packet",
+    "relation": "passed_to",
+    "tail": "L4"
+   },
+   {
+    "head": "local host",
+    "relation": "generates",
+    "tail": "packet"
+   },
+   {
+    "head": "local host",
+    "relation": "transmits",
+    "tail": "packet"
+   },
+   {
+    "head": "local host",
+    "relation": "forwards",
+    "tail": "packet"
+   },
+   {
+    "head": "local host",
+    "relation": "receives",
+    "tail": "packet"
+   }
+  ]
+ },
+ "d5:75ce3205ef": {
+  "entities": [
+   {
+    "name": "packet",
+    "description": "An incoming or outgoing data unit whose traversal in the network stack is determined by routing subsystem lookups and netfilter hook callbacks."
+   },
+   {
+    "name": "routing subsystem",
+    "description": "A subsystem where a lookup is performed for each packet to decide whether it should be forwarded and on which interface it should be sent."
+   },
+   {
+    "name": "network stack",
+    "description": "The networking stack traversed by packets, containing five points where netfilter hook callbacks can be registered."
+   },
+   {
+    "name": "netfilter subsystem",
+    "description": "A kernel subsystem providing five hook points in the network stack, serving as the infrastructure for iptables and containing a connection tracking layer."
+   },
+   {
+    "name": "netfilter hook",
+    "description": "A callback of the netfilter subsystem registered at points in the network stack to handle packets and return verdicts."
+   },
+   {
+    "name": "NF_INET_PRE_ROUTING",
+    "description": "The first netfilter hook point of a received packet, occurring before a routing lookup is performed."
+   },
+   {
+    "name": "NF_HOOK()",
+    "description": "A macro that invokes netfilter hook callbacks to handle a packet."
+   },
+   {
+    "name": "verdict",
+    "description": "The result returned by a netfilter callback that determines the subsequent traversal of a packet in the network stack."
+   },
+   {
+    "name": "NF_DROP",
+    "description": "A verdict that causes a packet to be discarded."
+   },
+   {
+    "name": "NF_ACCEPT",
+    "description": "A verdict that causes a packet to continue its traversal as usual."
+   },
+   {
+    "name": "nf_register_hook()",
+    "description": "A method used to register netfilter hook callbacks, invoked for example in netfilter kernel modules."
+   },
+   {
+    "name": "nf_register_hooks()",
+    "description": "A method used to register netfilter hook callbacks, invoked for example in netfilter kernel modules."
+   },
+   {
+    "name": "netfilter kernel module",
+    "description": "Kernel modules that invoke nf_register_hook() or nf_register_hooks() to register callbacks."
+   },
+   {
+    "name": "iptables",
+    "description": "A userspace package for which the kernel netfilter subsystem acts as infrastructure."
+   },
+   {
+    "name": "connection tracking layer",
+    "description": "A layer of the netfilter subsystem."
+   }
+  ],
+  "relations": [
+   {
+    "head": "packet",
+    "relation": "triggers_lookup_in",
+    "tail": "routing subsystem"
+   },
+   {
+    "head": "netfilter hook",
+    "relation": "belongs_to",
+    "tail": "netfilter subsystem"
+   },
+   {
+    "head": "netfilter hook",
+    "relation": "registered_in",
+    "tail": "network stack"
+   },
+   {
+    "head": "NF_INET_PRE_ROUTING",
+    "relation": "is_first_hook_point_for",
+    "tail": "packet"
+   },
+   {
+    "head": "NF_INET_PRE_ROUTING",
+    "relation": "occurs_before_lookup_in",
+    "tail": "routing subsystem"
+   },
+   {
+    "head": "NF_HOOK()",
+    "relation": "invokes",
+    "tail": "netfilter hook"
+   },
+   {
+    "head": "packet",
+    "relation": "handled_by",
+    "tail": "netfilter hook"
+   },
+   {
+    "head": "netfilter hook",
+    "relation": "returns",
+    "tail": "verdict"
+   },
+   {
+    "head": "NF_DROP",
+    "relation": "is_a",
+    "tail": "verdict"
+   },
+   {
+    "head": "NF_ACCEPT",
+    "relation": "is_a",
+    "tail": "verdict"
+   },
+   {
+    "head": "NF_DROP",
+    "relation": "discards",
+    "tail": "packet"
+   },
+   {
+    "head": "NF_ACCEPT",
+    "relation": "continues_traversal_of",
+    "tail": "packet"
+   },
+   {
+    "head": "nf_register_hook()",
+    "relation": "registers",
+    "tail": "netfilter hook"
+   },
+   {
+    "head": "nf_register_hooks()",
+    "relation": "registers",
+    "tail": "netfilter hook"
+   },
+   {
+    "head": "netfilter kernel module",
+    "relation": "invokes",
+    "tail": "nf_register_hook()"
+   },
+   {
+    "head": "netfilter kernel module",
+    "relation": "invokes",
+    "tail": "nf_register_hooks()"
+   },
+   {
+    "head": "netfilter subsystem",
+    "relation": "is_infrastructure_for",
+    "tail": "iptables"
+   },
+   {
+    "head": "connection tracking layer",
+    "relation": "belongs_to",
+    "tail": "netfilter subsystem"
+   }
+  ]
+ },
+ "d5:c96449992b": {
+  "entities": [
+   {
+    "name": "netfilter hooks",
+    "description": "Hooks that can influence packet traversal."
+   },
+   {
+    "name": "packet traversal",
+    "description": "The processing path of a packet that can be influenced by netfilter hooks and the IPsec subsystem."
+   },
+   {
+    "name": "IPsec subsystem",
+    "description": "A subsystem that can influence packet traversal, such as when matching a configured IPsec policy."
+   },
+   {
+    "name": "IPsec policy",
+    "description": "A configured policy that can be matched to influence packet traversal."
+   },
+   {
+    "name": "IPsec",
+    "description": "A network layer security solution that uses ESP and AH protocols and operates in transport or tunnel mode."
+   },
+   {
+    "name": "ESP",
+    "description": "A protocol used by IPsec."
+   },
+   {
+    "name": "AH",
+    "description": "A protocol used by IPsec."
+   },
+   {
+    "name": "IPv6 specification",
+    "description": "The specification according to which IPsec is mandatory."
+   },
+   {
+    "name": "IPv4",
+    "description": "A protocol in which IPsec is optional, though implemented by most operating systems including Linux."
+   },
+   {
+    "name": "Linux",
+    "description": "An operating system that implemented IPsec in IPv4."
+   },
+   {
+    "name": "transport mode",
+    "description": "A mode of operation of IPsec."
+   },
+   {
+    "name": "tunnel mode",
+    "description": "A mode of operation of IPsec."
+   },
+   {
+    "name": "VPN",
+    "description": "Virtual private network solutions for many of which IPsec is used as a basis."
+   },
+   {
+    "name": "NAT",
+    "description": "A network mechanism through which problems occur when working with IPsec."
+   },
+   {
+    "name": "IPsec NAT traversal",
+    "description": "A solution for addressing problems that occur when working with IPsec through a NAT."
+   }
+  ],
+  "relations": [
+   {
+    "head": "netfilter hooks",
+    "relation": "can_influence",
+    "tail": "packet traversal"
+   },
+   {
+    "head": "IPsec subsystem",
+    "relation": "can_influence",
+    "tail": "packet traversal"
+   },
+   {
+    "head": "IPsec subsystem",
+    "relation": "matches",
+    "tail": "IPsec policy"
+   },
+   {
+    "head": "IPsec",
+    "relation": "uses",
+    "tail": "ESP"
+   },
+   {
+    "head": "IPsec",
+    "relation": "uses",
+    "tail": "AH"
+   },
+   {
+    "head": "IPsec",
+    "relation": "is_mandatory_according_to",
+    "tail": "IPv6 specification"
+   },
+   {
+    "head": "IPsec",
+    "relation": "is_optional_in",
+    "tail": "IPv4"
+   },
+   {
+    "head": "Linux",
+    "relation": "implemented_in_ipv4",
+    "tail": "IPsec"
+   },
+   {
+    "head": "IPsec",
+    "relation": "has_mode_of_operation",
+    "tail": "transport mode"
+   },
+   {
+    "head": "IPsec",
+    "relation": "has_mode_of_operation",
+    "tail": "tunnel mode"
+   },
+   {
+    "head": "IPsec",
+    "relation": "is_used_as_basis_for",
+    "tail": "VPN"
+   },
+   {
+    "head": "IPsec",
+    "relation": "works_through",
+    "tail": "NAT"
+   },
+   {
+    "head": "IPsec NAT traversal",
+    "relation": "is_solution_for",
+    "tail": "NAT"
+   }
+  ]
+ },
+ "d5:afd3b488cf": {
+  "entities": [
+   {
+    "name": "packet",
+    "description": "A unit of data whose traversal is influenced by the ttl field in its IPv4 header and which is discarded when ttl reaches 0."
+   },
+   {
+    "name": "ttl",
+    "description": "A field and member of the IPv4 header that is decremented by 1 in each forwarding device."
+   },
+   {
+    "name": "IPv4 header",
+    "description": "A packet header that contains the ttl and checksum fields."
+   },
+   {
+    "name": "forwarding device",
+    "description": "A device that decrements the ttl field of a forwarded packet by 1."
+   },
+   {
+    "name": "ICMPv4 message",
+    "description": "A message sent back with type \"Time Exceeded\" and code \"TTL Count Exceeded\" when a packet's ttl reaches 0."
+   },
+   {
+    "name": "Time Exceeded",
+    "description": "An ICMPv4 message sent back when the ttl of a forwarded packet reaches 0."
+   },
+   {
+    "name": "TTL Count Exceeded",
+    "description": "The code included with an ICMPv4 \"Time Exceeded\" message sent when ttl reaches 0."
+   },
+   {
+    "name": "checksum",
+    "description": "A value of the IPv4 header that depends on the IPv4 header and must be recalculated when ttl is decremented."
+   },
+   {
+    "name": "IPv4",
+    "description": "A subsystem and protocol whose header includes ttl and checksum, and which uses ICMP."
+   },
+   {
+    "name": "IPv6",
+    "description": "A subsystem and protocol that features an IPv6 header and uses ICMP."
+   },
+   {
+    "name": "IPv6 header",
+    "description": "A header in IPv6 that contains a hop counter named hop_limit."
+   },
+   {
+    "name": "hop_limit",
+    "description": "The name of the hop counter field located in the IPv6 header."
+   },
+   {
+    "name": "hop counter",
+    "description": "A counter in the IPv6 header that is named hop_limit rather than ttl."
+   },
+   {
+    "name": "ICMP",
+    "description": "A protocol used in both IPv4 and IPv6."
+   }
+  ],
+  "relations": [
+   {
+    "head": "ttl",
+    "relation": "influences_traversal_of",
+    "tail": "packet"
+   },
+   {
+    "head": "ttl",
+    "relation": "is_field_in",
+    "tail": "IPv4 header"
+   },
+   {
+    "head": "ttl",
+    "relation": "is_member_of",
+    "tail": "IPv4 header"
+   },
+   {
+    "head": "IPv4 header",
+    "relation": "belongs_to",
+    "tail": "packet"
+   },
+   {
+    "head": "IPv4 header",
+    "relation": "belongs_to",
+    "tail": "IPv4"
+   },
+   {
+    "head": "forwarding device",
+    "relation": "decrements",
+    "tail": "ttl"
+   },
+   {
+    "head": "ttl",
+    "relation": "discards_on_zero",
+    "tail": "packet"
+   },
+   {
+    "head": "ttl",
+    "relation": "triggers_on_zero",
+    "tail": "ICMPv4 message"
+   },
+   {
+    "head": "ICMPv4 message",
+    "relation": "has_type",
+    "tail": "Time Exceeded"
+   },
+   {
+    "head": "ICMPv4 message",
+    "relation": "has_code",
+    "tail": "TTL Count Exceeded"
+   },
+   {
+    "head": "checksum",
+    "relation": "is_member_of",
+    "tail": "IPv4 header"
+   },
+   {
+    "head": "checksum",
+    "relation": "depends_on",
+    "tail": "IPv4 header"
+   },
+   {
+    "head": "ttl",
+    "relation": "triggers_recalculation_of",
+    "tail": "checksum"
+   },
+   {
+    "head": "hop_limit",
+    "relation": "is_name_of",
+    "tail": "hop counter"
+   },
+   {
+    "head": "hop_limit",
+    "relation": "is_field_in",
+    "tail": "IPv6 header"
+   },
+   {
+    "head": "hop counter",
+    "relation": "is_in",
+    "tail": "IPv6 header"
+   },
+   {
+    "head": "IPv6 header",
+    "relation": "belongs_to",
+    "tail": "IPv6"
+   },
+   {
+    "head": "ICMP",
+    "relation": "used_in",
+    "tail": "IPv4"
+   },
+   {
+    "head": "ICMP",
+    "relation": "used_in",
+    "tail": "IPv6"
+   }
+  ]
+ },
+ "d5:600a73b934": {
+  "entities": [
+   {
+    "name": "packet",
+    "description": "Traverses the networking stack in the receive or transmit path, and can be fragmented or assembled depending on its type."
+   },
+   {
+    "name": "networking stack",
+    "description": "Traversed by packets along either the receive path or the transmit path."
+   },
+   {
+    "name": "receive path",
+    "description": "A traversal path in the networking stack that is also known as the Rx path or ingress traffic."
+   },
+   {
+    "name": "Rx path",
+    "description": "An alternative name for the receive path or ingress traffic."
+   },
+   {
+    "name": "ingress traffic",
+    "description": "An alternative name for the receive path or Rx path."
+   },
+   {
+    "name": "transmit path",
+    "description": "A traversal path in the networking stack that is also known as the Tx path or egress traffic."
+   },
+   {
+    "name": "Tx path",
+    "description": "An alternative name for the transmit path or egress traffic."
+   },
+   {
+    "name": "egress traffic",
+    "description": "An alternative name for the transmit path or Tx path."
+   },
+   {
+    "name": "multicast packet",
+    "description": "A packet that can be processed by a group of hosts."
+   },
+   {
+    "name": "unicast packet",
+    "description": "A packet destined to a specified host."
+   },
+   {
+    "name": "host",
+    "description": "Can process packets as part of a group, receive unicast packets, join and leave multicast groups, or be configured as a multicast router."
+   },
+   {
+    "name": "multicast",
+    "description": "Can be used in streaming media applications in order to consume less network resources."
+   },
+   {
+    "name": "streaming media",
+    "description": "Applications that can use multicast in order to consume less network resources."
+   },
+   {
+    "name": "network resources",
+    "description": "Resources consumed in smaller amounts when streaming media applications use multicast."
+   },
+   {
+    "name": "IPv4",
+    "description": "A protocol whose multicast traffic is handled and whose multicast membership is handled by IGMP."
+   },
+   {
+    "name": "IGMP",
+    "description": "A protocol that handles multicast membership in IPv4."
+   },
+   {
+    "name": "multicast group",
+    "description": "A group of hosts that a host can join and leave."
+   },
+   {
+    "name": "multicast router",
+    "description": "A host configuration where multicast traffic should be forwarded rather than delivered to the local host."
+   },
+   {
+    "name": "multicast traffic",
+    "description": "Traffic in IPv4 that is forwarded rather than delivered locally when a host is configured as a multicast router."
+   },
+   {
+    "name": "userspace multicast routing daemon",
+    "description": "A daemon operating in conjunction with a host configured as a multicast router."
+   },
+   {
+    "name": "pimd",
+    "description": "An example of a userspace multicast routing daemon."
+   },
+   {
+    "name": "mrouted",
+    "description": "An example of a userspace multicast routing daemon."
+   },
+   {
+    "name": "multicast routing",
+    "description": "Cases where a host is configured as a multicast router and handles traffic with a userspace multicast routing daemon."
+   }
+  ],
+  "relations": [
+   {
+    "head": "packet",
+    "relation": "traverses",
+    "tail": "networking stack"
+   },
+   {
+    "head": "receive path",
+    "relation": "is_also_known_as",
+    "tail": "Rx path"
+   },
+   {
+    "head": "receive path",
+    "relation": "is_also_known_as",
+    "tail": "ingress traffic"
+   },
+   {
+    "head": "transmit path",
+    "relation": "is_also_known_as",
+    "tail": "Tx path"
+   },
+   {
+    "head": "transmit path",
+    "relation": "is_also_known_as",
+    "tail": "egress traffic"
+   },
+   {
+    "head": "multicast packet",
+    "relation": "processed_by",
+    "tail": "host"
+   },
+   {
+    "head": "unicast packet",
+    "relation": "destined_to",
+    "tail": "host"
+   },
+   {
+    "head": "streaming media",
+    "relation": "can_use",
+    "tail": "multicast"
+   },
+   {
+    "head": "multicast",
+    "relation": "consumes_less",
+    "tail": "network resources"
+   },
+   {
+    "head": "host",
+    "relation": "joins",
+    "tail": "multicast group"
+   },
+   {
+    "head": "host",
+    "relation": "leaves",
+    "tail": "multicast group"
+   },
+   {
+    "head": "IGMP",
+    "relation": "handles_multicast_membership_in",
+    "tail": "IPv4"
+   },
+   {
+    "head": "host",
+    "relation": "configured_as",
+    "tail": "multicast router"
+   },
+   {
+    "head": "multicast router",
+    "relation": "forwards",
+    "tail": "multicast traffic"
+   },
+   {
+    "head": "multicast router",
+    "relation": "handled_in_conjunction_with",
+    "tail": "userspace multicast routing daemon"
+   },
+   {
+    "head": "pimd",
+    "relation": "is_a",
+    "tail": "userspace multicast routing daemon"
+   },
+   {
+    "head": "mrouted",
+    "relation": "is_a",
+    "tail": "userspace multicast routing daemon"
+   },
+   {
+    "head": "multicast routing",
+    "relation": "involves",
+    "tail": "multicast router"
+   },
+   {
+    "head": "multicast routing",
+    "relation": "handled_in_conjunction_with",
+    "tail": "userspace multicast routing daemon"
+   }
+  ]
+ },
+ "d2:f085ba69ad": {
+  "entities": [
+   {
+    "name": "Linux",
+    "description": "The operating system base for the set-top box."
+   },
+   {
+    "name": "STB",
+    "description": "A Linux-based set-top box used in a VoIP project."
+   },
+   {
+    "name": "VoIP",
+    "description": "A project implemented for a Linux-based set-top box."
+   },
+   {
+    "name": "USB stack",
+    "description": "A subsystem that experienced crashes with certain USB cameras and had almost no documentation."
+   },
+   {
+    "name": "USB camera",
+    "description": "Devices that were involved in crashes within the USB stack."
+   },
+   {
+    "name": "NAT traversal",
+    "description": "A required functionality for which both userspace and kernel solutions were considered."
+   },
+   {
+    "name": "userspace solution",
+    "description": "A NAT traversal solution that was so heavy it caused the device to quickly crash and consumed more CPU."
+   },
+   {
+    "name": "kernel solution",
+    "description": "A NAT traversal solution that proved to be very stable and consumed much less CPU than the userspace solution."
+   },
+   {
+    "name": "CPU",
+    "description": "Processing resource of which the kernel solution consumed much less than the userspace solution."
+   }
+  ],
+  "relations": [
+   {
+    "head": "STB",
+    "relation": "is_based_on",
+    "tail": "Linux"
+   },
+   {
+    "head": "VoIP",
+    "relation": "targeted_to",
+    "tail": "STB"
+   },
+   {
+    "head": "USB stack",
+    "relation": "crashed_with",
+    "tail": "USB camera"
+   },
+   {
+    "head": "userspace solution",
+    "relation": "provides",
+    "tail": "NAT traversal"
+   },
+   {
+    "head": "kernel solution",
+    "relation": "provides",
+    "tail": "NAT traversal"
+   },
+   {
+    "head": "kernel solution",
+    "relation": "took_much_less",
+    "tail": "CPU"
+   }
+  ]
+ },
+ "d2:6e08e1f022": {
+  "entities": [
+   {
+    "name": "Linux kernel",
+    "description": "An operating system kernel covered in a general overview."
+   },
+   {
+    "name": "Linux network stack",
+    "description": "A networking subsystem covered in a general overview alongside the Linux kernel."
+   },
+   {
+    "name": "network device",
+    "description": "A networking component whose implementation is discussed as a topic."
+   },
+   {
+    "name": "socket buffer",
+    "description": "A data structure whose implementation is discussed as a topic."
+   },
+   {
+    "name": "Rx path",
+    "description": "The receive path whose implementation is discussed alongside the Tx path."
+   },
+   {
+    "name": "Tx path",
+    "description": "The transmit path whose implementation is discussed alongside the Rx path."
+   },
+   {
+    "name": "Linux Kernel Networking Development Model",
+    "description": "A development model discussed in a concluding section."
+   }
+  ],
+  "relations": []
+ },
+ "d2:3e137bc510": {
+  "entities": [
+   {
+    "name": "netlink sockets",
+    "description": "A mechanism providing bidirectional communication between userspace and the kernel, used by the networking subsystem and other subsystems."
+   },
+   {
+    "name": "userspace",
+    "description": "An environment that engages in bidirectional communication with the kernel via netlink sockets."
+   },
+   {
+    "name": "kernel",
+    "description": "The core system component that engages in bidirectional communication with userspace via netlink sockets."
+   },
+   {
+    "name": "networking subsystem",
+    "description": "A subsystem that uses netlink sockets for bidirectional communication."
+   },
+   {
+    "name": "generic netlink sockets",
+    "description": "Sockets that can be perceived as advanced netlink sockets."
+   },
+   {
+    "name": "ICMP",
+    "description": "A protocol implemented in both IPv4 and IPv6 that sends error and control messages about the network layer (L3)."
+   },
+   {
+    "name": "L3",
+    "description": "The network layer about which ICMP sends error and control messages."
+   },
+   {
+    "name": "IPv4",
+    "description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets."
+   },
+   {
+    "name": "IPv6",
+    "description": "A protocol in which the ICMP protocol is implemented."
+   },
+   {
+    "name": "IPv4 header",
+    "description": "The header structure associated with the IPv4 protocol."
+   },
+   {
+    "name": "Rx",
+    "description": "A processing path within the IPv4 protocol."
+   },
+   {
+    "name": "Tx",
+    "description": "A processing path within the IPv4 protocol."
+   },
+   {
+    "name": "IP options",
+    "description": "Options defined within the IPv4 protocol."
+   },
+   {
+    "name": "fragmentation",
+    "description": "A required process handled in the IPv4 protocol."
+   },
+   {
+    "name": "defragmentation",
+    "description": "A required process handled in the IPv4 protocol."
+   },
+   {
+    "name": "forwarding packets",
+    "description": "One of the important tasks performed by IPv4."
+   }
+  ],
+  "relations": [
+   {
+    "head": "netlink sockets",
+    "relation": "provides_bidirectional_communication_between",
+    "tail": "userspace"
+   },
+   {
+    "head": "netlink sockets",
+    "relation": "provides_bidirectional_communication_between",
+    "tail": "kernel"
+   },
+   {
+    "head": "networking subsystem",
+    "relation": "uses",
+    "tail": "netlink sockets"
+   },
+   {
+    "head": "generic netlink sockets",
+    "relation": "perceived_as_advanced",
+    "tail": "netlink sockets"
+   },
+   {
+    "head": "ICMP",
+    "relation": "sends_messages_about",
+    "tail": "L3"
+   },
+   {
+    "head": "ICMP",
+    "relation": "implemented_in",
+    "tail": "IPv4"
+   },
+   {
+    "head": "ICMP",
+    "relation": "implemented_in",
+    "tail": "IPv6"
+   },
+   {
+    "head": "IPv4",
+    "relation": "has_structure",
+    "tail": "IPv4 header"
+   },
+   {
+    "head": "IPv4",
+    "relation": "has_path",
+    "tail": "Rx"
+   },
+   {
+    "head": "IPv4",
+    "relation": "has_path",
+    "tail": "Tx"
+   },
+   {
+    "head": "IPv4",
+    "relation": "has_feature",
+    "tail": "IP options"
+   },
+   {
+    "head": "IPv4",
+    "relation": "requires",
+    "tail": "fragmentation"
+   },
+   {
+    "head": "IPv4",
+    "relation": "requires",
+    "tail": "defragmentation"
+   },
+   {
+    "head": "IPv4",
+    "relation": "has_task",
+    "tail": "forwarding packets"
+   }
+  ]
+ },
+ "d2:b25cb0c311": {
+  "entities": [
+   {
+    "name": "IPv4 Routing Subsystem",
+    "description": "A subsystem where lookups are performed, routing tables are organized, optimizations are used, and the IPv4 routing cache was removed."
+   },
+   {
+    "name": "lookup",
+    "description": "An operation performed in the routing subsystem."
+   },
+   {
+    "name": "routing table",
+    "description": "Tables whose organization is covered within the IPv4 routing subsystem."
+   },
+   {
+    "name": "IPv4 routing cache",
+    "description": "A routing cache associated with the IPv4 routing subsystem whose removal is discussed."
+   },
+   {
+    "name": "Multicast Routing",
+    "description": "An advanced routing topic discussed in connection with the routing subsystem."
+   },
+   {
+    "name": "Policy Routing",
+    "description": "An advanced routing topic discussed in connection with the routing subsystem."
+   },
+   {
+    "name": "Multipath Routing",
+    "description": "An advanced routing topic discussed in connection with the routing subsystem."
+   }
+  ],
+  "relations": [
+   {
+    "head": "lookup",
+    "relation": "is_performed_in",
+    "tail": "IPv4 Routing Subsystem"
+   },
+   {
+    "head": "routing table",
+    "relation": "organized_in",
+    "tail": "IPv4 Routing Subsystem"
+   },
+   {
+    "head": "IPv4 routing cache",
+    "relation": "removed_from",
+    "tail": "IPv4 Routing Subsystem"
+   },
+   {
+    "head": "Multicast Routing",
+    "relation": "is_topic_of",
+    "tail": "IPv4 Routing Subsystem"
+   },
+   {
+    "head": "Policy Routing",
+    "relation": "is_topic_of",
+    "tail": "IPv4 Routing Subsystem"
+   },
+   {
+    "head": "Multipath Routing",
+    "relation": "is_topic_of",
+    "tail": "IPv4 Routing Subsystem"
+   }
+  ]
+ },
+ "d3:d149d15b51": {
+  "entities": [
+   {
+    "name": "neighbouring subsystem",
+    "description": "A subsystem explained in the context of ARP and NDISC protocols."
+   },
+   {
+    "name": "ARP",
+    "description": "A protocol used in IPv4."
+   },
+   {
+    "name": "IPv4",
+    "description": "A protocol in which ARP is used."
+   },
+   {
+    "name": "NDISC",
+    "description": "A protocol used in IPv6."
+   },
+   {
+    "name": "IPv6",
+    "description": "A protocol that serves as the inevitable solution to the shortage of IPv4 addresses."
+   },
+   {
+    "name": "DAD",
+    "description": "A duplicate address detection mechanism in IPv6."
+   },
+   {
+    "name": "IPv4 address",
+    "description": "Addresses whose shortage IPv6 is intended to solve."
+   },
+   {
+    "name": "IPv6 address",
+    "description": "A type of address discussed as a topic in IPv6 implementation."
+   },
+   {
+    "name": "IPv6 header",
+    "description": "A header discussed as part of the IPv6 protocol implementation."
+   },
+   {
+    "name": "extension header",
+    "description": "Headers discussed in the context of IPv6 implementation alongside the IPv6 header."
+   },
+   {
+    "name": "autoconfiguration",
+    "description": "A mechanism discussed in the context of IPv6."
+   },
+   {
+    "name": "Rx path",
+    "description": "A receive path discussed as part of IPv6 implementation."
+   },
+   {
+    "name": "forwarding",
+    "description": "A process discussed as part of IPv6 implementation."
+   },
+   {
+    "name": "MLD",
+    "description": "A protocol described in the chapter on IPv6."
+   },
+   {
+    "name": "netfilter",
+    "description": "A subsystem dealing with hooks, Connection Tracking, IP tables, and NAT."
+   },
+   {
+    "name": "netfilter hook",
+    "description": "Hooks in netfilter that can be registered."
+   },
+   {
+    "name": "Connection Tracking",
+    "description": "A feature in the netfilter subsystem that uses callbacks."
+   },
+   {
+    "name": "IP tables",
+    "description": "A component covered in the netfilter subsystem."
+   },
+   {
+    "name": "NAT",
+    "description": "Network Address Translation in netfilter that uses callbacks."
+   },
+   {
+    "name": "callback",
+    "description": "A mechanism used by Connection Tracking and NAT."
+   }
+  ],
+  "relations": [
+   {
+    "head": "ARP",
+    "relation": "is_used_in",
+    "tail": "IPv4"
+   },
+   {
+    "head": "NDISC",
+    "relation": "is_used_in",
+    "tail": "IPv6"
+   },
+   {
+    "head": "DAD",
+    "relation": "is_used_in",
+    "tail": "IPv6"
+   },
+   {
+    "head": "IPv6",
+    "relation": "solves_shortage_of",
+    "tail": "IPv4 address"
+   },
+   {
+    "head": "IPv6",
+    "relation": "includes",
+    "tail": "IPv6 address"
+   },
+   {
+    "head": "IPv6",
+    "relation": "includes",
+    "tail": "IPv6 header"
+   },
+   {
+    "head": "IPv6",
+    "relation": "includes",
+    "tail": "extension header"
+   },
+   {
+    "head": "IPv6",
+    "relation": "includes",
+    "tail": "autoconfiguration"
+   },
+   {
+    "head": "IPv6",
+    "relation": "includes",
+    "tail": "Rx path"
+   },
+   {
+    "head": "IPv6",
+    "relation": "includes",
+    "tail": "forwarding"
+   },
+   {
+    "head": "IPv6",
+    "relation": "includes",
+    "tail": "MLD"
+   },
+   {
+    "head": "netfilter",
+    "relation": "features",
+    "tail": "netfilter hook"
+   },
+   {
+    "head": "netfilter",
+    "relation": "features",
+    "tail": "Connection Tracking"
+   },
+   {
+    "head": "netfilter",
+    "relation": "features",
+    "tail": "IP tables"
+   },
+   {
+    "head": "netfilter",
+    "relation": "features",
+    "tail": "NAT"
+   },
+   {
+    "head": "Connection Tracking",
+    "relation": "uses",
+    "tail": "callback"
+   },
+   {
+    "head": "NAT",
+    "relation": "uses",
+    "tail": "callback"
+   }
+  ]
+ },
+ "d3:ad9bb99279": {
+  "entities": [
+   {
+    "name": "IPsec",
+    "description": "One of the most complex networking subsystems in the Linux kernel."
+   },
+   {
+    "name": "IKE",
+    "description": "A protocol that is implemented in userspace."
+   },
+   {
+    "name": "userspace",
+    "description": "The execution space where the IKE protocol is implemented."
+   },
+   {
+    "name": "XFRM framework",
+    "description": "The framework that serves as the basis of the Linux IPsec subsystem."
+   },
+   {
+    "name": "XFRM policy",
+    "description": "One of the two most important structures of the XFRM framework."
+   },
+   {
+    "name": "XFRM state",
+    "description": "One of the two most important structures of the XFRM framework."
+   },
+   {
+    "name": "ESP",
+    "description": "A protocol described in the context of IPsec."
+   },
+   {
+    "name": "IPsec Rx path",
+    "description": "An IPsec reception path operating in transport mode."
+   },
+   {
+    "name": "Tx path",
+    "description": "A transmission path operating in transport mode."
+   },
+   {
+    "name": "transport mode",
+    "description": "A mode of operation for the IPsec Rx path and Tx path."
+   },
+   {
+    "name": "Layer 4",
+    "description": "A network layer that includes UDP, TCP, SCTP, and DCCP."
+   },
+   {
+    "name": "UDP",
+    "description": "One of the most commonly used Layer 4 protocols."
+   },
+   {
+    "name": "TCP",
+    "description": "One of the most commonly used Layer 4 protocols."
+   },
+   {
+    "name": "SCTP",
+    "description": "A newer Layer 4 protocol."
+   },
+   {
+    "name": "DCCP",
+    "description": "A newer Layer 4 protocol."
+   },
+   {
+    "name": "IEEE 802.11",
+    "description": "The standard defining wireless networking in Linux."
+   },
+   {
+    "name": "mac80211",
+    "description": "A subsystem for wireless networking in Linux."
+   },
+   {
+    "name": "IEEE 802.11n",
+    "description": "A wireless standard discussed in connection with packet aggregation."
+   },
+   {
+    "name": "packet aggregation",
+    "description": "A feature discussed in the context of IEEE 802.11n."
+   }
+  ],
+  "relations": [
+   {
+    "head": "IKE",
+    "relation": "implemented_in",
+    "tail": "userspace"
+   },
+   {
+    "head": "XFRM framework",
+    "relation": "is_basis_of",
+    "tail": "IPsec"
+   },
+   {
+    "head": "XFRM policy",
+    "relation": "is_structure_of",
+    "tail": "XFRM framework"
+   },
+   {
+    "head": "XFRM state",
+    "relation": "is_structure_of",
+    "tail": "XFRM framework"
+   },
+   {
+    "head": "IPsec Rx path",
+    "relation": "operates_in",
+    "tail": "transport mode"
+   },
+   {
+    "head": "Tx path",
+    "relation": "operates_in",
+    "tail": "transport mode"
+   },
+   {
+    "head": "UDP",
+    "relation": "is_protocol_of",
+    "tail": "Layer 4"
+   },
+   {
+    "head": "TCP",
+    "relation": "is_protocol_of",
+    "tail": "Layer 4"
+   },
+   {
+    "head": "SCTP",
+    "relation": "is_protocol_of",
+    "tail": "Layer 4"
+   },
+   {
+    "head": "DCCP",
+    "relation": "is_protocol_of",
+    "tail": "Layer 4"
+   },
+   {
+    "head": "mac80211",
+    "relation": "relates_to",
+    "tail": "IEEE 802.11"
+   },
+   {
+    "head": "IEEE 802.11n",
+    "relation": "features",
+    "tail": "packet aggregation"
+   }
+  ]
+ },
+ "d3:cc23a71770": {
+  "entities": [
+   {
+    "name": "InfiniBand",
+    "description": "A technology enjoying a rising popularity in datacenters."
+   },
+   {
+    "name": "datacenter",
+    "description": "A facility where InfiniBand technology is enjoying rising popularity."
+   },
+   {
+    "name": "RDMA stack",
+    "description": "A stack whose organization is studied in connection with InfiniBand."
+   },
+   {
+    "name": "RDMA API",
+    "description": "An API studied in connection with InfiniBand."
+   },
+   {
+    "name": "InfiniBand packet",
+    "description": "A packet whose organization is covered in the study of InfiniBand."
+   },
+   {
+    "name": "Linux namespaces",
+    "description": "An advanced topic that includes network namespaces in particular."
+   },
+   {
+    "name": "network namespaces",
+    "description": "A particular type of Linux namespaces discussed as an advanced topic."
+   },
+   {
+    "name": "Busy Poll Sockets",
+    "description": "An advanced topic discussed in the book."
+   },
+   {
+    "name": "Bluetooth subsystem",
+    "description": "A subsystem discussed as an advanced topic."
+   },
+   {
+    "name": "IEEE 802.15.4 subsystem",
+    "description": "A subsystem discussed as an advanced topic."
+   },
+   {
+    "name": "NFC",
+    "description": "The Near Field Communication subsystem discussed as an advanced topic."
+   },
+   {
+    "name": "PCI subsystem",
+    "description": "A subsystem discussed as an advanced topic."
+   }
+  ],
+  "relations": [
+   {
+    "head": "InfiniBand",
+    "relation": "enjoys_popularity_in",
+    "tail": "datacenter"
+   },
+   {
+    "head": "InfiniBand",
+    "relation": "utilizes",
+    "tail": "RDMA stack"
+   },
+   {
+    "head": "InfiniBand",
+    "relation": "provides",
+    "tail": "RDMA API"
+   },
+   {
+    "head": "InfiniBand",
+    "relation": "defines",
+    "tail": "InfiniBand packet"
+   },
+   {
+    "head": "network namespaces",
+    "relation": "is_subset_of",
+    "tail": "Linux namespaces"
+   }
+  ]
+ },
+ "d3:30c6551901": {
+  "entities": [],
+  "relations": []
+ },
+ "d3:ac4885725f": {
+  "entities": [],
+  "relations": []
+ },
+ "d4:e38e355eab": {
+  "entities": [
+   {
+    "name": "Linux Kernel Networking stack",
+    "description": "The networking stack whose implementation, theory, and packet traversal are analyzed."
+   },
+   {
+    "name": "networking subsystem",
+    "description": "A subsystem whose architecture is analyzed and which interacts with the packet."
+   },
+   {
+    "name": "kernel networking code",
+    "description": "Code where topics such as locking and synchronization, SMP, and atomic operations may be encountered."
+   },
+   {
+    "name": "locking and synchronization",
+    "description": "A topic not directly related to networking that may be encountered while reading kernel networking code."
+   },
+   {
+    "name": "SMP",
+    "description": "A topic not directly related to networking that may be encountered while reading kernel networking code."
+   },
+   {
+    "name": "atomic operations",
+    "description": "A topic not directly related to networking that may be encountered while reading kernel networking code."
+   },
+   {
+    "name": "packet",
+    "description": "An entity whose traversal takes place in the Linux Kernel Networking stack and interacts with various layers and subsystems."
+   },
+   {
+    "name": "networking layers",
+    "description": "Layers that interact with the packet during its traversal in the Linux Kernel Networking stack."
+   },
+   {
+    "name": "networking protocols",
+    "description": "Protocols whose implementation is described in the context of kernel networking."
+   }
+  ],
+  "relations": [
+   {
+    "head": "packet",
+    "relation": "traverses",
+    "tail": "Linux Kernel Networking stack"
+   },
+   {
+    "head": "packet",
+    "relation": "interacts_with",
+    "tail": "networking layers"
+   },
+   {
+    "head": "packet",
+    "relation": "interacts_with",
+    "tail": "networking subsystem"
+   },
+   {
+    "head": "kernel networking code",
+    "relation": "encounters",
+    "tail": "locking and synchronization"
+   },
+   {
+    "head": "kernel networking code",
+    "relation": "encounters",
+    "tail": "SMP"
+   },
+   {
+    "head": "kernel networking code",
+    "relation": "encounters",
+    "tail": "atomic operations"
+   },
+   {
+    "head": "Linux Kernel Networking stack",
+    "relation": "implements",
+    "tail": "networking protocols"
+   }
+  ]
+ },
+ "d4:9920c522b4": {
+  "entities": [
+   {
+    "name": "Linux operating system",
+    "description": "A reliable, stable, and popular operating system that is based on the UNIX operating system and used across various platforms and embedded devices."
+   },
+   {
+    "name": "UNIX operating system",
+    "description": "An operating system on which the Linux operating system was based."
+   },
+   {
+    "name": "BSP",
+    "description": "Board Support Packages for which many semiconductor vendors use Linux as the basis."
+   },
+   {
+    "name": "embedded device",
+    "description": "A category of hardware including wireless routers, set-top boxes, medical instruments, navigation equipment, and consumer electronics devices."
+   },
+   {
+    "name": "wireless router",
+    "description": "An embedded device flavor in which Linux is used."
+   },
+   {
+    "name": "navigation equipment",
+    "description": "Equipment such as GPS devices where Linux is used."
+   },
+   {
+    "name": "GPS device",
+    "description": "A type of navigation equipment."
+   },
+   {
+    "name": "core router",
+    "description": "A network device flavor where the Linux operating system is utilized."
+   }
+  ],
+  "relations": [
+   {
+    "head": "Linux operating system",
+    "relation": "is_based_on",
+    "tail": "UNIX operating system"
+   },
+   {
+    "head": "Linux operating system",
+    "relation": "is_basis_for",
+    "tail": "BSP"
+   },
+   {
+    "head": "Linux operating system",
+    "relation": "is_used_in",
+    "tail": "embedded device"
+   },
+   {
+    "head": "Linux operating system",
+    "relation": "is_used_in",
+    "tail": "core router"
+   },
+   {
+    "head": "wireless router",
+    "relation": "is_a",
+    "tail": "embedded device"
+   },
+   {
+    "head": "GPS device",
+    "relation": "is_a",
+    "tail": "navigation equipment"
+   },
+   {
+    "head": "navigation equipment",
+    "relation": "is_a",
+    "tail": "embedded device"
+   }
+  ]
+ },
+ "d4:5489daee12": {
+  "entities": [
+   {
+    "name": "Linux",
+    "description": "An operating system that began as Intel x86-based and has been ported to a wide range of processors."
+   },
+   {
+    "name": "Intel x86",
+    "description": "A processor architecture on which Linux originally began."
+   },
+   {
+    "name": "ARM",
+    "description": "A processor to which Linux has been ported."
+   },
+   {
+    "name": "PowerPC",
+    "description": "A processor to which Linux has been ported."
+   },
+   {
+    "name": "MIPS",
+    "description": "A processor to which Linux has been ported."
+   },
+   {
+    "name": "SPARC",
+    "description": "A processor to which Linux has been ported."
+   },
+   {
+    "name": "Android",
+    "description": "An operating system based upon the Linux kernel that is common in tablets and smartphones."
+   },
+   {
+    "name": "Linux kernel",
+    "description": "The kernel upon which the Android operating system is based."
+   },
+   {
+    "name": "Google",
+    "description": "An entity that contributed kernel networking features merged into the mainline kernel."
+   },
+   {
+    "name": "kernel networking features",
+    "description": "Networking features contributed by Google that were merged into the mainline kernel."
+   },
+   {
+    "name": "mainline kernel",
+    "description": "The kernel into which kernel networking features contributed by Google were merged."
+   }
+  ],
+  "relations": [
+   {
+    "head": "Linux",
+    "relation": "began_as_based_on",
+    "tail": "Intel x86"
+   },
+   {
+    "head": "Linux",
+    "relation": "has_been_ported_to",
+    "tail": "ARM"
+   },
+   {
+    "head": "Linux",
+    "relation": "has_been_ported_to",
+    "tail": "PowerPC"
+   },
+   {
+    "head": "Linux",
+    "relation": "has_been_ported_to",
+    "tail": "MIPS"
+   },
+   {
+    "head": "Linux",
+    "relation": "has_been_ported_to",
+    "tail": "SPARC"
+   },
+   {
+    "head": "Android",
+    "relation": "is_based_upon",
+    "tail": "Linux kernel"
+   },
+   {
+    "head": "Google",
+    "relation": "contributed",
+    "tail": "kernel networking features"
+   },
+   {
+    "head": "kernel networking features",
+    "relation": "were_merged_into",
+    "tail": "mainline kernel"
+   }
+  ]
+ },
+ "d4:9de4bb83d9": {
+  "entities": [
+   {
+    "name": "Linux",
+    "description": "An open source project whose source code is freely available under the GPL."
+   },
+   {
+    "name": "GPL",
+    "description": "The license under which the source code of Linux is freely available."
+   },
+   {
+    "name": "BSD",
+    "description": "An open source operating system type that has much less popularity than Linux."
+   },
+   {
+    "name": "OpenSolaris",
+    "description": "A project started by Sun Microsystems and based on the CDDL that has not achieved the popularity of Linux."
+   },
+   {
+    "name": "CDDL",
+    "description": "The license on which the OpenSolaris project is based."
+   },
+   {
+    "name": "Sun Microsystems",
+    "description": "The organization that started the OpenSolaris project."
+   },
+   {
+    "name": "kernel development process",
+    "description": "A development process accessible via the kernel mailing lists."
+   },
+   {
+    "name": "kernel mailing list",
+    "description": "Mailing lists through which the kernel development process is accessible and over which patches are discussed."
+   },
+   {
+    "name": "LKML",
+    "description": "The central kernel mailing list."
+   },
+   {
+    "name": "subsystem",
+    "description": "A part of the kernel, many of which possess their own mailing lists."
+   },
+   {
+    "name": "patch",
+    "description": "A code contribution sent to maintainers and appropriate kernel mailing lists and discussed over the mailing lists."
+   },
+   {
+    "name": "maintainer",
+    "description": "A recipient to whom patches are sent when contributing code."
+   }
+  ],
+  "relations": [
+   {
+    "head": "Linux",
+    "relation": "has_source_code_under",
+    "tail": "GPL"
+   },
+   {
+    "head": "OpenSolaris",
+    "relation": "is_based_on",
+    "tail": "CDDL"
+   },
+   {
+    "head": "Sun Microsystems",
+    "relation": "started",
+    "tail": "OpenSolaris"
+   },
+   {
+    "head": "kernel development process",
+    "relation": "is_accessible_via",
+    "tail": "kernel mailing list"
+   },
+   {
+    "head": "LKML",
+    "relation": "is_central",
+    "tail": "kernel mailing list"
+   },
+   {
+    "head": "subsystem",
+    "relation": "has",
+    "tail": "kernel mailing list"
+   },
+   {
+    "head": "patch",
+    "relation": "is_sent_to",
+    "tail": "kernel mailing list"
+   },
+   {
+    "head": "patch",
+    "relation": "is_sent_to",
+    "tail": "maintainer"
+   },
+   {
+    "head": "patch",
+    "relation": "is_discussed_over",
+    "tail": "kernel mailing list"
+   }
+  ]
+ },
+ "d4:d126af60a0": {
+  "entities": [
+   {
+    "name": "Linux Kernel Networking stack",
+    "description": "An important subsystem of the Linux kernel that implements various protocols and networking features."
+   },
+   {
+    "name": "Linux kernel",
+    "description": "An operating system kernel of which the Linux Kernel Networking stack is a subsystem."
+   },
+   {
+    "name": "X-Windows",
+    "description": "A system based upon client-server networking."
+   },
+   {
+    "name": "client-server networking",
+    "description": "A networking model upon which X-Windows is based."
+   },
+   {
+    "name": "GSO",
+    "description": "A networking feature of the kernel network stack that divides a large packet into smaller ones in the Tx path."
+   },
+   {
+    "name": "network device",
+    "description": "Hardware devices in which hardware vendors implement features such as GSO and checksumming."
+   },
+   {
+    "name": "packet",
+    "description": "A unit of network data that is divided in the Tx path by GSO and verified by checksumming."
+   },
+   {
+    "name": "Tx path",
+    "description": "The transmission path in the kernel network stack where GSO divides a large packet into smaller ones."
+   },
+   {
+    "name": "checksum",
+    "description": "A mechanism to verify that a packet was not damaged in transit by calculating a hash from the packet and attaching it to the packet."
+   },
+   {
+    "name": "hash",
+    "description": "A value calculated from a packet and attached to it by the checksum mechanism."
+   },
+   {
+    "name": "Openwall GNU/*/Linux",
+    "description": "A project that provides security enhancements requiring changes in the networking subsystem."
+   },
+   {
+    "name": "WRT54GL Linksys router",
+    "description": "A Linux-based wireless router embedded device."
+   },
+   {
+    "name": "OpenWrt",
+    "description": "An open source, Linux-based operating system that can run on the WRT54GL Linksys router and other devices."
+   }
+  ],
+  "relations": [
+   {
+    "head": "Linux Kernel Networking stack",
+    "relation": "is_subsystem_of",
+    "tail": "Linux kernel"
+   },
+   {
+    "head": "X-Windows",
+    "relation": "is_based_upon",
+    "tail": "client-server networking"
+   },
+   {
+    "head": "GSO",
+    "relation": "is_feature_of",
+    "tail": "Linux Kernel Networking stack"
+   },
+   {
+    "head": "GSO",
+    "relation": "divides",
+    "tail": "packet"
+   },
+   {
+    "head": "GSO",
+    "relation": "operates_in",
+    "tail": "Tx path"
+   },
+   {
+    "head": "GSO",
+    "relation": "is_implemented_in",
+    "tail": "network device"
+   },
+   {
+    "head": "checksum",
+    "relation": "is_implemented_in",
+    "tail": "network device"
+   },
+   {
+    "head": "checksum",
+    "relation": "verifies",
+    "tail": "packet"
+   },
+   {
+    "head": "checksum",
+    "relation": "calculates",
+    "tail": "hash"
+   },
+   {
+    "head": "checksum",
+    "relation": "attaches_to_packet",
+    "tail": "hash"
+   },
+   {
+    "head": "Openwall GNU/*/Linux",
+    "relation": "requires_changes_in",
+    "tail": "Linux Kernel Networking stack"
+   },
+   {
+    "head": "WRT54GL Linksys router",
+    "relation": "runs",
+    "tail": "Linux kernel"
+   },
+   {
+    "head": "OpenWrt",
+    "relation": "is_based_upon",
+    "tail": "Linux kernel"
+   },
+   {
+    "head": "OpenWrt",
+    "relation": "can_run_on",
+    "tail": "WRT54GL Linksys router"
+   }
+  ]
+ },
+ "d6:9205510265": {
+  "entities": [
+   {
+    "name": "packet",
+    "description": "An incoming or outgoing network transmission represented in the Linux kernel by the sk_buff structure, including its headers."
+   },
+   {
+    "name": "Linux kernel",
+    "description": "The operating kernel in which a packet is represented and packet traversal occurs."
+   },
+   {
+    "name": "sk_buff",
+    "description": "A large structure that represents an incoming or outgoing packet, including its headers."
+   },
+   {
+    "name": "include/linux/skbuff.h",
+    "description": "The header file associated with the sk_buff structure."
+   },
+   {
+    "name": "SKB",
+    "description": "The common notation for sk_buff objects, which stands for socket buffer."
+   },
+   {
+    "name": "socket buffer",
+    "description": "The term for which SKB stands, referring to the sk_buff structure."
+   }
+  ],
+  "relations": [
+   {
+    "head": "sk_buff",
+    "relation": "represents",
+    "tail": "packet"
+   },
+   {
+    "head": "packet",
+    "relation": "represented_in",
+    "tail": "Linux kernel"
+   },
+   {
+    "head": "sk_buff",
+    "relation": "is_defined_in",
+    "tail": "include/linux/skbuff.h"
+   },
+   {
+    "head": "SKB",
+    "relation": "denotes",
+    "tail": "sk_buff"
+   },
+   {
+    "head": "SKB",
+    "relation": "stands_for",
+    "tail": "socket buffer"
+   },
+   {
+    "head": "socket buffer",
+    "relation": "is_same_as",
+    "tail": "sk_buff"
+   }
+  ]
+ },
+ "d6:9d85c000d6": {
+  "entities": [
+   {
+    "name": "sk_buff",
+    "description": "A structure representing an SKB that contains members including sk, dev, pkt_type, and protocol."
+   },
+   {
+    "name": "SKB API",
+    "description": "An API that must be adhered to when working with SKBs."
+   },
+   {
+    "name": "skb->data",
+    "description": "A pointer that is advanced using the skb_pull_inline() or skb_pull() method rather than directly."
+   },
+   {
+    "name": "skb_pull_inline()",
+    "description": "A method used to advance the skb->data pointer."
+   },
+   {
+    "name": "skb_pull()",
+    "description": "A method used to advance the skb->data pointer."
+   },
+   {
+    "name": "skb_transport_header()",
+    "description": "A method that gets an SKB as a single parameter to fetch the L4 header."
+   },
+   {
+    "name": "L4 header",
+    "description": "The transport header fetched from an SKB by calling the skb_transport_header() method."
+   },
+   {
+    "name": "skb_network_header()",
+    "description": "A method that gets an SKB as a single parameter to fetch the L3 header."
+   },
+   {
+    "name": "L3 header",
+    "description": "The network header fetched from an SKB by calling the skb_network_header() method."
+   },
+   {
+    "name": "skb_mac_header()",
+    "description": "A method that gets an SKB as a single parameter to fetch the L2 header."
+   },
+   {
+    "name": "L2 header",
+    "description": "The MAC header fetched from an SKB by calling the skb_mac_header() method."
+   },
+   {
+    "name": "sk",
+    "description": "A member of the sk_buff structure that points to a struct sock."
+   },
+   {
+    "name": "sock",
+    "description": "A structure pointed to by the sk member of the sk_buff structure."
+   },
+   {
+    "name": "dev",
+    "description": "A member of the sk_buff structure that points to a struct net_device."
+   },
+   {
+    "name": "net_device",
+    "description": "A structure pointed to by the dev member of the sk_buff structure."
+   },
+   {
+    "name": "pkt_type",
+    "description": "A 3-bit member of the sk_buff structure."
+   },
+   {
+    "name": "protocol",
+    "description": "A 16-bit member of the sk_buff structure."
+   }
+  ],
+  "relations": [
+   {
+    "head": "skb_pull_inline()",
+    "relation": "advances",
+    "tail": "skb->data"
+   },
+   {
+    "head": "skb_pull()",
+    "relation": "advances",
+    "tail": "skb->data"
+   },
+   {
+    "head": "skb->data",
+    "relation": "is_member_of",
+    "tail": "sk_buff"
+   },
+   {
+    "head": "skb_transport_header()",
+    "relation": "fetches",
+    "tail": "L4 header"
+   },
+   {
+    "head": "skb_transport_header()",
+    "relation": "takes_parameter",
+    "tail": "sk_buff"
+   },
+   {
+    "head": "L4 header",
+    "relation": "is_member_of",
+    "tail": "sk_buff"
+   },
+   {
+    "head": "skb_network_header()",
+    "relation": "fetches",
+    "tail": "L3 header"
+   },
+   {
+    "head": "skb_network_header()",
+    "relation": "takes_parameter",
+    "tail": "sk_buff"
+   },
+   {
+    "head": "L3 header",
+    "relation": "is_member_of",
+    "tail": "sk_buff"
+   },
+   {
+    "head": "skb_mac_header()",
+    "relation": "fetches",
+    "tail": "L2 header"
+   },
+   {
+    "head": "skb_mac_header()",
+    "relation": "takes_parameter",
+    "tail": "sk_buff"
+   },
+   {
+    "head": "L2 header",
+    "relation": "is_member_of",
+    "tail": "sk_buff"
+   },
+   {
+    "head": "sk",
+    "relation": "is_member_of",
+    "tail": "sk_buff"
+   },
+   {
+    "head": "sk",
+    "relation": "points_to",
+    "tail": "sock"
+   },
+   {
+    "head": "dev",
+    "relation": "is_member_of",
+    "tail": "sk_buff"
+   },
+   {
+    "head": "dev",
+    "relation": "points_to",
+    "tail": "net_device"
+   },
+   {
+    "head": "pkt_type",
+    "relation": "is_member_of",
+    "tail": "sk_buff"
+   },
+   {
+    "head": "protocol",
+    "relation": "is_member_of",
+    "tail": "sk_buff"
+   },
+   {
+    "head": "sk_buff",
+    "relation": "governed_by",
+    "tail": "SKB API"
+   }
+  ]
+ },
+ "d6:f598af3d79": {
+  "entities": [
+   {
+    "name": "tail",
+    "description": "A field of type sk_buff_data_t declared in include/linux/skbuff.h."
+   },
+   {
+    "name": "end",
+    "description": "A field of type sk_buff_data_t declared in include/linux/skbuff.h."
+   },
+   {
+    "name": "head",
+    "description": "An unsigned char pointer field declared in include/linux/skbuff.h."
+   },
+   {
+    "name": "data",
+    "description": "An unsigned char pointer field declared in include/linux/skbuff.h."
+   },
+   {
+    "name": "transport_header",
+    "description": "A field of type sk_buff_data_t declared in include/linux/skbuff.h."
+   },
+   {
+    "name": "network_header",
+    "description": "A field of type sk_buff_data_t declared in include/linux/skbuff.h."
+   },
+   {
+    "name": "mac_header",
+    "description": "A field of type sk_buff_data_t declared in include/linux/skbuff.h."
+   },
+   {
+    "name": "sk_buff_data_t",
+    "description": "A data type used for tail, end, transport_header, network_header, and mac_header."
+   },
+   {
+    "name": "unsigned char",
+    "description": "A data type for pointers head and data."
+   },
+   {
+    "name": "include/linux/skbuff.h",
+    "description": "The header file where the structure fields and types are declared."
+   }
+  ],
+  "relations": [
+   {
+    "head": "tail",
+    "relation": "has_type",
+    "tail": "sk_buff_data_t"
+   },
+   {
+    "head": "end",
+    "relation": "has_type",
+    "tail": "sk_buff_data_t"
+   },
+   {
+    "head": "head",
+    "relation": "has_type",
+    "tail": "unsigned char"
+   },
+   {
+    "head": "data",
+    "relation": "has_type",
+    "tail": "unsigned char"
+   },
+   {
+    "head": "transport_header",
+    "relation": "has_type",
+    "tail": "sk_buff_data_t"
+   },
+   {
+    "head": "network_header",
+    "relation": "has_type",
+    "tail": "sk_buff_data_t"
+   },
+   {
+    "head": "mac_header",
+    "relation": "has_type",
+    "tail": "sk_buff_data_t"
+   },
+   {
+    "head": "tail",
+    "relation": "declared_in",
+    "tail": "include/linux/skbuff.h"
+   },
+   {
+    "head": "end",
+    "relation": "declared_in",
+    "tail": "include/linux/skbuff.h"
+   },
+   {
+    "head": "head",
+    "relation": "declared_in",
+    "tail": "include/linux/skbuff.h"
+   },
+   {
+    "head": "data",
+    "relation": "declared_in",
+    "tail": "include/linux/skbuff.h"
+   },
+   {
+    "head": "transport_header",
+    "relation": "declared_in",
+    "tail": "include/linux/skbuff.h"
+   },
+   {
+    "head": "network_header",
+    "relation": "declared_in",
+    "tail": "include/linux/skbuff.h"
+   },
+   {
+    "head": "mac_header",
+    "relation": "declared_in",
+    "tail": "include/linux/skbuff.h"
+   }
+  ]
+ },
+ "d6:ee3b6f86b4": {
+  "entities": [
+   {
+    "name": "SKB",
+    "description": "A socket buffer allocated by the network device driver when a packet is received on the wire."
+   },
+   {
+    "name": "network device driver",
+    "description": "A driver that allocates an SKB upon receiving a packet on the wire and typically calls eth_type_trans() in its Rx path."
+   },
+   {
+    "name": "netdev_alloc_skb()",
+    "description": "A method typically called by the network device driver to allocate an SKB."
+   },
+   {
+    "name": "dev_alloc_skb()",
+    "description": "A legacy method that allocates an SKB by calling netdev_alloc_skb() with the first parameter as NULL."
+   },
+   {
+    "name": "kfree_skb()",
+    "description": "A function that discards a packet and takes a pointer to an SKB as its single parameter."
+   },
+   {
+    "name": "dev_kfree_skb()",
+    "description": "A function called to discard a packet that takes a pointer to an SKB as its single parameter."
+   },
+   {
+    "name": "L2",
+    "description": "The link layer where some members of the SKB are determined."
+   },
+   {
+    "name": "pkt_type",
+    "description": "A member of the SKB determined in L2 by eth_type_trans() according to the destination Ethernet address."
+   },
+   {
+    "name": "eth_type_trans()",
+    "description": "A method called by most Ethernet network drivers in their Rx path to determine pkt_type, set protocol, and advance skb->data."
+   },
+   {
+    "name": "PACKET_MULTICAST",
+    "description": "The value to which pkt_type is set when the destination Ethernet address is a multicast address."
+   },
+   {
+    "name": "PACKET_BROADCAST",
+    "description": "The value to which pkt_type is set when the destination Ethernet address is a broadcast address."
+   },
+   {
+    "name": "PACKET_HOST",
+    "description": "The value to which pkt_type is set when the destination Ethernet address is the address of the local host."
+   },
+   {
+    "name": "protocol",
+    "description": "A field of the SKB set by eth_type_trans() according to the ethertype of the Ethernet header."
+   },
+   {
+    "name": "ethertype",
+    "description": "A field in the Ethernet header used to set the protocol field of the SKB."
+   },
+   {
+    "name": "Ethernet header",
+    "description": "The L2 header with a size of 14 bytes (ETH_HLEN)."
+   },
+   {
+    "name": "ETH_HLEN",
+    "description": "A constant with a value of 14 representing the size of an Ethernet header."
+   },
+   {
+    "name": "skb_pull_inline()",
+    "description": "A method called by eth_type_trans() to advance the data pointer of the SKB by ETH_HLEN."
+   },
+   {
+    "name": "skb->data",
+    "description": "A data pointer of the SKB that points to the header of the layer in which the packet currently resides."
+   },
+   {
+    "name": "Rx path",
+    "description": "The reception path of Ethernet network drivers where eth_type_trans() is called."
+   },
+   {
+    "name": "Layer 3",
+    "description": "The network layer that the packet is moved to immediately after the call to eth_type_trans()."
+   }
+  ],
+  "relations": [
+   {
+    "head": "network device driver",
+    "relation": "allocates",
+    "tail": "SKB"
+   },
+   {
+    "head": "network device driver",
+    "relation": "calls",
+    "tail": "netdev_alloc_skb()"
+   },
+   {
+    "head": "network device driver",
+    "relation": "calls",
+    "tail": "dev_alloc_skb()"
+   },
+   {
+    "head": "dev_alloc_skb()",
+    "relation": "calls",
+    "tail": "netdev_alloc_skb()"
+   },
+   {
+    "head": "kfree_skb()",
+    "relation": "takes_parameter",
+    "tail": "SKB"
+   },
+   {
+    "head": "dev_kfree_skb()",
+    "relation": "takes_parameter",
+    "tail": "SKB"
+   },
+   {
+    "head": "pkt_type",
+    "relation": "is_member_of",
+    "tail": "SKB"
+   },
+   {
+    "head": "pkt_type",
+    "relation": "determined_in",
+    "tail": "L2"
+   },
+   {
+    "head": "eth_type_trans()",
+    "relation": "determines",
+    "tail": "pkt_type"
+   },
+   {
+    "head": "eth_type_trans()",
+    "relation": "sets",
+    "tail": "PACKET_MULTICAST"
+   },
+   {
+    "head": "eth_type_trans()",
+    "relation": "sets",
+    "tail": "PACKET_BROADCAST"
+   },
+   {
+    "head": "eth_type_trans()",
+    "relation": "sets",
+    "tail": "PACKET_HOST"
+   },
+   {
+    "head": "network device driver",
+    "relation": "calls",
+    "tail": "eth_type_trans()"
+   },
+   {
+    "head": "eth_type_trans()",
+    "relation": "is_called_in",
+    "tail": "Rx path"
+   },
+   {
+    "head": "eth_type_trans()",
+    "relation": "sets",
+    "tail": "protocol"
+   },
+   {
+    "head": "protocol",
+    "relation": "is_field_of",
+    "tail": "SKB"
+   },
+   {
+    "head": "ethertype",
+    "relation": "belongs_to",
+    "tail": "Ethernet header"
+   },
+   {
+    "head": "eth_type_trans()",
+    "relation": "advances",
+    "tail": "skb->data"
+   },
+   {
+    "head": "eth_type_trans()",
+    "relation": "calls",
+    "tail": "skb_pull_inline()"
+   },
+   {
+    "head": "skb_pull_inline()",
+    "relation": "advances",
+    "tail": "skb->data"
+   },
+   {
+    "head": "ETH_HLEN",
+    "relation": "is_size_of",
+    "tail": "Ethernet header"
+   },
+   {
+    "head": "skb->data",
+    "relation": "is_member_of",
+    "tail": "SKB"
+   },
+   {
+    "head": "skb->data",
+    "relation": "points_to",
+    "tail": "Ethernet header"
+   },
+   {
+    "head": "skb->data",
+    "relation": "points_to",
+    "tail": "Layer 3"
+   }
+  ]
+ },
+ "d6:bf054f277e": {
+  "entities": [
+   {
+    "name": "SKB",
+    "description": "A structure that includes packet headers and the packet payload."
+   },
+   {
+    "name": "packet header",
+    "description": "A header in the SKB that can be added or removed during packet traversal in the network stack."
+   },
+   {
+    "name": "L2 header",
+    "description": "A layer 2 packet header included in the SKB, exemplified by the Ethernet header."
+   },
+   {
+    "name": "L3 header",
+    "description": "A layer 3 packet header included in the SKB, exemplified by the IPv4 header."
+   },
+   {
+    "name": "L4 header",
+    "description": "A layer 4 packet header included in the SKB, exemplified by the UDPv4 header."
+   },
+   {
+    "name": "packet payload",
+    "description": "The payload of a packet included in the SKB."
+   },
+   {
+    "name": "IPv4 packet",
+    "description": "A packet generated locally by a socket and transmitted outside."
+   },
+   {
+    "name": "socket",
+    "description": "An entity that locally generates an IPv4 packet."
+   },
+   {
+    "name": "network layer",
+    "description": "The layer, corresponding to IPv4, that adds an IPv4 header to the SKB."
+   },
+   {
+    "name": "IPv4",
+    "description": "The network layer protocol that adds an IPv4 header to the SKB."
+   },
+   {
+    "name": "IPv4 header",
+    "description": "An L3 header added to the SKB with a minimum size of 20 bytes and up to 60 bytes."
+   },
+   {
+    "name": "IP options",
+    "description": "Options that, when added, can increase the IPv4 header size up to 60 bytes."
+   },
+   {
+    "name": "UDPv4 packet",
+    "description": "An example of an IPv4 packet consisting of an Ethernet header, an IPv4 header, a UDPv4 header, and payload."
+   },
+   {
+    "name": "Ethernet header",
+    "description": "An L2 header with a size of 14 bytes."
+   },
+   {
+    "name": "UDPv4 header",
+    "description": "An L4 header with a size of 8 bytes."
+   },
+   {
+    "name": "20 bytes",
+    "description": "The minimum size of an IPv4 header."
+   },
+   {
+    "name": "60 bytes",
+    "description": "The maximum size of an IPv4 header when IP options are added."
+   },
+   {
+    "name": "14 bytes",
+    "description": "The size of an Ethernet header."
+   },
+   {
+    "name": "8 bytes",
+    "description": "The size of a UDPv4 header."
+   }
+  ],
+  "relations": [
+   {
+    "head": "SKB",
+    "relation": "includes",
+    "tail": "packet header"
+   },
+   {
+    "head": "SKB",
+    "relation": "includes",
+    "tail": "packet payload"
+   },
+   {
+    "head": "packet header",
+    "relation": "includes",
+    "tail": "L2 header"
+   },
+   {
+    "head": "packet header",
+    "relation": "includes",
+    "tail": "L3 header"
+   },
+   {
+    "head": "packet header",
+    "relation": "includes",
+    "tail": "L4 header"
+   },
+   {
+    "head": "socket",
+    "relation": "generates",
+    "tail": "IPv4 packet"
+   },
+   {
+    "head": "network layer",
+    "relation": "is",
+    "tail": "IPv4"
+   },
+   {
+    "head": "network layer",
+    "relation": "adds",
+    "tail": "IPv4 header"
+   },
+   {
+    "head": "IPv4 header",
+    "relation": "added_to",
+    "tail": "SKB"
+   },
+   {
+    "head": "IPv4 header",
+    "relation": "has_minimum_size",
+    "tail": "20 bytes"
+   },
+   {
+    "head": "IPv4 header",
+    "relation": "has_maximum_size",
+    "tail": "60 bytes"
+   },
+   {
+    "head": "IP options",
+    "relation": "added_to",
+    "tail": "IPv4 header"
+   },
+   {
+    "head": "UDPv4 packet",
+    "relation": "is_a",
+    "tail": "IPv4 packet"
+   },
+   {
+    "head": "Ethernet header",
+    "relation": "is_a",
+    "tail": "L2 header"
+   },
+   {
+    "head": "Ethernet header",
+    "relation": "has_size",
+    "tail": "14 bytes"
+   },
+   {
+    "head": "IPv4 header",
+    "relation": "is_a",
+    "tail": "L3 header"
+   },
+   {
+    "head": "UDPv4 header",
+    "relation": "is_a",
+    "tail": "L4 header"
+   },
+   {
+    "head": "UDPv4 header",
+    "relation": "has_size",
+    "tail": "8 bytes"
+   },
+   {
+    "head": "UDPv4 packet",
+    "relation": "includes",
+    "tail": "Ethernet header"
+   },
+   {
+    "head": "UDPv4 packet",
+    "relation": "includes",
+    "tail": "IPv4 header"
+   },
+   {
+    "head": "UDPv4 packet",
+    "relation": "includes",
+    "tail": "UDPv4 header"
+   },
+   {
+    "head": "UDPv4 packet",
+    "relation": "includes",
+    "tail": "packet payload"
+   }
+  ]
+ },
+ "d7:b1d41826f7": {
+  "entities": [
+   {
+    "name": "SKB",
+    "description": "A packet structure in the Linux Kernel Networking stack that has a dev member and an associated sock object when transmitted."
+   },
+   {
+    "name": "dev",
+    "description": "A member of each SKB that is an instance of the net_device structure representing the incoming or outgoing network device."
+   },
+   {
+    "name": "net_device",
+    "description": "A structure representing a network device attached to an SKB whose MTU may require fragmentation."
+   },
+   {
+    "name": "Linux Kernel Networking stack",
+    "description": "The networking stack in which the traversal of an SKB can be influenced by information fetched from an attached network device."
+   },
+   {
+    "name": "MTU",
+    "description": "A property of a network device that may require fragmentation."
+   },
+   {
+    "name": "sock",
+    "description": "An object, also designated as sk, that is associated with each transmitted SKB."
+   },
+   {
+    "name": "sk",
+    "description": "A sock object associated with each transmitted SKB that is set to NULL if the packet is a forwarded packet."
+   },
+   {
+    "name": "NULL",
+    "description": "The value of sk for a forwarded packet that was not generated on the local host."
+   },
+   {
+    "name": "forwarded packet",
+    "description": "A packet that was not generated on the local host and consequently has sk set to NULL."
+   }
+  ],
+  "relations": [
+   {
+    "head": "SKB",
+    "relation": "has_member",
+    "tail": "dev"
+   },
+   {
+    "head": "dev",
+    "relation": "is_instance_of",
+    "tail": "net_device"
+   },
+   {
+    "head": "net_device",
+    "relation": "attached_to",
+    "tail": "SKB"
+   },
+   {
+    "head": "SKB",
+    "relation": "traverses",
+    "tail": "Linux Kernel Networking stack"
+   },
+   {
+    "head": "net_device",
+    "relation": "has",
+    "tail": "MTU"
+   },
+   {
+    "head": "SKB",
+    "relation": "has_associated",
+    "tail": "sock"
+   },
+   {
+    "head": "SKB",
+    "relation": "has_associated",
+    "tail": "sk"
+   },
+   {
+    "head": "forwarded packet",
+    "relation": "has_sk_value",
+    "tail": "NULL"
+   }
+  ]
+ },
+ "d7:cd3da82ee3": {
+  "entities": [
+   {
+    "name": "network layer protocol handler",
+    "description": "A handler that is matched to handle each received packet."
+   },
+   {
+    "name": "IPv4 packet",
+    "description": "An incoming packet that should be handled by the ip_rcv() method."
+   },
+   {
+    "name": "ip_rcv()",
+    "description": "A method that handles IPv4 packets, performs sanity checks, and forwards packets to an NF_INET_PRE_ROUTING hook callback."
+   },
+   {
+    "name": "IPv6 packet",
+    "description": "An incoming packet that should be handled by the ipv6_rcv() method."
+   },
+   {
+    "name": "ipv6_rcv()",
+    "description": "A method that handles an IPv6 packet."
+   },
+   {
+    "name": "IPv4 protocol handler",
+    "description": "The protocol handler for IPv4 that is registered with the dev_add_pack() method."
+   },
+   {
+    "name": "IPv6 protocol handler",
+    "description": "The protocol handler for IPv6 that is registered with the dev_add_pack() method."
+   },
+   {
+    "name": "dev_add_pack()",
+    "description": "A method used to register the IPv4 and IPv6 protocol handlers."
+   },
+   {
+    "name": "NF_INET_PRE_ROUTING hook callback",
+    "description": "A registered hook callback to which a packet proceeds from ip_rcv() and which may discard the packet."
+   },
+   {
+    "name": "ip_rcv_finish()",
+    "description": "A method executed if a packet is not discarded by the hook callback, performing a lookup in the routing subsystem."
+   },
+   {
+    "name": "routing subsystem",
+    "description": "A subsystem where lookups are performed to build destination cache entries."
+   },
+   {
+    "name": "dst_entry",
+    "description": "A destination cache entry object built by a lookup in the routing subsystem and associated with input and output callback methods."
+   },
+   {
+    "name": "input callback method",
+    "description": "A callback method associated with a dst_entry object."
+   },
+   {
+    "name": "output callback method",
+    "description": "A callback method associated with a dst_entry object."
+   }
+  ],
+  "relations": [
+   {
+    "head": "IPv4 packet",
+    "relation": "handled_by",
+    "tail": "ip_rcv()"
+   },
+   {
+    "head": "IPv6 packet",
+    "relation": "handled_by",
+    "tail": "ipv6_rcv()"
+   },
+   {
+    "head": "dev_add_pack()",
+    "relation": "registers",
+    "tail": "IPv4 protocol handler"
+   },
+   {
+    "head": "dev_add_pack()",
+    "relation": "registers",
+    "tail": "IPv6 protocol handler"
+   },
+   {
+    "head": "ip_rcv()",
+    "relation": "proceeds_to",
+    "tail": "NF_INET_PRE_ROUTING hook callback"
+   },
+   {
+    "head": "NF_INET_PRE_ROUTING hook callback",
+    "relation": "discards",
+    "tail": "IPv4 packet"
+   },
+   {
+    "head": "NF_INET_PRE_ROUTING hook callback",
+    "relation": "proceeds_to",
+    "tail": "ip_rcv_finish()"
+   },
+   {
+    "head": "ip_rcv_finish()",
+    "relation": "performs_lookup_in",
+    "tail": "routing subsystem"
+   },
+   {
+    "head": "routing subsystem",
+    "relation": "builds",
+    "tail": "dst_entry"
+   },
+   {
+    "head": "dst_entry",
+    "relation": "associated_with",
+    "tail": "input callback method"
+   },
+   {
+    "head": "dst_entry",
+    "relation": "associated_with",
+    "tail": "output callback method"
+   }
+  ]
+ },
+ "d7:09287ab83a": {
+  "entities": [
+   {
+    "name": "IPv4",
+    "description": "A protocol with a limited address space whose address is only 32 bit and whose header is variable in length due to IP options."
+   },
+   {
+    "name": "IPv4 address",
+    "description": "The network address used in IPv4, having a length of only 32 bit."
+   },
+   {
+    "name": "32 bit",
+    "description": "The length of an IPv4 address."
+   },
+   {
+    "name": "NAT",
+    "description": "A mechanism used by organizations to provide local addresses to their hosts in IPv4."
+   },
+   {
+    "name": "IPv6",
+    "description": "A protocol developed with a huge address space compared to IPv4, featuring a fixed 40-byte header and extension headers."
+   },
+   {
+    "name": "IPv6 address",
+    "description": "The network address used in IPv6, having a length of 128 bit."
+   },
+   {
+    "name": "128 bit",
+    "description": "The length of an IPv6 address."
+   },
+   {
+    "name": "IPv4 header",
+    "description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options."
+   },
+   {
+    "name": "20 bytes",
+    "description": "The minimum length of an IPv4 header."
+   },
+   {
+    "name": "60 bytes",
+    "description": "The maximum expanded length of an IPv4 header."
+   },
+   {
+    "name": "IPv6 header",
+    "description": "A header that has a fixed length of 40 bytes and cannot be expanded."
+   },
+   {
+    "name": "40 bytes",
+    "description": "The fixed length of the IPv6 header."
+   },
+   {
+    "name": "IP options",
+    "description": "An IPv4 feature that expands the IPv4 header and whose processing is complex and heavy in terms of performance."
+   },
+   {
+    "name": "extension headers",
+    "description": "A mechanism in IPv6 that is much more efficient than IPv4 IP options in terms of performance."
+   },
+   {
+    "name": "ICMP",
+    "description": "A protocol used in IPv4 for error reporting and informative messages, and in IPv6 for ND, MLD, and other purposes."
+   },
+   {
+    "name": "ND",
+    "description": "An IPv6 protocol for Neighbour Discovery that utilizes ICMP."
+   },
+   {
+    "name": "MLD",
+    "description": "A protocol for Multicast Listener Discovery that utilizes ICMP and is dealt with by the IPv6 subsystem."
+   },
+   {
+    "name": "IPv6 subsystem",
+    "description": "A subsystem that deals with the MLD protocol."
+   }
+  ],
+  "relations": [
+   {
+    "head": "IPv4",
+    "relation": "has_address",
+    "tail": "IPv4 address"
+   },
+   {
+    "head": "IPv4 address",
+    "relation": "has_length",
+    "tail": "32 bit"
+   },
+   {
+    "head": "NAT",
+    "relation": "provides_local_addresses_for",
+    "tail": "IPv4"
+   },
+   {
+    "head": "IPv4",
+    "relation": "has_header",
+    "tail": "IPv4 header"
+   },
+   {
+    "head": "IPv4 header",
+    "relation": "has_minimum_length",
+    "tail": "20 bytes"
+   },
+   {
+    "head": "IPv4 header",
+    "relation": "has_maximum_length",
+    "tail": "60 bytes"
+   },
+   {
+    "head": "IP options",
+    "relation": "expands",
+    "tail": "IPv4 header"
+   },
+   {
+    "head": "IPv4",
+    "relation": "includes",
+    "tail": "IP options"
+   },
+   {
+    "head": "IPv4",
+    "relation": "uses",
+    "tail": "ICMP"
+   },
+   {
+    "head": "IPv6",
+    "relation": "has_address",
+    "tail": "IPv6 address"
+   },
+   {
+    "head": "IPv6 address",
+    "relation": "has_length",
+    "tail": "128 bit"
+   },
+   {
+    "head": "IPv6",
+    "relation": "has_header",
+    "tail": "IPv6 header"
+   },
+   {
+    "head": "IPv6 header",
+    "relation": "has_fixed_length",
+    "tail": "40 bytes"
+   },
+   {
+    "head": "IPv6",
+    "relation": "includes",
+    "tail": "extension headers"
+   },
+   {
+    "head": "IPv6",
+    "relation": "uses",
+    "tail": "ICMP"
+   },
+   {
+    "head": "ICMP",
+    "relation": "used_in_ipv6_for",
+    "tail": "ND"
+   },
+   {
+    "head": "ICMP",
+    "relation": "used_in_ipv6_for",
+    "tail": "MLD"
+   },
+   {
+    "head": "IPv6 subsystem",
+    "relation": "deals_with",
+    "tail": "MLD"
+   }
+  ]
+ },
+ "d7:b33e8b4b59": {
+  "entities": [
+   {
+    "name": "network device driver",
+    "description": "Passes received packets to the network layer."
+   },
+   {
+    "name": "network layer",
+    "description": "Receives packets passed by the network device driver and is IPv4 or IPv6."
+   },
+   {
+    "name": "IPv4",
+    "description": "A network layer protocol to which received packets may be passed."
+   },
+   {
+    "name": "IPv6",
+    "description": "A network layer protocol to which received packets may be passed."
+   },
+   {
+    "name": "packet",
+    "description": "Data units passed from the network device driver to the network layer, and delivered to the transport layer if for local delivery."
+   },
+   {
+    "name": "transport layer",
+    "description": "Also known as L4 or Layer 4, it receives packets for local delivery to be handled by listening sockets."
+   },
+   {
+    "name": "listening socket",
+    "description": "Handles packets delivered to the transport layer for local delivery."
+   },
+   {
+    "name": "UDP",
+    "description": "One of the most common transport protocols, some of whose features were adopted by SCTP and DCCP."
+   },
+   {
+    "name": "TCP",
+    "description": "One of the most common transport protocols, some of whose features were adopted by SCTP and DCCP."
+   },
+   {
+    "name": "SCTP",
+    "description": "A newer transport protocol that adopted features from TCP and UDP and is known to be used in conjunction with LTE."
+   },
+   {
+    "name": "DCCP",
+    "description": "A newer transport protocol that adopted features from TCP and UDP and has not been tested so far in larger-scale Internet setups."
+   },
+   {
+    "name": "LTE",
+    "description": "A protocol known to be used in conjunction with SCTP."
+   }
+  ],
+  "relations": [
+   {
+    "head": "network device driver",
+    "relation": "passes",
+    "tail": "packet"
+   },
+   {
+    "head": "network device driver",
+    "relation": "passes_packets_to",
+    "tail": "network layer"
+   },
+   {
+    "head": "network layer",
+    "relation": "is",
+    "tail": "IPv4"
+   },
+   {
+    "head": "network layer",
+    "relation": "is",
+    "tail": "IPv6"
+   },
+   {
+    "head": "packet",
+    "relation": "delivered_to",
+    "tail": "transport layer"
+   },
+   {
+    "head": "listening socket",
+    "relation": "handles",
+    "tail": "packet"
+   },
+   {
+    "head": "UDP",
+    "relation": "is_member_of",
+    "tail": "transport layer"
+   },
+   {
+    "head": "TCP",
+    "relation": "is_member_of",
+    "tail": "transport layer"
+   },
+   {
+    "head": "SCTP",
+    "relation": "is_member_of",
+    "tail": "transport layer"
+   },
+   {
+    "head": "DCCP",
+    "relation": "is_member_of",
+    "tail": "transport layer"
+   },
+   {
+    "head": "SCTP",
+    "relation": "adopted_features_from",
+    "tail": "TCP"
+   },
+   {
+    "head": "SCTP",
+    "relation": "adopted_features_from",
+    "tail": "UDP"
+   },
+   {
+    "head": "DCCP",
+    "relation": "adopted_features_from",
+    "tail": "TCP"
+   },
+   {
+    "head": "DCCP",
+    "relation": "adopted_features_from",
+    "tail": "UDP"
+   },
+   {
+    "head": "SCTP",
+    "relation": "used_in_conjunction_with",
+    "tail": "LTE"
+   }
+  ]
+ },
+ "d8:635ddf764e": {
+  "entities": [
+   {
+    "name": "packet",
+    "description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission."
+   },
+   {
+    "name": "Layer 4 socket",
+    "description": "Sockets such as TCP or UDP sockets that create packets generated by the local host."
+   },
+   {
+    "name": "TCP socket",
+    "description": "An example of a Layer 4 socket that creates packets generated by the local host."
+   },
+   {
+    "name": "UDP socket",
+    "description": "An example of a Layer 4 socket that creates packets generated by the local host."
+   },
+   {
+    "name": "userspace application",
+    "description": "An application that creates packets using the Sockets API."
+   },
+   {
+    "name": "Sockets API",
+    "description": "An API used by a userspace application to create packets."
+   },
+   {
+    "name": "socket",
+    "description": "An entity with two main types (datagram and stream) whose kernel implementation consists of struct socket and struct sock."
+   },
+   {
+    "name": "datagram socket",
+    "description": "One of the two main types of sockets."
+   },
+   {
+    "name": "stream socket",
+    "description": "One of the two main types of sockets."
+   },
+   {
+    "name": "POSIX-based socket API",
+    "description": "A socket API discussed in connection with datagram and stream sockets."
+   },
+   {
+    "name": "struct socket",
+    "description": "A kernel implementation of sockets that provides an interface to userspace."
+   },
+   {
+    "name": "struct sock",
+    "description": "A kernel implementation of sockets that provides an interface to Layer 3."
+   },
+   {
+    "name": "userspace",
+    "description": "The space to which struct socket provides an interface."
+   },
+   {
+    "name": "Layer 3",
+    "description": "The network layer that receives locally generated packets, interfaces with struct sock, and where fragmentation takes place in some cases."
+   },
+   {
+    "name": "network device driver",
+    "description": "Layer 2 software to which locally generated packets are passed for transmission."
+   },
+   {
+    "name": "fragmentation",
+    "description": "A process that takes place in Layer 3 (the network layer) in certain cases."
+   }
+  ],
+  "relations": [
+   {
+    "head": "Layer 4 socket",
+    "relation": "creates",
+    "tail": "packet"
+   },
+   {
+    "head": "TCP socket",
+    "relation": "is_example_of",
+    "tail": "Layer 4 socket"
+   },
+   {
+    "head": "UDP socket",
+    "relation": "is_example_of",
+    "tail": "Layer 4 socket"
+   },
+   {
+    "head": "userspace application",
+    "relation": "creates",
+    "tail": "packet"
+   },
+   {
+    "head": "userspace application",
+    "relation": "uses",
+    "tail": "Sockets API"
+   },
+   {
+    "head": "datagram socket",
+    "relation": "is_type_of",
+    "tail": "socket"
+   },
+   {
+    "head": "stream socket",
+    "relation": "is_type_of",
+    "tail": "socket"
+   },
+   {
+    "head": "struct socket",
+    "relation": "implements",
+    "tail": "socket"
+   },
+   {
+    "head": "struct sock",
+    "relation": "implements",
+    "tail": "socket"
+   },
+   {
+    "head": "struct socket",
+    "relation": "provides_interface_to",
+    "tail": "userspace"
+   },
+   {
+    "head": "struct sock",
+    "relation": "provides_interface_to",
+    "tail": "Layer 3"
+   },
+   {
+    "head": "packet",
+    "relation": "passed_to",
+    "tail": "Layer 3"
+   },
+   {
+    "head": "packet",
+    "relation": "passed_to",
+    "tail": "network device driver"
+   },
+   {
+    "head": "fragmentation",
+    "relation": "takes_place_in",
+    "tail": "Layer 3"
+   }
+  ]
+ },
+ "d8:bab448bf23": {
+  "entities": [
+   {
+    "name": "Layer 2 network interface",
+    "description": "A network interface that is identified by an L2 address."
+   },
+   {
+    "name": "L2 address",
+    "description": "An address that identifies a Layer 2 network interface."
+   },
+   {
+    "name": "MAC address",
+    "description": "A 48-bit address assigned to each Ethernet network interface, provided by the manufacturer, which can be changed by userspace commands."
+   },
+   {
+    "name": "Ethernet network interface",
+    "description": "A network interface assigned a 48-bit MAC address provided by the manufacturer."
+   },
+   {
+    "name": "ifconfig",
+    "description": "A userspace command capable of changing the MAC address of most network interfaces."
+   },
+   {
+    "name": "ip",
+    "description": "A userspace command that can change the MAC address of most network interfaces."
+   },
+   {
+    "name": "Ethernet packet",
+    "description": "A packet that starts with a 14-byte Ethernet header."
+   },
+   {
+    "name": "Ethernet header",
+    "description": "A 14-byte header built for outgoing packets that consists of the Ethernet type, source MAC address, and destination MAC address."
+   },
+   {
+    "name": "Ethernet type",
+    "description": "A 2-byte field in the Ethernet header whose value can be 0x0800 for IPv4 or 0x86DD for IPv6."
+   },
+   {
+    "name": "source MAC address",
+    "description": "A 6-byte field contained in the Ethernet header."
+   },
+   {
+    "name": "destination MAC address",
+    "description": "A 6-byte field in the Ethernet header that must be known to build an outgoing packet."
+   },
+   {
+    "name": "0x0800",
+    "description": "An Ethernet type value used for IPv4."
+   },
+   {
+    "name": "IPv4",
+    "description": "A protocol associated with Ethernet type value 0x0800 whose Neighbor Discovery is handled by ARP."
+   },
+   {
+    "name": "0x86DD",
+    "description": "An Ethernet type value used for IPv6."
+   },
+   {
+    "name": "IPv6",
+    "description": "A protocol associated with Ethernet type value 0x86DD whose Neighbor Discovery is handled by NDISC."
+   },
+   {
+    "name": "neighbouring subsystem",
+    "description": "The subsystem tasked with finding the MAC address of a host based on its IP address."
+   },
+   {
+    "name": "Neighbor Discovery",
+    "description": "A process handled by the ARP protocol in IPv4 and by the NDISC protocol in IPv6."
+   },
+   {
+    "name": "ARP",
+    "description": "A protocol that handles Neighbor Discovery in IPv4 by relying on sending broadcast requests."
+   },
+   {
+    "name": "NDISC",
+    "description": "A protocol that handles Neighbor Discovery in IPv6 by relying on sending ICMPv6 requests."
+   },
+   {
+    "name": "broadcast request",
+    "description": "A request sent by the ARP protocol for Neighbor Discovery."
+   },
+   {
+    "name": "ICMPv6 request",
+    "description": "A request sent by the NDISC protocol that is in fact a multicast packet."
+   },
+   {
+    "name": "multicast packet",
+    "description": "A packet classification that encompasses ICMPv6 requests sent by the NDISC protocol."
+   }
+  ],
+  "relations": [
+   {
+    "head": "Layer 2 network interface",
+    "relation": "has",
+    "tail": "L2 address"
+   },
+   {
+    "head": "MAC address",
+    "relation": "assigned_to",
+    "tail": "Ethernet network interface"
+   },
+   {
+    "head": "ifconfig",
+    "relation": "changes",
+    "tail": "MAC address"
+   },
+   {
+    "head": "ip",
+    "relation": "changes",
+    "tail": "MAC address"
+   },
+   {
+    "head": "Ethernet packet",
+    "relation": "starts_with",
+    "tail": "Ethernet header"
+   },
+   {
+    "head": "Ethernet header",
+    "relation": "consists_of",
+    "tail": "Ethernet type"
+   },
+   {
+    "head": "Ethernet header",
+    "relation": "consists_of",
+    "tail": "source MAC address"
+   },
+   {
+    "head": "Ethernet header",
+    "relation": "consists_of",
+    "tail": "destination MAC address"
+   },
+   {
+    "head": "Ethernet type",
+    "relation": "has_value",
+    "tail": "0x0800"
+   },
+   {
+    "head": "0x0800",
+    "relation": "indicates",
+    "tail": "IPv4"
+   },
+   {
+    "head": "Ethernet type",
+    "relation": "has_value",
+    "tail": "0x86DD"
+   },
+   {
+    "head": "0x86DD",
+    "relation": "indicates",
+    "tail": "IPv6"
+   },
+   {
+    "head": "neighbouring subsystem",
+    "relation": "finds",
+    "tail": "MAC address"
+   },
+   {
+    "head": "ARP",
+    "relation": "handles",
+    "tail": "Neighbor Discovery"
+   },
+   {
+    "head": "ARP",
+    "relation": "operates_in",
+    "tail": "IPv4"
+   },
+   {
+    "head": "NDISC",
+    "relation": "handles",
+    "tail": "Neighbor Discovery"
+   },
+   {
+    "head": "NDISC",
+    "relation": "operates_in",
+    "tail": "IPv6"
+   },
+   {
+    "head": "ARP",
+    "relation": "relies_on_sending",
+    "tail": "broadcast request"
+   },
+   {
+    "head": "NDISC",
+    "relation": "relies_on_sending",
+    "tail": "ICMPv6 request"
+   },
+   {
+    "head": "ICMPv6 request",
+    "relation": "is_a",
+    "tail": "multicast packet"
+   }
+  ]
+ },
+ "d8:612bed85a3": {
+  "entities": [
+   {
+    "name": "network stack",
+    "description": "Communicates with userspace for tasks such as adding or deleting routes, configuring neighboring tables, and setting IPsec policies and states."
+   },
+   {
+    "name": "userspace",
+    "description": "Communicates with the network stack and the kernel for networking configuration tasks."
+   },
+   {
+    "name": "route",
+    "description": "An entity that is added or deleted through communication between the network stack and userspace."
+   },
+   {
+    "name": "neighboring table",
+    "description": "A table configured through communication between the network stack and userspace."
+   },
+   {
+    "name": "IPsec policy",
+    "description": "A policy set via communication between the network stack and userspace."
+   },
+   {
+    "name": "IPsec state",
+    "description": "A state set via communication between the network stack and userspace."
+   },
+   {
+    "name": "kernel",
+    "description": "Communicates with userspace via netlink sockets."
+   },
+   {
+    "name": "netlink socket",
+    "description": "Facilitates communication between userspace and the kernel, and forms the basis for the iproute2 package."
+   },
+   {
+    "name": "iproute2",
+    "description": "A userspace package that is based on netlink sockets."
+   }
+  ],
+  "relations": [
+   {
+    "head": "network stack",
+    "relation": "communicates_with",
+    "tail": "userspace"
+   },
+   {
+    "head": "network stack",
+    "relation": "adds_or_deletes",
+    "tail": "route"
+   },
+   {
+    "head": "network stack",
+    "relation": "configures",
+    "tail": "neighboring table"
+   },
+   {
+    "head": "network stack",
+    "relation": "sets",
+    "tail": "IPsec policy"
+   },
+   {
+    "head": "network stack",
+    "relation": "sets",
+    "tail": "IPsec state"
+   },
+   {
+    "head": "userspace",
+    "relation": "communicates_with",
+    "tail": "kernel"
+   },
+   {
+    "head": "userspace",
+    "relation": "communicates_using",
+    "tail": "netlink socket"
+   },
+   {
+    "head": "kernel",
+    "relation": "communicates_using",
+    "tail": "netlink socket"
+   },
+   {
+    "head": "iproute2",
+    "relation": "is_based_on",
+    "tail": "netlink socket"
+   },
+   {
+    "head": "iproute2",
+    "relation": "runs_in",
+    "tail": "userspace"
+   }
+  ]
+ },
+ "d8:569a2635c9": {
+  "entities": [
+   {
+    "name": "wireless subsystem",
+    "description": "A subsystem that is maintained separately, has its own git tree and mailing list, and supports special topologies."
+   },
+   {
+    "name": "git tree",
+    "description": "A dedicated repository tree possessed by the wireless subsystem."
+   },
+   {
+    "name": "mailing list",
+    "description": "A dedicated communication list possessed by the wireless subsystem."
+   },
+   {
+    "name": "ordinary network stack",
+    "description": "A network stack that does not contain unique features present in the wireless stack."
+   },
+   {
+    "name": "power save mode",
+    "description": "A unique feature in the wireless stack where a station or an access point enters a sleep state."
+   },
+   {
+    "name": "station",
+    "description": "An entity that enters a sleep state when in power save mode."
+   },
+   {
+    "name": "access point",
+    "description": "An entity that enters a sleep state when in power save mode."
+   },
+   {
+    "name": "sleep state",
+    "description": "A state entered by a station or an access point during power save mode."
+   },
+   {
+    "name": "Mesh network",
+    "description": "A special topology supported by the wireless subsystem that uses HWMP."
+   },
+   {
+    "name": "ad-hoc network",
+    "description": "A special topology supported by the Linux wireless subsystem."
+   },
+   {
+    "name": "HWMP",
+    "description": "A Layer 2 routing protocol used by Mesh networking that deals with MAC addresses."
+   },
+   {
+    "name": "Layer 2",
+    "description": "The layer in which the HWMP routing protocol works."
+   },
+   {
+    "name": "MAC address",
+    "description": "An address type that HWMP deals with in Layer 2."
+   },
+   {
+    "name": "IPV4 routing protocol",
+    "description": "A routing protocol contrasted with HWMP."
+   },
+   {
+    "name": "mac80211",
+    "description": "A framework used by wireless device drivers."
+   },
+   {
+    "name": "wireless device driver",
+    "description": "A driver that uses the mac80211 framework."
+   },
+   {
+    "name": "block acknowledgment mechanism",
+    "description": "A feature of the wireless subsystem in IEEE 802.11n."
+   },
+   {
+    "name": "IEEE 802.11n",
+    "description": "A standard that features the block acknowledgment mechanism."
+   }
+  ],
+  "relations": [
+   {
+    "head": "wireless subsystem",
+    "relation": "has",
+    "tail": "git tree"
+   },
+   {
+    "head": "wireless subsystem",
+    "relation": "has",
+    "tail": "mailing list"
+   },
+   {
+    "head": "power save mode",
+    "relation": "is_feature_of",
+    "tail": "wireless subsystem"
+   },
+   {
+    "head": "power save mode",
+    "relation": "does_not_exist_in",
+    "tail": "ordinary network stack"
+   },
+   {
+    "head": "station",
+    "relation": "enters",
+    "tail": "sleep state"
+   },
+   {
+    "head": "access point",
+    "relation": "enters",
+    "tail": "sleep state"
+   },
+   {
+    "head": "wireless subsystem",
+    "relation": "supports",
+    "tail": "Mesh network"
+   },
+   {
+    "head": "wireless subsystem",
+    "relation": "supports",
+    "tail": "ad-hoc network"
+   },
+   {
+    "head": "Mesh network",
+    "relation": "uses",
+    "tail": "HWMP"
+   },
+   {
+    "head": "HWMP",
+    "relation": "works_in",
+    "tail": "Layer 2"
+   },
+   {
+    "head": "HWMP",
+    "relation": "deals_with",
+    "tail": "MAC address"
+   },
+   {
+    "head": "wireless device driver",
+    "relation": "uses",
+    "tail": "mac80211"
+   },
+   {
+    "head": "block acknowledgment mechanism",
+    "relation": "is_feature_of",
+    "tail": "wireless subsystem"
+   },
+   {
+    "head": "block acknowledgment mechanism",
+    "relation": "is_in",
+    "tail": "IEEE 802.11n"
+   }
+  ]
+ }
+}
