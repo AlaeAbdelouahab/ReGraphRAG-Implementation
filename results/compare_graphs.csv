@@ -1,0 +1,7 @@
+﻿mesure,manuel,llm,fusionne
+noeuds,116,281,302
+aretes,124,343,390
+relations,125,374,470
+composantes,6,18,15
+plus_grande_composante,91,213,255
+noeuds_les_plus_connectes,"sk_buff (8), packet (8), IPv6 (7), IPsec (7), ICMP (7)","packet (24), sk_buff (16), SKB (16), IPv4 (15), IPv6 (13)","packet (28), sk_buff (27), IPv4 (15), IPsec (14), IPv6 (13)"

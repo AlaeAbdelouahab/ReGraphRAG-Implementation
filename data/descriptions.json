@@ -115,5 +115,7 @@
   "wireless device drivers": "Drivers of wireless devices that use the mac80211 framework.",
   "wireless subsystem": "Linux subsystem for IEEE 802.11 with its own tree and mailing list, supporting power save mode and special topologies such as mesh.",
   "WRT54GL Linksys router": "Wireless router that runs Linux, and on which OpenWrt can run.",
-  "XFRM framework": "Framework that is the basis of the Linux IPsec subsystem, with XFRM policy and XFRM state structures."
+  "XFRM framework": "Framework that is the basis of the Linux IPsec subsystem, with XFRM policy and XFRM state structures.",
+  "ICMP in IPv6": "In IPv6, ICMP is used for many purposes beyond error reporting, such as Neighbour Discovery (ND) and Multicast Listener Discovery (MLD)."
+
 }

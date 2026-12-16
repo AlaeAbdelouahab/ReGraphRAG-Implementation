@@ -94,3 +94,39 @@ Résultat : ... / 10 correctes. Erreurs observées : ...
 - Extraction manuelle : pas de mesure de qualité d'une extraction automatique.
 - Fusion des doublons limitée à une petite liste d'alias.
 - Des nœuds génériques (`kernel`, `userspace`, `packet`) deviennent des hubs.
+
+## Extraction automatique par LLM (branche m1-extraction-llm)
+
+### Méthode
+Comme dans l'article ReGraphRAG, les entités et les relations sont extraites par un LLM.
+- Modèle : Gemini (`gemini-3.5-flash`, à adapter si vous avez utilisé 3.8), via `google-genai`. La clé est dans `.env`, jamais dans Git.
+- Chaque passage est découpé en morceaux d'environ 180 mots. Chaque réponse du LLM est gardée dans un cache (`data/auto/llm_cache.json`).
+- Le graphe construit à la main sert de **référence** pour mesurer la qualité de l'extraction, et de graphe de secours.
+- Les descriptions écrites et relues à la main (`data/descriptions.json`) remplacent celles du LLM.
+
+### Trois graphes (même format : nodes.json, edges.json, embeddings.npy, graph_meta.json)
+| Dossier | Contenu | Nœuds | Arêtes | Relations |
+|---|---|---|---|---|
+| `data/processed` | manuel (inchangé) | 116 | 124 | 125 |
+| `data/processed_llm` | LLM seul | 281 | 343 | 374 |
+| `data/processed_merged` | manuel + LLM | 302 | 390 | 470 |
+
+Chargement : `load_graph_and_embeddings("data/processed_merged")`. Le choix du graphe final dépend des résultats sur `data/questions.json`.
+
+### Résultats
+- Sur d5, le rappel par rapport au manuel passe de 0,114 à 0,371.
+- Graphe fusionné : 15 composantes, la plus grande couvre 255 nœuds sur 302.
+- Précision : classement de 54 liens non retrouvés dans le manuel (environ 93 % corrects). Audit manuel : À COMPLÉTER après la vérification de 30 liens.
+
+### Limites
+- Nœuds très connectés (`packet`, `sk_buff`) qui peuvent attirer la recherche.
+- Doublons de noms possibles (alias dans `data/aliases_llm.json`).
+- Quota journalier de Gemini : environ 5 appels par passage.
+- Descriptions relues à la main seulement pour une partie des nœuds.
+
+### Commandes
+    python -m src.llm_extraction extract --docs d5      # extraction (appelle Gemini)
+    python -m src.llm_extraction compare                # comparaison avec le manuel
+    python -m src.build_auto --merge                    # construit processed_llm et processed_merged
+    python -m src.build_auto --compare                  # tableau results/compare_graphs.csv
+    python -m src.llm_extraction extract --cache-only   # reconstruit sans appel ni clé
