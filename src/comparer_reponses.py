@@ -15,11 +15,13 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 QUESTIONS = ROOT / "data" / "questions.json"
-DOSSIERS = [ROOT / "results" / "article" / "reponses", ROOT / "results" / "reponses"]
+DOSSIERS = [
+    ROOT / "results" / "reponses"
+]
 SORTIE = ROOT / "results" / "comparaison_reponses.csv"
 CHAMPS_ATTENDUS = ("expected_answer", "answer", "reference", "gold_answer")
 MOTS_VIDES = {"that", "with", "this", "from", "have", "which", "their", "there", "been",

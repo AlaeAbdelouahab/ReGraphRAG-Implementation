@@ -1,0 +1,11 @@
+{
+  "question": "How does the Linux kernel handle a received IPv6 packet differently from an IPv4 packet, from ipv6_rcv or ip_rcv up to the routing decision?",
+  "answer": "An IPv4 packet is handled by ip_rcv [d7], whereas an IPv6 packet is handled by ipv6_rcv [d7]. For IPv4, ip_rcv proceeds to the NF_INET_PRE_ROUTING hook callback [d7], which can discard the IPv4 packet [d7], and then proceeds to ip_rcv_finish [d7] which performs the routing lookup [d7]. The facts do not cover the specific path from ipv6_rcv up to the routing decision for IPv6, nor do they detail IPv6 routing lookup mechanisms.",
+  "sources_used": [
+    "d7"
+  ],
+  "missing": [
+    "The specific path from ipv6_rcv up to the routing decision for IPv6 packets",
+    "IPv6 routing lookup mechanism"
+  ]
+}

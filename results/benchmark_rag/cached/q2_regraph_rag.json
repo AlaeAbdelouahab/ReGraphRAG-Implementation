@@ -1,0 +1,35 @@
+{
+  "question": "What does the eth_type_trans() method do to an SKB before the packet is passed to Layer 3?",
+  "context": "[d6] eth type trans calls skb pull inline()\n[d6] eth type trans advances skb->data\n[d6] eth type trans sets PACKET HOST\n[d6] transport header has type sk buff data t\n[d6] eth type trans sets PACKET BROADCAST\n[d6] eth type trans sets protocol\n[d6] eth type trans sets protocol field\n[d6] eth type trans is called in Rx path\n[d6] sk buff represents packet\n[d6] ethertype belongs to Ethernet header\n[d6] end has type sk buff data t\n[d6] skb->data is member of sk buff\n[d6] network header has type sk buff data t\n[d6] skb pull() advances skb->data\n[d6] skb pull inline() advances skb->data\n[d6] protocol field is member of sk buff\n[d6] protocol is member of sk buff\n[d6] sk buff includes packet header\n[d6] tail has type sk buff data t\n[d6] protocol is field of sk buff\n[d6] eth type trans advances skb->data pointer\n[d6] eth type trans determines pkt type\n[d6] eth type trans sets pkt type\n[d6] network device driver calls eth type trans\n[d6] eth type trans sets PACKET MULTICAST\n[d6] skb->data points to Ethernet header\n[d8] Ethernet header consists of Ethernet type\n[d6] kfree skb discards packet\n[d6] dev kfree skb() takes parameter sk buff\n[d6] skb->data points to Layer 3\n[d7] network device driver passes packets to network layer\n[d6] sk buff includes packet payload\n[d6] pkt type is member of sk buff",
+  "prompt": "Answer using ONLY the evidence below. Cite document IDs for every factual claim. Hypotheses are unverified and must not be presented as facts. Address every aspect of the question, explicitly compare when requested, and state missing information rather than guessing. Answer in the question language. Return JSON with answer (string), sources_used (list of document IDs), missing (list of strings).\nQuestion: What does the eth_type_trans() method do to an SKB before the packet is passed to Layer 3?\nEvidence:\n[d6] eth type trans calls skb pull inline()\n[d6] eth type trans advances skb->data\n[d6] eth type trans sets PACKET HOST\n[d6] transport header has type sk buff data t\n[d6] eth type trans sets PACKET BROADCAST\n[d6] eth type trans sets protocol\n[d6] eth type trans sets protocol field\n[d6] eth type trans is called in Rx path\n[d6] sk buff represents packet\n[d6] ethertype belongs to Ethernet header\n[d6] end has type sk buff data t\n[d6] skb->data is member of sk buff\n[d6] network header has type sk buff data t\n[d6] skb pull() advances skb->data\n[d6] skb pull inline() advances skb->data\n[d6] protocol field is member of sk buff\n[d6] protocol is member of sk buff\n[d6] sk buff includes packet header\n[d6] tail has type sk buff data t\n[d6] protocol is field of sk buff\n[d6] eth type trans advances skb->data pointer\n[d6] eth type trans determines pkt type\n[d6] eth type trans sets pkt type\n[d6] network device driver calls eth type trans\n[d6] eth type trans sets PACKET MULTICAST\n[d6] skb->data points to Ethernet header\n[d8] Ethernet header consists of Ethernet type\n[d6] kfree skb discards packet\n[d6] dev kfree skb() takes parameter sk buff\n[d6] skb->data points to Layer 3\n[d7] network device driver passes packets to network layer\n[d6] sk buff includes packet payload\n[d6] pkt type is member of sk buff",
+  "response": {
+    "answer": "Before the packet is passed to Layer 3, eth_type_trans() calls skb_pull_inline() [d6], advances skb->data / skb->data pointer [d6], sets the protocol / protocol field [d6], determines and sets the packet type (including setting PACKET_HOST, PACKET_BROADCAST, or PACKET_MULTICAST) [d6]. The provided evidence does not mention whether any other actions are performed on the SKB by eth_type_trans().",
+    "sources_used": [
+      "d6"
+    ],
+    "missing": [
+      "Specific details on how the protocol is determined",
+      "Any other operations performed by eth_type_trans() not listed in the evidence"
+    ]
+  },
+  "metrics": {
+    "question": "q2",
+    "variant": "regraph_rag",
+    "model": "gemini-3.5-flash-lite",
+    "context_chars": 1304,
+    "perspective_s": 0.000567600000067614,
+    "retrieval_s": 1.0204641000018455,
+    "generation_s": 4.098431999998866,
+    "total_s": 5.118896100000711,
+    "similarity": 0.7533426284790039,
+    "keyword_recall": 0.5,
+    "source_recall": 1.0,
+    "source_precision": 1.0,
+    "unsupported_citations": "",
+    "sources_cited": "d6",
+    "missing": "Specific details on how the protocol is determined; Any other operations performed by eth_type_trans() not listed in the evidence",
+    "factual_0_2": "",
+    "completeness_0_2": "",
+    "faithfulness_0_2": ""
+  }
+}

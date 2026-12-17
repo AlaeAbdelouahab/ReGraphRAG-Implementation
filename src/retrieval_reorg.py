@@ -12,7 +12,9 @@ from src.corpus_graph import load_graph_and_embeddings
 
 
 #load the original knowledge graph and its aligned, normalized node embeddings
-G, emb, node_index = load_graph_and_embeddings()
+G, emb, node_index = load_graph_and_embeddings(
+    "data/processed_merged"
+)
 
 model = SentenceTransformer(
     "sentence-transformers/all-MiniLM-L6-v2"

@@ -1,0 +1,36 @@
+{
+  "question": "How does the Linux kernel handle a received IPv6 packet differently from an IPv4 packet, from ipv6_rcv or ip_rcv up to the routing decision?",
+  "context": "[d7] IPv6 packet handled by ipv6 rcv\n[d7] ipv6 rcv handles IPv6 packet\n[d7] IPv4 packet handled by ip rcv\n[d7] ip rcv handles IPv4 packet\n[d3] IPv6 includes forwarding\n[d7] ip rcv proceeds to NF INET PRE ROUTING hook callback\n[d2] IPv4 has task forwarding packets\n[d7] NF INET PRE ROUTING hook callback discards IPv4 packet\n[d7] NF INET PRE ROUTING hook callback proceeds to ip rcv finish\n[d7] ip rcv performs sanity checks",
+  "prompt": "Answer using ONLY the evidence below. Cite document IDs for every factual claim. Hypotheses are unverified and must not be presented as facts. Address every aspect of the question, explicitly compare when requested, and state missing information rather than guessing. Answer in the question language. Return JSON with answer (string), sources_used (list of document IDs), missing (list of strings).\nQuestion: How does the Linux kernel handle a received IPv6 packet differently from an IPv4 packet, from ipv6_rcv or ip_rcv up to the routing decision?\nEvidence:\n[d7] IPv6 packet handled by ipv6 rcv\n[d7] ipv6 rcv handles IPv6 packet\n[d7] IPv4 packet handled by ip rcv\n[d7] ip rcv handles IPv4 packet\n[d3] IPv6 includes forwarding\n[d7] ip rcv proceeds to NF INET PRE ROUTING hook callback\n[d2] IPv4 has task forwarding packets\n[d7] NF INET PRE ROUTING hook callback discards IPv4 packet\n[d7] NF INET PRE ROUTING hook callback proceeds to ip rcv finish\n[d7] ip rcv performs sanity checks",
+  "response": {
+    "answer": "Based on the provided evidence, an IPv4 packet is handled by ip_rcv [d7], proceeds to the NF_INET_PRE_ROUTING hook callback [d7], where it may be discarded [d7] or proceed to ip_rcv_finish [d7], and ip_rcv performs sanity checks [d7]. An IPv6 packet is handled by ipv6_rcv [d7] and includes forwarding [d3]. The provided evidence does not contain details about how ipv6_rcv proceeds up to the routing decision, nor does it provide a full step-by-step comparison of the entire path for both protocols up to the routing decision.",
+    "sources_used": [
+      "d3",
+      "d7"
+    ],
+    "missing": [
+      "Specific steps taken by ipv6_rcv up to the routing decision",
+      "Comparison of hooks, sanity checks, and finishing functions for IPv6 versus IPv4 up to the routing decision"
+    ]
+  },
+  "metrics": {
+    "question": "q6",
+    "variant": "graph_rag",
+    "model": "gemini-3.5-flash-lite",
+    "context_chars": 423,
+    "perspective_s": 0.0,
+    "retrieval_s": 0.192454899999575,
+    "generation_s": 4.84855570000218,
+    "total_s": 5.041010600001755,
+    "similarity": null,
+    "keyword_recall": null,
+    "source_recall": null,
+    "source_precision": null,
+    "unsupported_citations": "",
+    "sources_cited": "d3 d7",
+    "missing": "Specific steps taken by ipv6_rcv up to the routing decision; Comparison of hooks, sanity checks, and finishing functions for IPv6 versus IPv4 up to the routing decision",
+    "factual_0_2": "",
+    "completeness_0_2": "",
+    "faithfulness_0_2": ""
+  }
+}

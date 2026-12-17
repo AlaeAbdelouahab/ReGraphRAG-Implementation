@@ -1,0 +1,52 @@
+﻿question,perspective,configuration,k,nodes,edges,components,original_edges,original_relations,bridges,bridge_mean_cosine,bridge_min_cosine,added_nodes,elapsed_ms
+q1,Netfilter Verdict Codes and Execution Flow,A_retrieval,15,18,19,2,19,20,0,,,0,85.804
+q1,Netfilter Verdict Codes and Execution Flow,B_dijkstra,15,19,21,1,21,22,0,,,1,353.341
+q1,Netfilter Verdict Codes and Execution Flow,C_full,15,19,21,1,21,22,0,,,1,353.828
+q1,Hook Locations and Routing Pipeline Interaction,A_retrieval,15,21,20,4,20,21,0,,,0,90.849
+q1,Hook Locations and Routing Pipeline Interaction,B_dijkstra,15,32,34,1,34,39,0,,,11,624.229
+q1,Hook Locations and Routing Pipeline Interaction,C_full,15,32,34,1,34,39,0,,,11,624.724
+q1,Packet Manipulation and Metadata Modification,A_retrieval,15,22,19,6,19,20,0,,,0,112.765
+q1,Packet Manipulation and Metadata Modification,B_dijkstra,15,25,27,1,27,28,0,,,3,577.783
+q1,Packet Manipulation and Metadata Modification,C_full,15,25,27,1,27,28,0,,,3,578.035
+q2,SKB Buffer and Header Manipulation,A_retrieval,15,26,22,7,22,23,0,,,0,81.556
+q2,SKB Buffer and Header Manipulation,B_dijkstra,15,28,30,1,30,31,0,,,2,333.515
+q2,SKB Buffer and Header Manipulation,C_full,15,28,30,1,30,31,0,,,2,333.8
+q2,Protocol Detection and Ethertype Resolution,A_retrieval,15,24,13,11,13,14,0,,,0,112.808
+q2,Protocol Detection and Ethertype Resolution,B_dijkstra,15,27,26,1,26,29,0,,,3,418.678
+q2,Protocol Detection and Ethertype Resolution,C_full,15,27,26,1,26,29,0,,,3,419.106
+q2,Packet Addressing and Classification,A_retrieval,15,23,20,5,20,23,0,,,0,80.842
+q2,Packet Addressing and Classification,B_dijkstra,15,26,27,1,27,30,0,,,3,308.657
+q2,Packet Addressing and Classification,C_full,15,26,27,1,27,30,0,,,3,308.903
+q3,Network Device Driver and NAPI,A_retrieval,15,40,38,9,38,43,0,,,0,132.18
+q3,Network Device Driver and NAPI,B_dijkstra,15,45,49,3,49,57,0,,,5,900.579
+q3,Network Device Driver and NAPI,C_full,15,45,51,1,49,57,2,0.6828149557113647,0.6330227851867676,5,903.995
+q3,Netfilter and Layer 2 Processing,A_retrieval,15,41,29,13,29,33,0,,,0,90.382
+q3,Netfilter and Layer 2 Processing,B_dijkstra,15,48,47,2,47,54,0,,,7,1024.389
+q3,Netfilter and Layer 2 Processing,C_full,15,48,48,1,47,54,1,0.636222243309021,0.636222243309021,7,1028.177
+q3,IP Layer Input Processing,A_retrieval,15,33,24,13,24,29,0,,,0,106.003
+q3,IP Layer Input Processing,B_dijkstra,15,43,45,2,45,58,0,,,10,1288.817
+q3,IP Layer Input Processing,C_full,15,43,46,1,45,58,1,0.7326071262359619,0.7326071262359619,10,1290.733
+q4,Header Size and Structure,A_retrieval,15,18,11,7,11,20,0,,,0,59.067
+q4,Header Size and Structure,B_dijkstra,15,22,21,1,21,34,0,,,4,343.871
+q4,Header Size and Structure,C_full,15,22,21,1,21,34,0,,,4,344.334
+q4,Extension Mechanisms,A_retrieval,15,22,18,5,18,33,0,,,0,53.944
+q4,Extension Mechanisms,B_dijkstra,15,25,24,2,24,39,0,,,3,473.86
+q4,Extension Mechanisms,C_full,15,25,25,1,24,39,1,0.7740095257759094,0.7740095257759094,3,475.429
+q5,ICMP functionality and comparison,A_retrieval,15,21,13,8,13,23,0,,,0,263.982
+q5,ICMP functionality and comparison,B_dijkstra,15,28,26,2,26,40,0,,,7,578.693
+q5,ICMP functionality and comparison,C_full,15,28,27,1,26,40,1,0.7740095257759094,0.7740095257759094,7,579.808
+q5,Neighbor discovery mechanisms,A_retrieval,15,18,14,5,14,22,0,,,0,64.146
+q5,Neighbor discovery mechanisms,B_dijkstra,15,21,20,2,20,31,0,,,3,362.295
+q5,Neighbor discovery mechanisms,C_full,15,21,21,1,20,31,1,0.7740095257759094,0.7740095257759094,3,363.412
+q5,Multicast implementation and usage,A_retrieval,15,17,13,5,13,16,0,,,0,65.501
+q5,Multicast implementation and usage,B_dijkstra,15,24,23,2,23,31,0,,,7,334.479
+q5,Multicast implementation and usage,C_full,15,24,24,1,23,31,1,0.7142500877380371,0.7142500877380371,7,335.381
+q6,Packet Entry Points and Initial Handlers,A_retrieval,15,35,32,6,32,41,0,,,0,101.06
+q6,Packet Entry Points and Initial Handlers,B_dijkstra,15,39,40,2,40,53,0,,,4,912.452
+q6,Packet Entry Points and Initial Handlers,C_full,15,39,41,1,40,53,1,0.7740095257759094,0.7740095257759094,4,913.699
+q6,Layer 3 Header Processing and Validation,A_retrieval,15,21,16,6,16,31,0,,,0,69.475
+q6,Layer 3 Header Processing and Validation,B_dijkstra,15,26,25,2,25,41,0,,,5,471.725
+q6,Layer 3 Header Processing and Validation,C_full,15,26,26,1,25,41,1,0.7740095257759094,0.7740095257759094,5,472.826
+q6,Routing Lookup Mechanism,A_retrieval,15,24,15,11,15,19,0,,,0,83.562
+q6,Routing Lookup Mechanism,B_dijkstra,15,32,32,2,32,43,0,,,8,701.788
+q6,Routing Lookup Mechanism,C_full,15,32,33,1,32,43,1,0.7740095257759094,0.7740095257759094,8,703.338

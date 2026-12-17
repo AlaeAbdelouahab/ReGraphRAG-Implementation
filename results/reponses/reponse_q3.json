@@ -1,0 +1,9 @@
+{
+  "question": "Describe the path of a received IPv4 packet from the network device driver to the routing lookup.",
+  "answer": "The network device driver passes the packet [d7]. The network device driver calls eth type trans [d6]. The packet is handled by ip rcv [d7], and ip rcv finish performs the routing lookup in the routing subsystem [d7].",
+  "sources_used": [
+    "d6",
+    "d7"
+  ],
+  "missing": []
+}

@@ -1,0 +1,341 @@
+[
+  {
+    "subject": "IPv6 header",
+    "predicate": "has_size",
+    "object": "40 bytes (fixed)",
+    "subject_id": "ipv6_header",
+    "object_id": "40_bytes_fixed",
+    "perspective": "Header Size and Structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.7777725458145142
+  },
+  {
+    "subject": "IPv6 header",
+    "predicate": "has_fixed_length",
+    "object": "40 bytes",
+    "subject_id": "ipv6_header",
+    "object_id": "40_bytes",
+    "perspective": "Header Size and Structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.7649400234222412
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_size",
+    "object": "20 to 60 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "20_to_60_bytes",
+    "perspective": "Header Size and Structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.744481086730957
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_maximum_size",
+    "object": "60 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "60_bytes",
+    "perspective": "Header Size and Structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.7418562173843384
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_maximum_length",
+    "object": "60 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "60_bytes",
+    "perspective": "Header Size and Structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.7282537221908569
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has_header",
+    "object": "IPv6 header",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_header",
+    "perspective": "Extension Mechanisms",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.7342252135276794
+  },
+  {
+    "subject": "IPv6 header",
+    "predicate": "belongs_to",
+    "object": "IPv6",
+    "subject_id": "ipv6_header",
+    "object_id": "ipv6",
+    "perspective": "Extension Mechanisms",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.7237513065338135
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "uses",
+    "object": "extension headers",
+    "subject_id": "ipv6",
+    "object_id": "extension_headers",
+    "perspective": "Extension Mechanisms",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.8147854804992676
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "IPv6 header",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_header",
+    "perspective": "Extension Mechanisms",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.7305088639259338
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_minimum_length",
+    "object": "20 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "20_bytes",
+    "perspective": "Header Size and Structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.7011305689811707
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_minimum_size",
+    "object": "20 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "20_bytes",
+    "perspective": "Header Size and Structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.6922558546066284
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "extension headers",
+    "subject_id": "ipv6",
+    "object_id": "extension_headers",
+    "perspective": "Extension Mechanisms",
+    "edge_type": "original",
+    "source_ids": [
+      "d3",
+      "d7"
+    ],
+    "score": 0.781669557094574
+  },
+  {
+    "subject": "IPv6 address",
+    "predicate": "has_size",
+    "object": "128 bit",
+    "subject_id": "ipv6_address",
+    "object_id": "128_bit",
+    "perspective": "Header Size and Structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.6394529342651367
+  },
+  {
+    "subject": "IP options",
+    "predicate": "expand",
+    "object": "IPv4 header",
+    "subject_id": "ip_options",
+    "object_id": "ipv4_header",
+    "perspective": "Extension Mechanisms",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.7587594985961914
+  },
+  {
+    "subject": "UDPv4 header",
+    "predicate": "has_size",
+    "object": "8 bytes",
+    "subject_id": "udpv4_header",
+    "object_id": "8_bytes",
+    "perspective": "Header Size and Structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.6210362911224365
+  },
+  {
+    "subject": "IPv6 address",
+    "predicate": "has_length",
+    "object": "128 bit",
+    "subject_id": "ipv6_address",
+    "object_id": "128_bit",
+    "perspective": "Header Size and Structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.6175726652145386
+  },
+  {
+    "subject": "IP options",
+    "predicate": "expands",
+    "object": "IPv4 header",
+    "subject_id": "ip_options",
+    "object_id": "ipv4_header",
+    "perspective": "Extension Mechanisms",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.7496715188026428
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "belongs_to",
+    "object": "packet",
+    "subject_id": "ipv4_header",
+    "object_id": "packet",
+    "perspective": "Extension Mechanisms",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.6373306512832642
+  },
+  {
+    "subject": "UDPv4 packet",
+    "predicate": "includes",
+    "object": "IPv4 header",
+    "subject_id": "udpv4_packet",
+    "object_id": "ipv4_header",
+    "perspective": "Header Size and Structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.5766294598579407
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "solves_shortage_of",
+    "object": "IPv4 address",
+    "subject_id": "ipv6",
+    "object_id": "ipv4_address",
+    "perspective": "Header Size and Structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.5684992074966431
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_header",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "perspective": "Extension Mechanisms",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.7212803959846497
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_structure",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "perspective": "Extension Mechanisms",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.7153700590133667
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "belongs_to",
+    "object": "IPv4",
+    "subject_id": "ipv4_header",
+    "object_id": "ipv4",
+    "perspective": "Extension Mechanisms",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.7057250738143921
+  },
+  {
+    "subject": "IP options",
+    "predicate": "added_to",
+    "object": "IPv4 header",
+    "subject_id": "ip_options",
+    "object_id": "ipv4_header",
+    "perspective": "Extension Mechanisms",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.7035945653915405
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "adds",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "perspective": "Extension Mechanisms",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.7033235430717468
+  },
+  {
+    "subject": "extension headers",
+    "predicate": "replace",
+    "object": "IP options",
+    "subject_id": "extension_headers",
+    "object_id": "ip_options",
+    "perspective": "Extension Mechanisms",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.6403120160102844
+  }
+]

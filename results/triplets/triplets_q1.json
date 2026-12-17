@@ -1,10 +1,10 @@
 [
   {
-    "subject": "NF_HOOK",
+    "subject": "netfilter kernel module",
     "predicate": "invokes",
-    "object": "netfilter hook callback",
-    "subject_id": "nf_hook",
-    "object_id": "netfilter_hook_callback",
+    "object": "nf_register_hook",
+    "subject_id": "netfilter_kernel_module",
+    "object_id": "nf_register_hook",
     "perspective": "Netfilter Verdict Codes and Execution Flow",
     "edge_type": "original",
     "source_ids": [
@@ -13,11 +13,11 @@
     "score": null
   },
   {
-    "subject": "nf_register_hook",
-    "predicate": "registers",
-    "object": "netfilter hook callback",
-    "subject_id": "nf_register_hook",
-    "object_id": "netfilter_hook_callback",
+    "subject": "netfilter kernel module",
+    "predicate": "invokes",
+    "object": "nf_register_hooks()",
+    "subject_id": "netfilter_kernel_module",
+    "object_id": "nf_register_hooks",
     "perspective": "Netfilter Verdict Codes and Execution Flow",
     "edge_type": "original",
     "source_ids": [
@@ -26,11 +26,11 @@
     "score": null
   },
   {
-    "subject": "routing subsystem",
-    "predicate": "performs_lookup_for",
-    "object": "packet",
-    "subject_id": "routing_subsystem",
-    "object_id": "packet",
+    "subject": "NF_DROP",
+    "predicate": "is_verdict_of",
+    "object": "netfilter hook",
+    "subject_id": "nf_drop",
+    "object_id": "netfilter_hook",
     "perspective": "Netfilter Verdict Codes and Execution Flow",
     "edge_type": "original",
     "source_ids": [
@@ -39,11 +39,24 @@
     "score": null
   },
   {
-    "subject": "routing subsystem",
-    "predicate": "performs",
-    "object": "routing lookup",
-    "subject_id": "routing_subsystem",
-    "object_id": "routing_lookup",
+    "subject": "NF_DROP",
+    "predicate": "is_a",
+    "object": "verdict",
+    "subject_id": "nf_drop",
+    "object_id": "verdict",
+    "perspective": "Netfilter Verdict Codes and Execution Flow",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NF_DROP",
+    "predicate": "causes",
+    "object": "packet discard",
+    "subject_id": "nf_drop",
+    "object_id": "packet_discard",
     "perspective": "Netfilter Verdict Codes and Execution Flow",
     "edge_type": "original",
     "source_ids": [
@@ -65,32 +78,6 @@
     "score": null
   },
   {
-    "subject": "NF_ACCEPT",
-    "predicate": "lets_continue",
-    "object": "packet",
-    "subject_id": "nf_accept",
-    "object_id": "packet",
-    "perspective": "Netfilter Verdict Codes and Execution Flow",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NF_ACCEPT",
-    "predicate": "is_verdict_of",
-    "object": "netfilter hook callback",
-    "subject_id": "nf_accept",
-    "object_id": "netfilter_hook_callback",
-    "perspective": "Netfilter Verdict Codes and Execution Flow",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
     "subject": "netfilter subsystem",
     "predicate": "is_infrastructure_for",
     "object": "iptables",
@@ -104,15 +91,28 @@
     "score": null
   },
   {
-    "subject": "netfilter hook callback",
+    "subject": "netfilter hook",
     "predicate": "belongs_to",
     "object": "netfilter subsystem",
-    "subject_id": "netfilter_hook_callback",
+    "subject_id": "netfilter_hook",
     "object_id": "netfilter_subsystem",
     "perspective": "Netfilter Verdict Codes and Execution Flow",
     "edge_type": "original",
     "source_ids": [
       "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "netfilter subsystem",
+    "predicate": "features",
+    "object": "netfilter hook",
+    "subject_id": "netfilter_subsystem",
+    "object_id": "netfilter_hook",
+    "perspective": "Netfilter Verdict Codes and Execution Flow",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
     ],
     "score": null
   },
@@ -130,11 +130,24 @@
     "score": null
   },
   {
-    "subject": "NF_DROP",
-    "predicate": "discards",
-    "object": "packet",
-    "subject_id": "nf_drop",
-    "object_id": "packet",
+    "subject": "netfilter subsystem",
+    "predicate": "features",
+    "object": "Connection Tracking",
+    "subject_id": "netfilter_subsystem",
+    "object_id": "connection_tracking",
+    "perspective": "Netfilter Verdict Codes and Execution Flow",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "connection tracking layer",
+    "predicate": "belongs_to",
+    "object": "netfilter subsystem",
+    "subject_id": "connection_tracking_layer",
+    "object_id": "netfilter_subsystem",
     "perspective": "Netfilter Verdict Codes and Execution Flow",
     "edge_type": "original",
     "source_ids": [
@@ -143,75 +156,350 @@
     "score": null
   },
   {
-    "subject": "kfree_skb",
-    "predicate": "discards",
-    "object": "packet",
-    "subject_id": "kfree_skb",
-    "object_id": "packet",
+    "subject": "netfilter subsystem",
+    "predicate": "features",
+    "object": "IP tables",
+    "subject_id": "netfilter_subsystem",
+    "object_id": "ip_tables",
     "perspective": "Netfilter Verdict Codes and Execution Flow",
     "edge_type": "original",
     "source_ids": [
-      "d6"
+      "d3"
     ],
     "score": null
   },
   {
-    "subject": "sk_buff",
-    "predicate": "represents",
-    "object": "packet",
-    "subject_id": "sk_buff",
-    "object_id": "packet",
+    "subject": "NF_HOOK",
+    "predicate": "invokes",
+    "object": "netfilter hook",
+    "subject_id": "nf_hook",
+    "object_id": "netfilter_hook",
     "perspective": "Netfilter Verdict Codes and Execution Flow",
     "edge_type": "original",
     "source_ids": [
-      "d6"
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "nf_register_hook",
+    "predicate": "registers",
+    "object": "netfilter hook",
+    "subject_id": "nf_register_hook",
+    "object_id": "netfilter_hook",
+    "perspective": "Netfilter Verdict Codes and Execution Flow",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NF_ACCEPT",
+    "predicate": "is_verdict_of",
+    "object": "netfilter hook",
+    "subject_id": "nf_accept",
+    "object_id": "netfilter_hook",
+    "perspective": "Netfilter Verdict Codes and Execution Flow",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "netfilter hook",
+    "predicate": "returns",
+    "object": "verdict",
+    "subject_id": "netfilter_hook",
+    "object_id": "verdict",
+    "perspective": "Netfilter Verdict Codes and Execution Flow",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "nf_register_hooks()",
+    "predicate": "registers",
+    "object": "netfilter hook",
+    "subject_id": "nf_register_hooks",
+    "object_id": "netfilter_hook",
+    "perspective": "Netfilter Verdict Codes and Execution Flow",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "netfilter hook",
+    "predicate": "can_influence",
+    "object": "packet traversal",
+    "subject_id": "netfilter_hook",
+    "object_id": "packet_traversal",
+    "perspective": "Netfilter Verdict Codes and Execution Flow",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NF_ACCEPT",
+    "predicate": "is_a",
+    "object": "verdict",
+    "subject_id": "nf_accept",
+    "object_id": "verdict",
+    "perspective": "Netfilter Verdict Codes and Execution Flow",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ip_rcv",
+    "predicate": "passes_packet_to",
+    "object": "NF_INET_PRE_ROUTING",
+    "subject_id": "ip_rcv",
+    "object_id": "nf_inet_pre_routing",
+    "perspective": "Netfilter Verdict Codes and Execution Flow",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ip_rcv",
+    "predicate": "proceeds_to",
+    "object": "NF_INET_PRE_ROUTING hook callback",
+    "subject_id": "ip_rcv",
+    "object_id": "nf_inet_pre_routing_hook_callback",
+    "perspective": "Netfilter Verdict Codes and Execution Flow",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "netfilter kernel module",
+    "predicate": "invokes",
+    "object": "nf_register_hook",
+    "subject_id": "netfilter_kernel_module",
+    "object_id": "nf_register_hook",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "netfilter kernel module",
+    "predicate": "invokes",
+    "object": "nf_register_hooks()",
+    "subject_id": "netfilter_kernel_module",
+    "object_id": "nf_register_hooks",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NF_ACCEPT",
+    "predicate": "allows",
+    "object": "continued packet traversal",
+    "subject_id": "nf_accept",
+    "object_id": "continued_packet_traversal",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "netfilter hook",
+    "predicate": "belongs_to",
+    "object": "netfilter subsystem",
+    "subject_id": "netfilter_hook",
+    "object_id": "netfilter_subsystem",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "netfilter subsystem",
+    "predicate": "features",
+    "object": "netfilter hook",
+    "subject_id": "netfilter_subsystem",
+    "object_id": "netfilter_hook",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NF_INET_PRE_ROUTING",
+    "predicate": "is_hook_point_of",
+    "object": "netfilter subsystem",
+    "subject_id": "nf_inet_pre_routing",
+    "object_id": "netfilter_subsystem",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "netfilter subsystem",
+    "predicate": "features",
+    "object": "Connection Tracking",
+    "subject_id": "netfilter_subsystem",
+    "object_id": "connection_tracking",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "netfilter subsystem",
+    "predicate": "features",
+    "object": "IP tables",
+    "subject_id": "netfilter_subsystem",
+    "object_id": "ip_tables",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "connection tracking layer",
+    "predicate": "belongs_to",
+    "object": "netfilter subsystem",
+    "subject_id": "connection_tracking_layer",
+    "object_id": "netfilter_subsystem",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NF_HOOK",
+    "predicate": "invokes",
+    "object": "netfilter hook",
+    "subject_id": "nf_hook",
+    "object_id": "netfilter_hook",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "netfilter hook",
+    "predicate": "can_influence",
+    "object": "packet traversal",
+    "subject_id": "netfilter_hook",
+    "object_id": "packet_traversal",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "nf_register_hook",
+    "predicate": "registers",
+    "object": "netfilter hook",
+    "subject_id": "nf_register_hook",
+    "object_id": "netfilter_hook",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NF_ACCEPT",
+    "predicate": "is_verdict_of",
+    "object": "netfilter hook",
+    "subject_id": "nf_accept",
+    "object_id": "netfilter_hook",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "netfilter hook",
+    "predicate": "returns",
+    "object": "verdict",
+    "subject_id": "netfilter_hook",
+    "object_id": "verdict",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "nf_register_hooks()",
+    "predicate": "registers",
+    "object": "netfilter hook",
+    "subject_id": "nf_register_hooks",
+    "object_id": "netfilter_hook",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NF_DROP",
+    "predicate": "is_verdict_of",
+    "object": "netfilter hook",
+    "subject_id": "nf_drop",
+    "object_id": "netfilter_hook",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
     ],
     "score": null
   },
   {
     "subject": "packet",
-    "predicate": "semantically_related_to",
-    "object": "Generic Segmentation Offload",
+    "predicate": "handled_by",
+    "object": "netfilter hook",
     "subject_id": "packet",
-    "object_id": "generic_segmentation_offload",
-    "perspective": "Netfilter Verdict Codes and Execution Flow",
-    "edge_type": "semantic_bridge",
-    "source_ids": [],
-    "score": null
-  },
-  {
-    "subject": "ip_rcv",
-    "predicate": "passes_packet_to",
-    "object": "NF_INET_PRE_ROUTING",
-    "subject_id": "ip_rcv",
-    "object_id": "nf_inet_pre_routing",
-    "perspective": "Netfilter Verdict Codes and Execution Flow",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ip_rcv",
-    "predicate": "performs",
-    "object": "sanity checks",
-    "subject_id": "ip_rcv",
-    "object_id": "sanity_checks",
-    "perspective": "Netfilter Verdict Codes and Execution Flow",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NF_DROP",
-    "predicate": "causes",
-    "object": "packet discard",
-    "subject_id": "nf_drop",
-    "object_id": "packet_discard",
-    "perspective": "Netfilter Verdict Codes and Execution Flow",
+    "object_id": "netfilter_hook",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
     "edge_type": "original",
     "source_ids": [
       "d5"
@@ -219,167 +507,11 @@
     "score": null
   },
   {
-    "subject": "NF_DROP",
-    "predicate": "is_verdict_of",
-    "object": "netfilter hook callback",
-    "subject_id": "nf_drop",
-    "object_id": "netfilter_hook_callback",
-    "perspective": "Netfilter Verdict Codes and Execution Flow",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "routing lookup",
-    "predicate": "determines",
-    "object": "forwarding decision",
-    "subject_id": "routing_lookup",
-    "object_id": "forwarding_decision",
-    "perspective": "Netfilter Verdict Codes and Execution Flow",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "routing lookup",
-    "predicate": "builds",
-    "object": "dst_entry",
-    "subject_id": "routing_lookup",
-    "object_id": "dst_entry",
-    "perspective": "Netfilter Verdict Codes and Execution Flow",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "checksum",
-    "predicate": "verifies",
-    "object": "packet integrity",
-    "subject_id": "checksum",
-    "object_id": "packet_integrity",
-    "perspective": "Netfilter Verdict Codes and Execution Flow",
-    "edge_type": "original",
-    "source_ids": [
-      "d4"
-    ],
-    "score": null
-  },
-  {
-    "subject": "netdev_alloc_skb",
-    "predicate": "allocates",
-    "object": "sk_buff",
-    "subject_id": "netdev_alloc_skb",
-    "object_id": "sk_buff",
-    "perspective": "Netfilter Verdict Codes and Execution Flow",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "sk_buff",
-    "predicate": "includes",
-    "object": "L3 header",
-    "subject_id": "sk_buff",
-    "object_id": "l3_header",
-    "perspective": "Netfilter Verdict Codes and Execution Flow",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv4 header",
+    "subject": "NF_ACCEPT",
     "predicate": "is_a",
-    "object": "L3 header",
-    "subject_id": "ipv4_header",
-    "object_id": "l3_header",
-    "perspective": "Netfilter Verdict Codes and Execution Flow",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv4 header",
-    "predicate": "has",
-    "object": "checksum",
-    "subject_id": "ipv4_header",
-    "object_id": "checksum",
-    "perspective": "Netfilter Verdict Codes and Execution Flow",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NF_HOOK",
-    "predicate": "invokes",
-    "object": "netfilter hook callback",
-    "subject_id": "nf_hook",
-    "object_id": "netfilter_hook_callback",
-    "perspective": "Hook Locations and Routing Pipeline Interaction",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "nf_register_hook",
-    "predicate": "registers",
-    "object": "netfilter hook callback",
-    "subject_id": "nf_register_hook",
-    "object_id": "netfilter_hook_callback",
-    "perspective": "Hook Locations and Routing Pipeline Interaction",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "routing subsystem",
-    "predicate": "performs",
-    "object": "routing lookup",
-    "subject_id": "routing_subsystem",
-    "object_id": "routing_lookup",
-    "perspective": "Hook Locations and Routing Pipeline Interaction",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "routing subsystem",
-    "predicate": "performs_lookup_for",
-    "object": "packet",
-    "subject_id": "routing_subsystem",
-    "object_id": "packet",
-    "perspective": "Hook Locations and Routing Pipeline Interaction",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NF_ACCEPT",
-    "predicate": "allows",
-    "object": "continued packet traversal",
+    "object": "verdict",
     "subject_id": "nf_accept",
-    "object_id": "continued_packet_traversal",
+    "object_id": "verdict",
     "perspective": "Hook Locations and Routing Pipeline Interaction",
     "edge_type": "original",
     "source_ids": [
@@ -388,11 +520,11 @@
     "score": null
   },
   {
-    "subject": "NF_ACCEPT",
-    "predicate": "is_verdict_of",
-    "object": "netfilter hook callback",
-    "subject_id": "nf_accept",
-    "object_id": "netfilter_hook_callback",
+    "subject": "NF_DROP",
+    "predicate": "is_a",
+    "object": "verdict",
+    "subject_id": "nf_drop",
+    "object_id": "verdict",
     "perspective": "Hook Locations and Routing Pipeline Interaction",
     "edge_type": "original",
     "source_ids": [
@@ -401,67 +533,15 @@
     "score": null
   },
   {
-    "subject": "NF_ACCEPT",
-    "predicate": "lets_continue",
-    "object": "packet",
-    "subject_id": "nf_accept",
-    "object_id": "packet",
+    "subject": "Connection Tracking",
+    "predicate": "uses",
+    "object": "callback",
+    "subject_id": "connection_tracking",
+    "object_id": "callback",
     "perspective": "Hook Locations and Routing Pipeline Interaction",
     "edge_type": "original",
     "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "netfilter subsystem",
-    "predicate": "is_infrastructure_for",
-    "object": "iptables",
-    "subject_id": "netfilter_subsystem",
-    "object_id": "iptables",
-    "perspective": "Hook Locations and Routing Pipeline Interaction",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "netfilter hook callback",
-    "predicate": "belongs_to",
-    "object": "netfilter subsystem",
-    "subject_id": "netfilter_hook_callback",
-    "object_id": "netfilter_subsystem",
-    "perspective": "Hook Locations and Routing Pipeline Interaction",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NF_INET_PRE_ROUTING",
-    "predicate": "is_hook_point_of",
-    "object": "netfilter subsystem",
-    "subject_id": "nf_inet_pre_routing",
-    "object_id": "netfilter_subsystem",
-    "perspective": "Hook Locations and Routing Pipeline Interaction",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NF_INET_PRE_ROUTING",
-    "predicate": "occurs_before",
-    "object": "routing lookup",
-    "subject_id": "nf_inet_pre_routing",
-    "object_id": "routing_lookup",
-    "perspective": "Hook Locations and Routing Pipeline Interaction",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
+      "d3"
     ],
     "score": null
   },
@@ -479,12 +559,285 @@
     "score": null
   },
   {
+    "subject": "receive path",
+    "predicate": "is_also_known_as",
+    "object": "ingress traffic",
+    "subject_id": "receive_path",
+    "object_id": "ingress_traffic",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NF_INET_PRE_ROUTING hook callback",
+    "predicate": "proceeds_to",
+    "object": "ip_rcv_finish",
+    "subject_id": "nf_inet_pre_routing_hook_callback",
+    "object_id": "ip_rcv_finish",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ip_rcv",
+    "predicate": "proceeds_to",
+    "object": "NF_INET_PRE_ROUTING hook callback",
+    "subject_id": "ip_rcv",
+    "object_id": "nf_inet_pre_routing_hook_callback",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 routing cache",
+    "predicate": "removed_from",
+    "object": "IPv4 Routing Subsystem",
+    "subject_id": "ipv4_routing_cache",
+    "object_id": "ipv4_routing_subsystem",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "network device driver",
+    "predicate": "passes",
+    "object": "packet",
+    "subject_id": "network_device_driver",
+    "object_id": "packet",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "packet",
+    "predicate": "passed_to",
+    "object": "network device driver",
+    "subject_id": "packet",
+    "object_id": "network_device_driver",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "network device driver",
+    "predicate": "calls",
+    "object": "eth_type_trans",
+    "subject_id": "network_device_driver",
+    "object_id": "eth_type_trans",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "eth_type_trans",
+    "predicate": "is_called_in",
+    "object": "Rx path",
+    "subject_id": "eth_type_trans",
+    "object_id": "rx_path",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "receive path",
+    "predicate": "is_also_known_as",
+    "object": "Rx path",
+    "subject_id": "receive_path",
+    "object_id": "rx_path",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "Rx path",
+    "subject_id": "ipv6",
+    "object_id": "rx_path",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "is_used_in",
+    "object": "IPv6",
+    "subject_id": "ndisc",
+    "object_id": "ipv6",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "operates_in",
+    "object": "IPv6",
+    "subject_id": "ndisc",
+    "object_id": "ipv6",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "relies_on",
+    "object": "ICMPv6 request",
+    "subject_id": "ndisc",
+    "object_id": "icmpv6_request",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "relies_on_sending",
+    "object": "ICMPv6 request",
+    "subject_id": "ndisc",
+    "object_id": "icmpv6_request",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMPv6 request",
+    "predicate": "are",
+    "object": "multicast packet",
+    "subject_id": "icmpv6_request",
+    "object_id": "multicast_packet",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMPv6 request",
+    "predicate": "is_a",
+    "object": "multicast packet",
+    "subject_id": "icmpv6_request",
+    "object_id": "multicast_packet",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "multicast routing",
+    "predicate": "forwards",
+    "object": "multicast packet",
+    "subject_id": "multicast_routing",
+    "object_id": "multicast_packet",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "multicast routing",
+    "predicate": "is_topic_of",
+    "object": "IPv4 Routing Subsystem",
+    "subject_id": "multicast_routing",
+    "object_id": "ipv4_routing_subsystem",
+    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "netfilter kernel module",
+    "predicate": "invokes",
+    "object": "nf_register_hook",
+    "subject_id": "netfilter_kernel_module",
+    "object_id": "nf_register_hook",
+    "perspective": "Packet Manipulation and Metadata Modification",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "netfilter kernel module",
+    "predicate": "invokes",
+    "object": "nf_register_hooks()",
+    "subject_id": "netfilter_kernel_module",
+    "object_id": "nf_register_hooks",
+    "perspective": "Packet Manipulation and Metadata Modification",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
     "subject": "NF_DROP",
     "predicate": "is_verdict_of",
-    "object": "netfilter hook callback",
+    "object": "netfilter hook",
     "subject_id": "nf_drop",
-    "object_id": "netfilter_hook_callback",
-    "perspective": "Hook Locations and Routing Pipeline Interaction",
+    "object_id": "netfilter_hook",
+    "perspective": "Packet Manipulation and Metadata Modification",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NF_DROP",
+    "predicate": "is_a",
+    "object": "verdict",
+    "subject_id": "nf_drop",
+    "object_id": "verdict",
+    "perspective": "Packet Manipulation and Metadata Modification",
     "edge_type": "original",
     "source_ids": [
       "d5"
@@ -497,201 +850,6 @@
     "object": "packet",
     "subject_id": "nf_drop",
     "object_id": "packet",
-    "perspective": "Hook Locations and Routing Pipeline Interaction",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NF_DROP",
-    "predicate": "causes",
-    "object": "packet discard",
-    "subject_id": "nf_drop",
-    "object_id": "packet_discard",
-    "perspective": "Hook Locations and Routing Pipeline Interaction",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "routing lookup",
-    "predicate": "determines",
-    "object": "outgoing interface",
-    "subject_id": "routing_lookup",
-    "object_id": "outgoing_interface",
-    "perspective": "Hook Locations and Routing Pipeline Interaction",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "routing lookup",
-    "predicate": "determines",
-    "object": "forwarding decision",
-    "subject_id": "routing_lookup",
-    "object_id": "forwarding_decision",
-    "perspective": "Hook Locations and Routing Pipeline Interaction",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ip_rcv_finish",
-    "predicate": "performs",
-    "object": "routing lookup",
-    "subject_id": "ip_rcv_finish",
-    "object_id": "routing_lookup",
-    "perspective": "Hook Locations and Routing Pipeline Interaction",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "routing lookup",
-    "predicate": "builds",
-    "object": "dst_entry",
-    "subject_id": "routing_lookup",
-    "object_id": "dst_entry",
-    "perspective": "Hook Locations and Routing Pipeline Interaction",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ip_rcv",
-    "predicate": "performs",
-    "object": "sanity checks",
-    "subject_id": "ip_rcv",
-    "object_id": "sanity_checks",
-    "perspective": "Hook Locations and Routing Pipeline Interaction",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "Layer 4 sockets",
-    "predicate": "create",
-    "object": "locally generated packets",
-    "subject_id": "layer_4_sockets",
-    "object_id": "locally_generated_packets",
-    "perspective": "Hook Locations and Routing Pipeline Interaction",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "locally generated packets",
-    "predicate": "are_passed_to",
-    "object": "network layer",
-    "subject_id": "locally_generated_packets",
-    "object_id": "network_layer",
-    "perspective": "Hook Locations and Routing Pipeline Interaction",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "sk_buff",
-    "predicate": "represents",
-    "object": "packet",
-    "subject_id": "sk_buff",
-    "object_id": "packet",
-    "perspective": "Hook Locations and Routing Pipeline Interaction",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv4",
-    "predicate": "is_protocol_of",
-    "object": "network layer",
-    "subject_id": "ipv4",
-    "object_id": "network_layer",
-    "perspective": "Hook Locations and Routing Pipeline Interaction",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv4",
-    "predicate": "adds",
-    "object": "IPv4 header",
-    "subject_id": "ipv4",
-    "object_id": "ipv4_header",
-    "perspective": "Hook Locations and Routing Pipeline Interaction",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv4 header",
-    "predicate": "is_a",
-    "object": "L3 header",
-    "subject_id": "ipv4_header",
-    "object_id": "l3_header",
-    "perspective": "Hook Locations and Routing Pipeline Interaction",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "sk_buff",
-    "predicate": "includes",
-    "object": "L3 header",
-    "subject_id": "sk_buff",
-    "object_id": "l3_header",
-    "perspective": "Hook Locations and Routing Pipeline Interaction",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "netdev_alloc_skb",
-    "predicate": "allocates",
-    "object": "sk_buff",
-    "subject_id": "netdev_alloc_skb",
-    "object_id": "sk_buff",
-    "perspective": "Packet Manipulation and Metadata Modification",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NF_HOOK",
-    "predicate": "invokes",
-    "object": "netfilter hook callback",
-    "subject_id": "nf_hook",
-    "object_id": "netfilter_hook_callback",
     "perspective": "Packet Manipulation and Metadata Modification",
     "edge_type": "original",
     "source_ids": [
@@ -700,67 +858,41 @@
     "score": null
   },
   {
-    "subject": "nf_register_hook",
-    "predicate": "registers",
-    "object": "netfilter hook callback",
-    "subject_id": "nf_register_hook",
-    "object_id": "netfilter_hook_callback",
-    "perspective": "Packet Manipulation and Metadata Modification",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NF_ACCEPT",
-    "predicate": "allows",
-    "object": "continued packet traversal",
-    "subject_id": "nf_accept",
-    "object_id": "continued_packet_traversal",
-    "perspective": "Packet Manipulation and Metadata Modification",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NF_ACCEPT",
-    "predicate": "lets_continue",
-    "object": "packet",
-    "subject_id": "nf_accept",
-    "object_id": "packet",
-    "perspective": "Packet Manipulation and Metadata Modification",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NF_ACCEPT",
-    "predicate": "is_verdict_of",
-    "object": "netfilter hook callback",
-    "subject_id": "nf_accept",
-    "object_id": "netfilter_hook_callback",
-    "perspective": "Packet Manipulation and Metadata Modification",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "netfilter hook callback",
+    "subject": "netfilter hook",
     "predicate": "belongs_to",
     "object": "netfilter subsystem",
-    "subject_id": "netfilter_hook_callback",
+    "subject_id": "netfilter_hook",
     "object_id": "netfilter_subsystem",
     "perspective": "Packet Manipulation and Metadata Modification",
     "edge_type": "original",
     "source_ids": [
       "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "netfilter subsystem",
+    "predicate": "features",
+    "object": "netfilter hook",
+    "subject_id": "netfilter_subsystem",
+    "object_id": "netfilter_hook",
+    "perspective": "Packet Manipulation and Metadata Modification",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "netfilter subsystem",
+    "predicate": "features",
+    "object": "Connection Tracking",
+    "subject_id": "netfilter_subsystem",
+    "object_id": "connection_tracking",
+    "perspective": "Packet Manipulation and Metadata Modification",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
     ],
     "score": null
   },
@@ -778,11 +910,37 @@
     "score": null
   },
   {
+    "subject": "connection tracking layer",
+    "predicate": "belongs_to",
+    "object": "netfilter subsystem",
+    "subject_id": "connection_tracking_layer",
+    "object_id": "netfilter_subsystem",
+    "perspective": "Packet Manipulation and Metadata Modification",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
     "subject": "netfilter subsystem",
-    "predicate": "is_infrastructure_for",
-    "object": "iptables",
+    "predicate": "features",
+    "object": "IP tables",
     "subject_id": "netfilter_subsystem",
-    "object_id": "iptables",
+    "object_id": "ip_tables",
+    "perspective": "Packet Manipulation and Metadata Modification",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NF_HOOK",
+    "predicate": "invokes",
+    "object": "netfilter hook",
+    "subject_id": "nf_hook",
+    "object_id": "netfilter_hook",
     "perspective": "Packet Manipulation and Metadata Modification",
     "edge_type": "original",
     "source_ids": [
@@ -791,37 +949,11 @@
     "score": null
   },
   {
-    "subject": "sk_buff",
-    "predicate": "represents",
-    "object": "packet",
-    "subject_id": "sk_buff",
-    "object_id": "packet",
-    "perspective": "Packet Manipulation and Metadata Modification",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "kfree_skb",
-    "predicate": "discards",
-    "object": "packet",
-    "subject_id": "kfree_skb",
-    "object_id": "packet",
-    "perspective": "Packet Manipulation and Metadata Modification",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NF_DROP",
-    "predicate": "discards",
-    "object": "packet",
-    "subject_id": "nf_drop",
-    "object_id": "packet",
+    "subject": "nf_register_hook",
+    "predicate": "registers",
+    "object": "netfilter hook",
+    "subject_id": "nf_register_hook",
+    "object_id": "netfilter_hook",
     "perspective": "Packet Manipulation and Metadata Modification",
     "edge_type": "original",
     "source_ids": [
@@ -830,11 +962,11 @@
     "score": null
   },
   {
-    "subject": "routing subsystem",
-    "predicate": "performs_lookup_for",
-    "object": "packet",
-    "subject_id": "routing_subsystem",
-    "object_id": "packet",
+    "subject": "netfilter hook",
+    "predicate": "returns",
+    "object": "verdict",
+    "subject_id": "netfilter_hook",
+    "object_id": "verdict",
     "perspective": "Packet Manipulation and Metadata Modification",
     "edge_type": "original",
     "source_ids": [
@@ -843,28 +975,54 @@
     "score": null
   },
   {
-    "subject": "ip_rcv",
-    "predicate": "passes_packet_to",
-    "object": "NF_INET_PRE_ROUTING",
-    "subject_id": "ip_rcv",
-    "object_id": "nf_inet_pre_routing",
-    "perspective": "Packet Manipulation and Metadata Modification",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NF_INET_PRE_ROUTING",
-    "predicate": "occurs_before",
-    "object": "routing lookup",
-    "subject_id": "nf_inet_pre_routing",
-    "object_id": "routing_lookup",
+    "subject": "nf_register_hooks()",
+    "predicate": "registers",
+    "object": "netfilter hook",
+    "subject_id": "nf_register_hooks",
+    "object_id": "netfilter_hook",
     "perspective": "Packet Manipulation and Metadata Modification",
     "edge_type": "original",
     "source_ids": [
       "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NF_ACCEPT",
+    "predicate": "is_verdict_of",
+    "object": "netfilter hook",
+    "subject_id": "nf_accept",
+    "object_id": "netfilter_hook",
+    "perspective": "Packet Manipulation and Metadata Modification",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NF_ACCEPT",
+    "predicate": "is_a",
+    "object": "verdict",
+    "subject_id": "nf_accept",
+    "object_id": "verdict",
+    "perspective": "Packet Manipulation and Metadata Modification",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "Connection Tracking",
+    "predicate": "uses",
+    "object": "callback",
+    "subject_id": "connection_tracking",
+    "object_id": "callback",
+    "perspective": "Packet Manipulation and Metadata Modification",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
     ],
     "score": null
   },
@@ -884,9 +1042,9 @@
   {
     "subject": "sk_buff",
     "predicate": "includes",
-    "object": "L3 header",
+    "object": "packet header",
     "subject_id": "sk_buff",
-    "object_id": "l3_header",
+    "object_id": "packet_header",
     "perspective": "Packet Manipulation and Metadata Modification",
     "edge_type": "original",
     "source_ids": [
@@ -895,37 +1053,24 @@
     "score": null
   },
   {
-    "subject": "skb_network_header",
-    "predicate": "fetches",
-    "object": "L3 header",
-    "subject_id": "skb_network_header",
-    "object_id": "l3_header",
+    "subject": "kfree_skb",
+    "predicate": "takes_parameter",
+    "object": "sk_buff",
+    "subject_id": "kfree_skb",
+    "object_id": "sk_buff",
     "perspective": "Packet Manipulation and Metadata Modification",
     "edge_type": "original",
     "source_ids": [
       "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NF_DROP",
-    "predicate": "is_verdict_of",
-    "object": "netfilter hook callback",
-    "subject_id": "nf_drop",
-    "object_id": "netfilter_hook_callback",
-    "perspective": "Packet Manipulation and Metadata Modification",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
     ],
     "score": null
   },
   {
     "subject": "sk_buff",
-    "predicate": "includes",
-    "object": "L4 header",
+    "predicate": "represents",
+    "object": "packet",
     "subject_id": "sk_buff",
-    "object_id": "l4_header",
+    "object_id": "packet",
     "perspective": "Packet Manipulation and Metadata Modification",
     "edge_type": "original",
     "source_ids": [
@@ -934,11 +1079,37 @@
     "score": null
   },
   {
-    "subject": "NF_DROP",
-    "predicate": "causes",
-    "object": "packet discard",
-    "subject_id": "nf_drop",
-    "object_id": "packet_discard",
+    "subject": "sk_buff",
+    "predicate": "is_defined_in",
+    "object": "include/linux/skbuff.h",
+    "subject_id": "sk_buff",
+    "object_id": "include_linux_skbuff_h",
+    "perspective": "Packet Manipulation and Metadata Modification",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "transport_header",
+    "predicate": "declared_in",
+    "object": "include/linux/skbuff.h",
+    "subject_id": "transport_header",
+    "object_id": "include_linux_skbuff_h",
+    "perspective": "Packet Manipulation and Metadata Modification",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NF_ACCEPT",
+    "predicate": "allows",
+    "object": "continued packet traversal",
+    "subject_id": "nf_accept",
+    "object_id": "continued_packet_traversal",
     "perspective": "Packet Manipulation and Metadata Modification",
     "edge_type": "original",
     "source_ids": [
@@ -947,37 +1118,37 @@
     "score": null
   },
   {
-    "subject": "routing subsystem",
-    "predicate": "performs",
-    "object": "routing lookup",
-    "subject_id": "routing_subsystem",
-    "object_id": "routing_lookup",
+    "subject": "network_header",
+    "predicate": "declared_in",
+    "object": "include/linux/skbuff.h",
+    "subject_id": "network_header",
+    "object_id": "include_linux_skbuff_h",
     "perspective": "Packet Manipulation and Metadata Modification",
     "edge_type": "original",
     "source_ids": [
-      "d5"
+      "d6"
     ],
     "score": null
   },
   {
-    "subject": "routing lookup",
-    "predicate": "determines",
-    "object": "outgoing interface",
-    "subject_id": "routing_lookup",
-    "object_id": "outgoing_interface",
+    "subject": "ip_rcv",
+    "predicate": "passes_packet_to",
+    "object": "NF_INET_PRE_ROUTING",
+    "subject_id": "ip_rcv",
+    "object_id": "nf_inet_pre_routing",
     "perspective": "Packet Manipulation and Metadata Modification",
     "edge_type": "original",
     "source_ids": [
-      "d5"
+      "d7"
     ],
     "score": null
   },
   {
-    "subject": "routing lookup",
-    "predicate": "builds",
-    "object": "dst_entry",
-    "subject_id": "routing_lookup",
-    "object_id": "dst_entry",
+    "subject": "ip_rcv",
+    "predicate": "proceeds_to",
+    "object": "NF_INET_PRE_ROUTING hook callback",
+    "subject_id": "ip_rcv",
+    "object_id": "nf_inet_pre_routing_hook_callback",
     "perspective": "Packet Manipulation and Metadata Modification",
     "edge_type": "original",
     "source_ids": [

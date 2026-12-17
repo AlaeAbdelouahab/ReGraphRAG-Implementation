@@ -1,23 +1,23 @@
 {
-  "Header Validation and Processing": {
-    "noeuds": 33,
-    "aretes": 32,
-    "aretes_originales": 31,
+  "Packet Entry Points and Initial Handlers": {
+    "noeuds": 39,
+    "aretes": 41,
+    "aretes_originales": 40,
     "ponts_semantiques": 1,
     "composantes": 1
   },
-  "Netfilter Ingress Flow": {
-    "noeuds": 31,
-    "aretes": 30,
-    "aretes_originales": 30,
-    "ponts_semantiques": 0,
+  "Layer 3 Header Processing and Validation": {
+    "noeuds": 26,
+    "aretes": 26,
+    "aretes_originales": 25,
+    "ponts_semantiques": 1,
     "composantes": 1
   },
-  "Routing and FIB Lookup": {
-    "noeuds": 26,
-    "aretes": 25,
-    "aretes_originales": 25,
-    "ponts_semantiques": 0,
+  "Routing Lookup Mechanism": {
+    "noeuds": 32,
+    "aretes": 33,
+    "aretes_originales": 32,
+    "ponts_semantiques": 1,
     "composantes": 1
   }
 }

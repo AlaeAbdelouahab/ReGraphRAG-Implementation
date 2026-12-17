@@ -38,9 +38,9 @@ DOSSIER_REPONSES = RESULTS / "reponses"
 QUESTIONS = ROOT / "data" / "questions.json"
 ARETES = ROOT / "data" / "processed" / "edges.json"
 
-MODELES_LLM = ["gemini-3.8-flash", "gemini-3.8-flash-lite"]
+MODELES_LLM = ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
 K_RECUPERATION = 15        # nœuds récupérés par sous-question (M2)
-TOP_K_TRIPLETS = 10        # triplets gardés par perspective
+TOP_K_TRIPLETS = 20        # triplets gardés par perspective
 MIN_PERSPECTIVES, MAX_PERSPECTIVES = 2, 4
 
 

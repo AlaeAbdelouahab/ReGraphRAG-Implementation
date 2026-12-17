@@ -1,0 +1,1817 @@
+[
+  {
+    "subject": "IPv4 packet",
+    "predicate": "is_type_of",
+    "object": "packet",
+    "subject_id": "ipv4_packet",
+    "object_id": "packet",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 packet",
+    "predicate": "is_type_of",
+    "object": "packet",
+    "subject_id": "ipv6_packet",
+    "object_id": "packet",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "belongs_to",
+    "object": "packet",
+    "subject_id": "ipv4_header",
+    "object_id": "packet",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPsec",
+    "predicate": "influences",
+    "object": "packet",
+    "subject_id": "ipsec",
+    "object_id": "packet",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ipv6_rcv",
+    "predicate": "handles",
+    "object": "IPv6 packet",
+    "subject_id": "ipv6_rcv",
+    "object_id": "ipv6_packet",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 packet",
+    "predicate": "handled_by",
+    "object": "ipv6_rcv",
+    "subject_id": "ipv6_packet",
+    "object_id": "ipv6_rcv",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 packet",
+    "predicate": "semantically_related_to",
+    "object": "IPv6 protocol handler",
+    "subject_id": "ipv6_packet",
+    "object_id": "ipv6_protocol_handler",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "semantic_bridge",
+    "source_ids": [],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_path",
+    "object": "Rx",
+    "subject_id": "ipv4",
+    "object_id": "rx",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ip_rcv",
+    "predicate": "performs",
+    "object": "sanity checks",
+    "subject_id": "ip_rcv",
+    "object_id": "sanity_checks",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ip_rcv",
+    "predicate": "handles",
+    "object": "IPv4 packet",
+    "subject_id": "ip_rcv",
+    "object_id": "ipv4_packet",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 packet",
+    "predicate": "handled_by",
+    "object": "ip_rcv",
+    "subject_id": "ipv4_packet",
+    "object_id": "ip_rcv",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ip_rcv",
+    "predicate": "proceeds_to",
+    "object": "NF_INET_PRE_ROUTING hook callback",
+    "subject_id": "ip_rcv",
+    "object_id": "nf_inet_pre_routing_hook_callback",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ip_rcv",
+    "predicate": "passes_packet_to",
+    "object": "NF_INET_PRE_ROUTING",
+    "subject_id": "ip_rcv",
+    "object_id": "nf_inet_pre_routing",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "UDPv4 packet",
+    "predicate": "is_a",
+    "object": "IPv4 packet",
+    "subject_id": "udpv4_packet",
+    "object_id": "ipv4_packet",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NF_INET_PRE_ROUTING hook callback",
+    "predicate": "discards",
+    "object": "IPv4 packet",
+    "subject_id": "nf_inet_pre_routing_hook_callback",
+    "object_id": "ipv4_packet",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_task",
+    "object": "forwarding packets",
+    "subject_id": "ipv4",
+    "object_id": "forwarding_packets",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "UDPv4 packet",
+    "predicate": "includes",
+    "object": "IPv4 header",
+    "subject_id": "udpv4_packet",
+    "object_id": "ipv4_header",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "UDPv4 packet",
+    "predicate": "includes",
+    "object": "UDPv4 header",
+    "subject_id": "udpv4_packet",
+    "object_id": "udpv4_header",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "adds",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_structure",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "belongs_to",
+    "object": "IPv4",
+    "subject_id": "ipv4_header",
+    "object_id": "ipv4",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_header",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "network layer",
+    "predicate": "adds",
+    "object": "IPv4 header",
+    "subject_id": "network_layer",
+    "object_id": "ipv4_header",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NF_INET_PRE_ROUTING hook callback",
+    "predicate": "proceeds_to",
+    "object": "ip_rcv_finish",
+    "subject_id": "nf_inet_pre_routing_hook_callback",
+    "object_id": "ip_rcv_finish",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "dev_add_pack()",
+    "predicate": "registers",
+    "object": "IPv4 protocol handler",
+    "subject_id": "dev_add_pack",
+    "object_id": "ipv4_protocol_handler",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "dev_add_pack()",
+    "predicate": "registers",
+    "object": "IPv6 protocol handler",
+    "subject_id": "dev_add_pack",
+    "object_id": "ipv6_protocol_handler",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "autoconfiguration",
+    "subject_id": "ipv6",
+    "object_id": "autoconfiguration",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has",
+    "object": "IPv6 address",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_address",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "IPv6 address",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_address",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has_address",
+    "object": "IPv6 address",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_address",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "forwarding",
+    "subject_id": "ipv6",
+    "object_id": "forwarding",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "is_protocol_of",
+    "object": "network layer",
+    "subject_id": "ipv6",
+    "object_id": "network_layer",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "network layer",
+    "predicate": "is",
+    "object": "IPv6",
+    "subject_id": "network_layer",
+    "object_id": "ipv6",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "is_used_in",
+    "object": "IPv6",
+    "subject_id": "ndisc",
+    "object_id": "ipv6",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "operates_in",
+    "object": "IPv6",
+    "subject_id": "ndisc",
+    "object_id": "ipv6",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "MLD",
+    "subject_id": "ipv6",
+    "object_id": "mld",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "deals_with",
+    "object": "MLD",
+    "subject_id": "ipv6",
+    "object_id": "mld",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMPv6 request",
+    "predicate": "are",
+    "object": "multicast packet",
+    "subject_id": "icmpv6_request",
+    "object_id": "multicast_packet",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMPv6 request",
+    "predicate": "is_a",
+    "object": "multicast packet",
+    "subject_id": "icmpv6_request",
+    "object_id": "multicast_packet",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "relies_on",
+    "object": "ICMPv6 request",
+    "subject_id": "ndisc",
+    "object_id": "icmpv6_request",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "relies_on_sending",
+    "object": "ICMPv6 request",
+    "subject_id": "ndisc",
+    "object_id": "icmpv6_request",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMP in IPv6",
+    "predicate": "is_used_for",
+    "object": "MLD",
+    "subject_id": "icmp_in_ipv6",
+    "object_id": "mld",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPsec",
+    "predicate": "is_mandatory_according_to",
+    "object": "IPv6 specification",
+    "subject_id": "ipsec",
+    "object_id": "ipv6_specification",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NF_ACCEPT",
+    "predicate": "allows",
+    "object": "continued packet traversal",
+    "subject_id": "nf_accept",
+    "object_id": "continued_packet_traversal",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NF_ACCEPT",
+    "predicate": "is_verdict_of",
+    "object": "netfilter hook",
+    "subject_id": "nf_accept",
+    "object_id": "netfilter_hook",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "netfilter hook",
+    "predicate": "can_influence",
+    "object": "packet traversal",
+    "subject_id": "netfilter_hook",
+    "object_id": "packet_traversal",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "nf_register_hooks()",
+    "predicate": "registers",
+    "object": "netfilter hook",
+    "subject_id": "nf_register_hooks",
+    "object_id": "netfilter_hook",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "netfilter kernel module",
+    "predicate": "invokes",
+    "object": "nf_register_hooks()",
+    "subject_id": "netfilter_kernel_module",
+    "object_id": "nf_register_hooks",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NF_HOOK",
+    "predicate": "invokes",
+    "object": "netfilter hook",
+    "subject_id": "nf_hook",
+    "object_id": "netfilter_hook",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "nf_register_hook",
+    "predicate": "registers",
+    "object": "netfilter hook",
+    "subject_id": "nf_register_hook",
+    "object_id": "netfilter_hook",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "netfilter kernel module",
+    "predicate": "invokes",
+    "object": "nf_register_hook",
+    "subject_id": "netfilter_kernel_module",
+    "object_id": "nf_register_hook",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "netfilter hook",
+    "predicate": "belongs_to",
+    "object": "netfilter subsystem",
+    "subject_id": "netfilter_hook",
+    "object_id": "netfilter_subsystem",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "netfilter subsystem",
+    "predicate": "features",
+    "object": "netfilter hook",
+    "subject_id": "netfilter_subsystem",
+    "object_id": "netfilter_hook",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NF_INET_PRE_ROUTING",
+    "predicate": "is_hook_point_of",
+    "object": "netfilter subsystem",
+    "subject_id": "nf_inet_pre_routing",
+    "object_id": "netfilter_subsystem",
+    "perspective": "Packet Entry Points and Initial Handlers",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 header",
+    "predicate": "has_fixed_length",
+    "object": "40 bytes",
+    "subject_id": "ipv6_header",
+    "object_id": "40_bytes",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "uses",
+    "object": "extension headers",
+    "subject_id": "ipv6",
+    "object_id": "extension_headers",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "extension headers",
+    "subject_id": "ipv6",
+    "object_id": "extension_headers",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d3",
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has",
+    "object": "IPv6 header",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_header",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "IPv6 header",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_header",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 header",
+    "predicate": "belongs_to",
+    "object": "IPv6",
+    "subject_id": "ipv6_header",
+    "object_id": "ipv6",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has_header",
+    "object": "IPv6 header",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_header",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 header",
+    "predicate": "has_size",
+    "object": "40 bytes (fixed)",
+    "subject_id": "ipv6_header",
+    "object_id": "40_bytes_fixed",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "extension headers",
+    "predicate": "replace",
+    "object": "IP options",
+    "subject_id": "extension_headers",
+    "object_id": "ip_options",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "checksum",
+    "predicate": "calculates",
+    "object": "hash",
+    "subject_id": "checksum",
+    "object_id": "hash",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d4"
+    ],
+    "score": null
+  },
+  {
+    "subject": "checksum",
+    "predicate": "attaches_to_packet",
+    "object": "hash",
+    "subject_id": "checksum",
+    "object_id": "hash",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d4"
+    ],
+    "score": null
+  },
+  {
+    "subject": "checksum",
+    "predicate": "verifies",
+    "object": "packet integrity",
+    "subject_id": "checksum",
+    "object_id": "packet_integrity",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d4"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has",
+    "object": "checksum",
+    "subject_id": "ipv4_header",
+    "object_id": "checksum",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "checksum",
+    "predicate": "is_member_of",
+    "object": "IPv4 header",
+    "subject_id": "checksum",
+    "object_id": "ipv4_header",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "checksum",
+    "predicate": "depends_on",
+    "object": "IPv4 header",
+    "subject_id": "checksum",
+    "object_id": "ipv4_header",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "checksum",
+    "predicate": "verifies",
+    "object": "packet",
+    "subject_id": "checksum",
+    "object_id": "packet",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d4"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_minimum_size",
+    "object": "20 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "20_bytes",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_minimum_length",
+    "object": "20 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "20_bytes",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IP options",
+    "predicate": "expand",
+    "object": "IPv4 header",
+    "subject_id": "ip_options",
+    "object_id": "ipv4_header",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IP options",
+    "predicate": "added_to",
+    "object": "IPv4 header",
+    "subject_id": "ip_options",
+    "object_id": "ipv4_header",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IP options",
+    "predicate": "expands",
+    "object": "IPv4 header",
+    "subject_id": "ip_options",
+    "object_id": "ipv4_header",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_size",
+    "object": "20 to 60 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "20_to_60_bytes",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "adds",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_structure",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "belongs_to",
+    "object": "IPv4",
+    "subject_id": "ipv4_header",
+    "object_id": "ipv4",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_header",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "UDPv4 packet",
+    "predicate": "includes",
+    "object": "IPv4 header",
+    "subject_id": "udpv4_packet",
+    "object_id": "ipv4_header",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ipv6_rcv",
+    "predicate": "handles",
+    "object": "IPv6 packet",
+    "subject_id": "ipv6_rcv",
+    "object_id": "ipv6_packet",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 packet",
+    "predicate": "handled_by",
+    "object": "ipv6_rcv",
+    "subject_id": "ipv6_packet",
+    "object_id": "ipv6_rcv",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 packet",
+    "predicate": "is_type_of",
+    "object": "packet",
+    "subject_id": "ipv6_packet",
+    "object_id": "packet",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 packet",
+    "predicate": "semantically_related_to",
+    "object": "IPv6 protocol handler",
+    "subject_id": "ipv6_packet",
+    "object_id": "ipv6_protocol_handler",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "semantic_bridge",
+    "source_ids": [],
+    "score": null
+  },
+  {
+    "subject": "ip_rcv",
+    "predicate": "performs",
+    "object": "sanity checks",
+    "subject_id": "ip_rcv",
+    "object_id": "sanity_checks",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPsec",
+    "predicate": "is_mandatory_according_to",
+    "object": "IPv6 specification",
+    "subject_id": "ipsec",
+    "object_id": "ipv6_specification",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "UDPv4 packet",
+    "predicate": "includes",
+    "object": "UDPv4 header",
+    "subject_id": "udpv4_packet",
+    "object_id": "udpv4_header",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_feature",
+    "object": "IP options",
+    "subject_id": "ipv4",
+    "object_id": "ip_options",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "includes",
+    "object": "IP options",
+    "subject_id": "ipv4",
+    "object_id": "ip_options",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPsec",
+    "predicate": "is_optional_in",
+    "object": "IPv4",
+    "subject_id": "ipsec",
+    "object_id": "ipv4",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "dev_add_pack()",
+    "predicate": "registers",
+    "object": "IPv4 protocol handler",
+    "subject_id": "dev_add_pack",
+    "object_id": "ipv4_protocol_handler",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "dev_add_pack()",
+    "predicate": "registers",
+    "object": "IPv6 protocol handler",
+    "subject_id": "dev_add_pack",
+    "object_id": "ipv6_protocol_handler",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 packet",
+    "predicate": "is_type_of",
+    "object": "packet",
+    "subject_id": "ipv4_packet",
+    "object_id": "packet",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ip_rcv",
+    "predicate": "handles",
+    "object": "IPv4 packet",
+    "subject_id": "ip_rcv",
+    "object_id": "ipv4_packet",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 packet",
+    "predicate": "handled_by",
+    "object": "ip_rcv",
+    "subject_id": "ipv4_packet",
+    "object_id": "ip_rcv",
+    "perspective": "Layer 3 Header Processing and Validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPsec",
+    "predicate": "can_influence",
+    "object": "packet traversal",
+    "subject_id": "ipsec",
+    "object_id": "packet_traversal",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "netfilter hook",
+    "predicate": "can_influence",
+    "object": "packet traversal",
+    "subject_id": "netfilter_hook",
+    "object_id": "packet_traversal",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "routing table",
+    "predicate": "organized_in",
+    "object": "IPv4 Routing Subsystem",
+    "subject_id": "routing_table",
+    "object_id": "ipv4_routing_subsystem",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 routing cache",
+    "predicate": "removed_from",
+    "object": "IPv4 Routing Subsystem",
+    "subject_id": "ipv4_routing_cache",
+    "object_id": "ipv4_routing_subsystem",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "lookup",
+    "predicate": "is_performed_in",
+    "object": "IPv4 Routing Subsystem",
+    "subject_id": "lookup",
+    "object_id": "ipv4_routing_subsystem",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "multicast routing",
+    "predicate": "is_topic_of",
+    "object": "IPv4 Routing Subsystem",
+    "subject_id": "multicast_routing",
+    "object_id": "ipv4_routing_subsystem",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "iproute2",
+    "predicate": "is_based_on",
+    "object": "Netlink sockets",
+    "subject_id": "iproute2",
+    "object_id": "netlink_sockets",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NF_INET_PRE_ROUTING",
+    "predicate": "occurs_before",
+    "object": "routing lookup",
+    "subject_id": "nf_inet_pre_routing",
+    "object_id": "routing_lookup",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ip_rcv_finish",
+    "predicate": "performs",
+    "object": "routing lookup",
+    "subject_id": "ip_rcv_finish",
+    "object_id": "routing_lookup",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "routing lookup",
+    "predicate": "determines",
+    "object": "forwarding decision",
+    "subject_id": "routing_lookup",
+    "object_id": "forwarding_decision",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NF_INET_PRE_ROUTING hook callback",
+    "predicate": "proceeds_to",
+    "object": "ip_rcv_finish",
+    "subject_id": "nf_inet_pre_routing_hook_callback",
+    "object_id": "ip_rcv_finish",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ip_rcv",
+    "predicate": "handles",
+    "object": "IPv4 packet",
+    "subject_id": "ip_rcv",
+    "object_id": "ipv4_packet",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 packet",
+    "predicate": "handled_by",
+    "object": "ip_rcv",
+    "subject_id": "ipv4_packet",
+    "object_id": "ip_rcv",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NF_INET_PRE_ROUTING hook callback",
+    "predicate": "discards",
+    "object": "IPv4 packet",
+    "subject_id": "nf_inet_pre_routing_hook_callback",
+    "object_id": "ipv4_packet",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 packet",
+    "predicate": "is_type_of",
+    "object": "packet",
+    "subject_id": "ipv4_packet",
+    "object_id": "packet",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ip_rcv",
+    "predicate": "passes_packet_to",
+    "object": "NF_INET_PRE_ROUTING",
+    "subject_id": "ip_rcv",
+    "object_id": "nf_inet_pre_routing",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ip_rcv",
+    "predicate": "proceeds_to",
+    "object": "NF_INET_PRE_ROUTING hook callback",
+    "subject_id": "ip_rcv",
+    "object_id": "nf_inet_pre_routing_hook_callback",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPsec",
+    "predicate": "is_optional_in",
+    "object": "IPv4",
+    "subject_id": "ipsec",
+    "object_id": "ipv4",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "is_implemented_in",
+    "object": "IPv4",
+    "subject_id": "icmp",
+    "object_id": "ipv4",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "implemented_in",
+    "object": "IPv4",
+    "subject_id": "icmp",
+    "object_id": "ipv4",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "used_in",
+    "object": "IPv4",
+    "subject_id": "icmp",
+    "object_id": "ipv4",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "uses",
+    "object": "ICMP",
+    "subject_id": "ipv4",
+    "object_id": "icmp",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "nf_register_hook",
+    "predicate": "registers",
+    "object": "netfilter hook",
+    "subject_id": "nf_register_hook",
+    "object_id": "netfilter_hook",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "packet",
+    "predicate": "interacts_with",
+    "object": "networking layers",
+    "subject_id": "packet",
+    "object_id": "networking_layers",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d4"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "relies_on",
+    "object": "ICMPv6 request",
+    "subject_id": "ndisc",
+    "object_id": "icmpv6_request",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "relies_on_sending",
+    "object": "ICMPv6 request",
+    "subject_id": "ndisc",
+    "object_id": "icmpv6_request",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMPv6 request",
+    "predicate": "are",
+    "object": "multicast packet",
+    "subject_id": "icmpv6_request",
+    "object_id": "multicast_packet",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMPv6 request",
+    "predicate": "is_a",
+    "object": "multicast packet",
+    "subject_id": "icmpv6_request",
+    "object_id": "multicast_packet",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "forwarding",
+    "subject_id": "ipv6",
+    "object_id": "forwarding",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "is_used_in",
+    "object": "IPv6",
+    "subject_id": "ndisc",
+    "object_id": "ipv6",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "operates_in",
+    "object": "IPv6",
+    "subject_id": "ndisc",
+    "object_id": "ipv6",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "is_implemented_in",
+    "object": "IPv6",
+    "subject_id": "icmp",
+    "object_id": "ipv6",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "implemented_in",
+    "object": "IPv6",
+    "subject_id": "icmp",
+    "object_id": "ipv6",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "used_in",
+    "object": "IPv6",
+    "subject_id": "icmp",
+    "object_id": "ipv6",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "uses",
+    "object": "ICMP",
+    "subject_id": "ipv6",
+    "object_id": "icmp",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ipv6_rcv",
+    "predicate": "handles",
+    "object": "IPv6 packet",
+    "subject_id": "ipv6_rcv",
+    "object_id": "ipv6_packet",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 packet",
+    "predicate": "handled_by",
+    "object": "ipv6_rcv",
+    "subject_id": "ipv6_packet",
+    "object_id": "ipv6_rcv",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 packet",
+    "predicate": "is_type_of",
+    "object": "packet",
+    "subject_id": "ipv6_packet",
+    "object_id": "packet",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 packet",
+    "predicate": "semantically_related_to",
+    "object": "IPv6 protocol handler",
+    "subject_id": "ipv6_packet",
+    "object_id": "ipv6_protocol_handler",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "semantic_bridge",
+    "source_ids": [],
+    "score": null
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "used_in_ipv6_for",
+    "object": "ND",
+    "subject_id": "icmp",
+    "object_id": "nd",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPsec",
+    "predicate": "influences",
+    "object": "packet",
+    "subject_id": "ipsec",
+    "object_id": "packet",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "netfilter hook",
+    "predicate": "registered_in",
+    "object": "network stack",
+    "subject_id": "netfilter_hook",
+    "object_id": "network_stack",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "multicast routing",
+    "predicate": "forwards",
+    "object": "multicast packet",
+    "subject_id": "multicast_routing",
+    "object_id": "multicast_packet",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "network stack",
+    "predicate": "uses",
+    "object": "Netlink sockets",
+    "subject_id": "network_stack",
+    "object_id": "netlink_sockets",
+    "perspective": "Routing Lookup Mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  }
+]

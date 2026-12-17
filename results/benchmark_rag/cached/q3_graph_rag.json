@@ -1,0 +1,34 @@
+{
+  "question": "Describe the path of a received IPv4 packet from the network device driver to the routing lookup.",
+  "context": "[d2] IPv4 has path Tx\n[d7] IPv4 is protocol of network layer\n[d6, d7] network layer is IPv4\n[d2] IPv4 has path Rx\n[d7] IPv4 has IPv4 address\n[d7] IPv4 has address IPv4 address\n[d2] IPv4 has task forwarding packets\n[d8] locally generated packets are passed to network layer",
+  "prompt": "Answer using ONLY the evidence below. Cite document IDs for every factual claim. Hypotheses are unverified and must not be presented as facts. Address every aspect of the question, explicitly compare when requested, and state missing information rather than guessing. Answer in the question language. Return JSON with answer (string), sources_used (list of document IDs), missing (list of strings).\nQuestion: Describe the path of a received IPv4 packet from the network device driver to the routing lookup.\nEvidence:\n[d2] IPv4 has path Tx\n[d7] IPv4 is protocol of network layer\n[d6, d7] network layer is IPv4\n[d2] IPv4 has path Rx\n[d7] IPv4 has IPv4 address\n[d7] IPv4 has address IPv4 address\n[d2] IPv4 has task forwarding packets\n[d8] locally generated packets are passed to network layer",
+  "response": {
+    "answer": "The provided evidence states that IPv4 has an Rx path [d2], but it does not contain information detailing the specific path of a received IPv4 packet from the network device driver to the routing lookup.",
+    "sources_used": [
+      "d2"
+    ],
+    "missing": [
+      "The specific path from the network device driver to the routing lookup for a received IPv4 packet."
+    ]
+  },
+  "metrics": {
+    "question": "q3",
+    "variant": "graph_rag",
+    "model": "gemini-3.5-flash-lite",
+    "context_chars": 272,
+    "perspective_s": 0.0,
+    "retrieval_s": 0.07414870000138762,
+    "generation_s": 3.1635935999984213,
+    "total_s": 3.237742299999809,
+    "similarity": 0.4563295245170593,
+    "keyword_recall": 0.14705882352941177,
+    "source_recall": 0.0,
+    "source_precision": 0.0,
+    "unsupported_citations": "",
+    "sources_cited": "d2",
+    "missing": "The specific path from the network device driver to the routing lookup for a received IPv4 packet.",
+    "factual_0_2": "",
+    "completeness_0_2": "",
+    "faithfulness_0_2": ""
+  }
+}

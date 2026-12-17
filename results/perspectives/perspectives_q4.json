@@ -1,0 +1,10 @@
+{
+  "Header Size and Structure": [
+    "What is the total length of the IPv4 header and how is it calculated?",
+    "What is the fixed size of the IPv6 header compared to IPv4?"
+  ],
+  "Extension Mechanisms": [
+    "How does IPv4 handle options for header extension?",
+    "How do IPv6 extension headers work in packet routing?"
+  ]
+}

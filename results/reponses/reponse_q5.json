@@ -1,0 +1,12 @@
+{
+  "question": "How do ICMP, neighbor discovery and multicast differ between IPv4 and IPv6?",
+  "answer": "ICMP is implemented in both IPv4 and IPv6 [d2]. For neighbor discovery, IPv4 uses ARP [d3], whereas IPv6 uses ICMP for Neighbour Discovery [d7] (also referred to as NDISC [d3]), along with DAD [d3]. For multicast membership, IPv4 uses IGMP [d5], whereas IPv6 deals with Mld [d7] and uses ICMP in IPv6 for MLD [d7].",
+  "sources_used": [
+    "d2",
+    "d3",
+    "d5",
+    "d7",
+    "d8"
+  ],
+  "missing": []
+}

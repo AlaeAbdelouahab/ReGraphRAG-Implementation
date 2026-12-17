@@ -1,0 +1,4 @@
+﻿configuration,perspectives,connected,total_nodes,total_edges,total_components,total_original_edges,total_original_relations,total_bridges,mean_ms
+A_retrieval,17,0,424,336,123,336,431,0,97.29
+B_dijkstra,17,7,510,517,28,517,660,0,588.774
+C_full,17,17,510,528,17,517,660,11,589.972
