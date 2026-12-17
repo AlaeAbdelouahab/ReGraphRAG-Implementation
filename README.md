@@ -1,7 +1,5 @@
 # ReGraphRAG — Multi-Perspective Graph Retrieval and Reasoning
 
-An academic implementation inspired by ReGraphRAG, developed for the **Complex Networks Modeling** module of the Master's program in Digital Systems and Artificial Intelligence (SNIA), Faculty of Sciences, Mohammed V University in Rabat.
-
 The project investigates how multi-perspective retrieval, graph reorganization and query-aware reranking can improve knowledge retrieval for retrieval-augmented generation (RAG).
 
 ## Overview
