@@ -1,0 +1,14 @@
+{
+  "SKB Buffer and Header Manipulation": [
+    "How does eth_type_trans modify the data pointer and length of an sk_buff?",
+    "How does eth_type_trans handle pulling the Ethernet header from a packet before Layer 3?"
+  ],
+  "Protocol Detection and Ethertype Resolution": [
+    "How does eth_type_trans determine the Layer 3 protocol of an incoming Ethernet frame?",
+    "What value does eth_type_trans return to be assigned to skb->protocol?"
+  ],
+  "Packet Addressing and Classification": [
+    "How does eth_type_trans determine and set skb->pkt_type based on destination MAC address?",
+    "What packet types, such as PACKET_HOST or PACKET_OTHERHOST, does eth_type_trans assign to an sk_buff?"
+  ]
+}

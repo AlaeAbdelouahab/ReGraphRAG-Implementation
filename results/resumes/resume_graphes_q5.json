@@ -1,0 +1,23 @@
+{
+  "ICMP Protocol Evolution": {
+    "noeuds": 34,
+    "aretes": 34,
+    "aretes_originales": 32,
+    "ponts_semantiques": 2,
+    "composantes": 1
+  },
+  "Address Resolution and Neighbor Discovery": {
+    "noeuds": 23,
+    "aretes": 23,
+    "aretes_originales": 23,
+    "ponts_semantiques": 0,
+    "composantes": 1
+  },
+  "Multicast Architecture and Broadcast Elimination": {
+    "noeuds": 26,
+    "aretes": 25,
+    "aretes_originales": 24,
+    "ponts_semantiques": 1,
+    "composantes": 1
+  }
+}
