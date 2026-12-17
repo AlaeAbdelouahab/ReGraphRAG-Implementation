@@ -1,0 +1,33 @@
+{
+  "question": "How do the IPv4 header and the IPv6 header differ in size and in the way they can be extended?",
+  "context": "[d7] IPv6 header has size 40 bytes (fixed)\n[d7] IPv6 header has fixed length 40 bytes\n[d6] IPv4 header has size 20 to 60 bytes\n[d6] IPv4 header has maximum size 60 bytes\n[d7] IPv4 header has maximum length 60 bytes\n[d7] IPv6 has header IPv6 header\n[d5] IPv6 header belongs to IPv6\n[d7] IPv6 uses extension headers\n[d3] IPv6 includes IPv6 header\n[d7] IPv4 header has minimum length 20 bytes\n[d6] IPv4 header has minimum size 20 bytes\n[d3, d7] IPv6 includes extension headers\n[d7] IPv6 address has size 128 bit\n[d6] IP options expand IPv4 header\n[d6] UDPv4 header has size 8 bytes\n[d7] IPv6 address has length 128 bit\n[d7] IP options expands IPv4 header\n[d5] IPv4 header belongs to packet\n[d6] UDPv4 packet includes IPv4 header\n[d3] IPv6 solves shortage of IPv4 address\n[d7] IPv4 has header IPv4 header\n[d2] IPv4 has structure IPv4 header\n[d5] IPv4 header belongs to IPv4\n[d6] IP options added to IPv4 header\n[d6] IPv4 adds IPv4 header\n[d7] extension headers replace IP options",
+  "prompt": "Answer using ONLY the evidence below. Cite document IDs for every factual claim. Hypotheses are unverified and must not be presented as facts. Address every aspect of the question, explicitly compare when requested, and state missing information rather than guessing. Answer in the question language. Return JSON with answer (string), sources_used (list of document IDs), missing (list of strings).\nQuestion: How do the IPv4 header and the IPv6 header differ in size and in the way they can be extended?\nEvidence:\n[d7] IPv6 header has size 40 bytes (fixed)\n[d7] IPv6 header has fixed length 40 bytes\n[d6] IPv4 header has size 20 to 60 bytes\n[d6] IPv4 header has maximum size 60 bytes\n[d7] IPv4 header has maximum length 60 bytes\n[d7] IPv6 has header IPv6 header\n[d5] IPv6 header belongs to IPv6\n[d7] IPv6 uses extension headers\n[d3] IPv6 includes IPv6 header\n[d7] IPv4 header has minimum length 20 bytes\n[d6] IPv4 header has minimum size 20 bytes\n[d3, d7] IPv6 includes extension headers\n[d7] IPv6 address has size 128 bit\n[d6] IP options expand IPv4 header\n[d6] UDPv4 header has size 8 bytes\n[d7] IPv6 address has length 128 bit\n[d7] IP options expands IPv4 header\n[d5] IPv4 header belongs to packet\n[d6] UDPv4 packet includes IPv4 header\n[d3] IPv6 solves shortage of IPv4 address\n[d7] IPv4 has header IPv4 header\n[d2] IPv4 has structure IPv4 header\n[d5] IPv4 header belongs to IPv4\n[d6] IP options added to IPv4 header\n[d6] IPv4 adds IPv4 header\n[d7] extension headers replace IP options",
+  "response": {
+    "answer": "The IPv4 header has a size ranging from 20 to 60 bytes, while the IPv6 header has a fixed size of 40 bytes. Regarding extension, the IPv4 header is expanded or added to using IP options, whereas IPv6 uses extension headers which replace IP options.",
+    "sources_used": [
+      "d6",
+      "d7"
+    ],
+    "missing": []
+  },
+  "metrics": {
+    "question": "q4",
+    "variant": "regraph_rag",
+    "model": "gemini-3.5-flash-lite",
+    "context_chars": 975,
+    "perspective_s": 0.0010307999982615001,
+    "retrieval_s": 0.7597728000000643,
+    "generation_s": 5.609427499999583,
+    "total_s": 6.3692002999996475,
+    "similarity": 0.8689225316047668,
+    "keyword_recall": 0.43333333333333335,
+    "source_recall": 1.0,
+    "source_precision": 1.0,
+    "unsupported_citations": "",
+    "sources_cited": "d6 d7",
+    "missing": "",
+    "factual_0_2": "",
+    "completeness_0_2": "",
+    "faithfulness_0_2": ""
+  }
+}

@@ -1,0 +1,12 @@
+﻿question,perspective,source,target,cosine
+q3,Network Device Driver and NAPI,ipv4_packet,ipv4_protocol_handler,0.7326071262359619
+q3,Network Device Driver and NAPI,networking_layers,atomic_operations,0.6330227851867676
+q3,Netfilter and Layer 2 Processing,kernel_networking_code,networking_layers,0.636222243309021
+q3,IP Layer Input Processing,ipv4_protocol_handler,ipv4_packet,0.7326071262359619
+q4,Extension Mechanisms,ipv6_protocol_handler,ipv6_packet,0.7740095257759094
+q5,ICMP functionality and comparison,ipv6_protocol_handler,ipv6_packet,0.7740095257759094
+q5,Neighbor discovery mechanisms,ipv6_packet,ipv6_protocol_handler,0.7740095257759094
+q5,Multicast implementation and usage,multicast_router,multicast,0.7142500877380371
+q6,Packet Entry Points and Initial Handlers,ipv6_packet,ipv6_protocol_handler,0.7740095257759094
+q6,Layer 3 Header Processing and Validation,ipv6_packet,ipv6_protocol_handler,0.7740095257759094
+q6,Routing Lookup Mechanism,ipv6_packet,ipv6_protocol_handler,0.7740095257759094

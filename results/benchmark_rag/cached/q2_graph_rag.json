@@ -1,0 +1,32 @@
+{
+  "question": "What does the eth_type_trans() method do to an SKB before the packet is passed to Layer 3?",
+  "context": "[d6] eth type trans calls skb pull inline()\n[d6] eth type trans advances skb->data pointer\n[d6] eth type trans advances skb->data\n[d6] eth type trans determines pkt type\n[d6] eth type trans sets protocol\n[d6] eth type trans sets protocol field\n[d6] eth type trans sets pkt type\n[d6] network device driver calls eth type trans\n[d6] skb pull() advances skb->data\n[d6] skb pull inline() advances skb->data\n[d6] packet header includes L3 header",
+  "prompt": "Answer using ONLY the evidence below. Cite document IDs for every factual claim. Hypotheses are unverified and must not be presented as facts. Address every aspect of the question, explicitly compare when requested, and state missing information rather than guessing. Answer in the question language. Return JSON with answer (string), sources_used (list of document IDs), missing (list of strings).\nQuestion: What does the eth_type_trans() method do to an SKB before the packet is passed to Layer 3?\nEvidence:\n[d6] eth type trans calls skb pull inline()\n[d6] eth type trans advances skb->data pointer\n[d6] eth type trans advances skb->data\n[d6] eth type trans determines pkt type\n[d6] eth type trans sets protocol\n[d6] eth type trans sets protocol field\n[d6] eth type trans sets pkt type\n[d6] network device driver calls eth type trans\n[d6] skb pull() advances skb->data\n[d6] skb pull inline() advances skb->data\n[d6] packet header includes L3 header",
+  "response": {
+    "answer": "Based on the provided evidence, before the packet is passed to Layer 3, the eth_type_trans() method calls skb_pull_inline() [d6], advances the skb->data pointer (and advances skb->data) [d6], determines the packet type and sets the packet type field [d6], and sets the protocol / protocol field [d6].",
+    "sources_used": [
+      "d6"
+    ],
+    "missing": []
+  },
+  "metrics": {
+    "question": "q2",
+    "variant": "graph_rag",
+    "model": "gemini-3.5-flash-lite",
+    "context_chars": 440,
+    "perspective_s": 0.0,
+    "retrieval_s": 0.1360817999993742,
+    "generation_s": 4.318967899998825,
+    "total_s": 4.455049699998199,
+    "similarity": 0.7398839592933655,
+    "keyword_recall": 0.375,
+    "source_recall": 1.0,
+    "source_precision": 1.0,
+    "unsupported_citations": "",
+    "sources_cited": "d6",
+    "missing": "",
+    "factual_0_2": "",
+    "completeness_0_2": "",
+    "faithfulness_0_2": ""
+  }
+}

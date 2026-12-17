@@ -1,0 +1,23 @@
+{
+  "Netfilter Verdict Codes and Execution Flow": {
+    "noeuds": 19,
+    "aretes": 21,
+    "aretes_originales": 21,
+    "ponts_semantiques": 0,
+    "composantes": 1
+  },
+  "Hook Locations and Routing Pipeline Interaction": {
+    "noeuds": 32,
+    "aretes": 34,
+    "aretes_originales": 34,
+    "ponts_semantiques": 0,
+    "composantes": 1
+  },
+  "Packet Manipulation and Metadata Modification": {
+    "noeuds": 25,
+    "aretes": 27,
+    "aretes_originales": 27,
+    "ponts_semantiques": 0,
+    "composantes": 1
+  }
+}

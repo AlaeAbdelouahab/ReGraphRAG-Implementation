@@ -1,0 +1,23 @@
+{
+  "ICMP functionality and comparison": {
+    "noeuds": 29,
+    "aretes": 28,
+    "aretes_originales": 27,
+    "ponts_semantiques": 1,
+    "composantes": 1
+  },
+  "Neighbor discovery mechanisms": {
+    "noeuds": 21,
+    "aretes": 21,
+    "aretes_originales": 20,
+    "ponts_semantiques": 1,
+    "composantes": 1
+  },
+  "Multicast implementation and usage": {
+    "noeuds": 24,
+    "aretes": 24,
+    "aretes_originales": 23,
+    "ponts_semantiques": 1,
+    "composantes": 1
+  }
+}

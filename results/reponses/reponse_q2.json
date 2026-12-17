@@ -1,0 +1,8 @@
+{
+  "question": "What does the eth_type_trans() method do to an SKB before the packet is passed to Layer 3?",
+  "answer": "The eth_type_trans() method performs the following actions on an SKB: it calls skb_pull_inline() [d6], advances skb->data [d6], advances the skb->data pointer [d6], determines and sets the packet type (such as setting PACKET BROADCAST, PACKET MULTICAST, or PACKET HOST) [d6], and sets the protocol/protocol field [d6].",
+  "sources_used": [
+    "d6"
+  ],
+  "missing": []
+}

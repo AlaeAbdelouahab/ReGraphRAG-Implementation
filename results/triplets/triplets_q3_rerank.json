@@ -1,0 +1,675 @@
+[
+  {
+    "subject": "packet",
+    "predicate": "passed_to",
+    "object": "network device driver",
+    "subject_id": "packet",
+    "object_id": "network_device_driver",
+    "perspective": "Network Device Driver and NAPI",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.6583614945411682
+  },
+  {
+    "subject": "network device driver",
+    "predicate": "passes",
+    "object": "packet",
+    "subject_id": "network_device_driver",
+    "object_id": "packet",
+    "perspective": "Network Device Driver and NAPI",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.6281748414039612
+  },
+  {
+    "subject": "network device driver",
+    "predicate": "passes_packets_to",
+    "object": "network layer",
+    "subject_id": "network_device_driver",
+    "object_id": "network_layer",
+    "perspective": "Network Device Driver and NAPI",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.6106475591659546
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "is_protocol_of",
+    "object": "network layer",
+    "subject_id": "ipv4",
+    "object_id": "network_layer",
+    "perspective": "Network Device Driver and NAPI",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.5447510480880737
+  },
+  {
+    "subject": "IPv4 packet",
+    "predicate": "semantically_related_to",
+    "object": "IPv4 protocol handler",
+    "subject_id": "ipv4_packet",
+    "object_id": "ipv4_protocol_handler",
+    "perspective": "IP Layer Input Processing",
+    "edge_type": "semantic_bridge",
+    "source_ids": [],
+    "score": 0.5694843530654907
+  },
+  {
+    "subject": "packet",
+    "predicate": "represented_in",
+    "object": "Linux kernel",
+    "subject_id": "packet",
+    "object_id": "linux_kernel",
+    "perspective": "Network Device Driver and NAPI",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.521297037601471
+  },
+  {
+    "subject": "network device driver",
+    "predicate": "calls",
+    "object": "eth_type_trans",
+    "subject_id": "network_device_driver",
+    "object_id": "eth_type_trans",
+    "perspective": "Network Device Driver and NAPI",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.5176470875740051
+  },
+  {
+    "subject": "network layer",
+    "predicate": "is",
+    "object": "IPv4",
+    "subject_id": "network_layer",
+    "object_id": "ipv4",
+    "perspective": "Network Device Driver and NAPI",
+    "edge_type": "original",
+    "source_ids": [
+      "d6",
+      "d7"
+    ],
+    "score": 0.517259955406189
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_path",
+    "object": "Tx",
+    "subject_id": "ipv4",
+    "object_id": "tx",
+    "perspective": "Network Device Driver and NAPI",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.5013828873634338
+  },
+  {
+    "subject": "routing subsystem",
+    "predicate": "performs_lookup_for",
+    "object": "packet",
+    "subject_id": "routing_subsystem",
+    "object_id": "packet",
+    "perspective": "Network Device Driver and NAPI",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.4876823127269745
+  },
+  {
+    "subject": "packet",
+    "predicate": "traverses",
+    "object": "Linux Kernel Networking stack",
+    "subject_id": "packet",
+    "object_id": "linux_kernel_networking_stack",
+    "perspective": "Network Device Driver and NAPI",
+    "edge_type": "original",
+    "source_ids": [
+      "d4"
+    ],
+    "score": 0.4852570593357086
+  },
+  {
+    "subject": "packet",
+    "predicate": "interacts_with",
+    "object": "networking subsystem",
+    "subject_id": "packet",
+    "object_id": "networking_subsystem",
+    "perspective": "Network Device Driver and NAPI",
+    "edge_type": "original",
+    "source_ids": [
+      "d4"
+    ],
+    "score": 0.47957706451416016
+  },
+  {
+    "subject": "packet",
+    "predicate": "triggers_lookup_in",
+    "object": "routing subsystem",
+    "subject_id": "packet",
+    "object_id": "routing_subsystem",
+    "perspective": "Network Device Driver and NAPI",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.4609244465827942
+  },
+  {
+    "subject": "sk_buff",
+    "predicate": "represents",
+    "object": "packet",
+    "subject_id": "sk_buff",
+    "object_id": "packet",
+    "perspective": "Network Device Driver and NAPI",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.4574005603790283
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_path",
+    "object": "Rx",
+    "subject_id": "ipv4",
+    "object_id": "rx",
+    "perspective": "IP Layer Input Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.48850756883621216
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_task",
+    "object": "forwarding packets",
+    "subject_id": "ipv4",
+    "object_id": "forwarding_packets",
+    "perspective": "IP Layer Input Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.5078815221786499
+  },
+  {
+    "subject": "network device driver",
+    "predicate": "calls",
+    "object": "netdev_alloc_skb",
+    "subject_id": "network_device_driver",
+    "object_id": "netdev_alloc_skb",
+    "perspective": "Network Device Driver and NAPI",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.447615385055542
+  },
+  {
+    "subject": "sk_buff",
+    "predicate": "includes",
+    "object": "packet payload",
+    "subject_id": "sk_buff",
+    "object_id": "packet_payload",
+    "perspective": "Network Device Driver and NAPI",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.43689435720443726
+  },
+  {
+    "subject": "network_header",
+    "predicate": "has_type",
+    "object": "sk_buff_data_t",
+    "subject_id": "network_header",
+    "object_id": "sk_buff_data_t",
+    "perspective": "Netfilter and Layer 2 Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.43407246470451355
+  },
+  {
+    "subject": "packet",
+    "predicate": "interacts_with",
+    "object": "networking layers",
+    "subject_id": "packet",
+    "object_id": "networking_layers",
+    "perspective": "Netfilter and Layer 2 Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d4"
+    ],
+    "score": 0.44103196263313293
+  },
+  {
+    "subject": "netfilter hook",
+    "predicate": "can_influence",
+    "object": "packet traversal",
+    "subject_id": "netfilter_hook",
+    "object_id": "packet_traversal",
+    "perspective": "Netfilter and Layer 2 Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.5222837328910828
+  },
+  {
+    "subject": "checksum",
+    "predicate": "is_implemented_in",
+    "object": "network device",
+    "subject_id": "checksum",
+    "object_id": "network_device",
+    "perspective": "Netfilter and Layer 2 Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d4"
+    ],
+    "score": 0.4955553412437439
+  },
+  {
+    "subject": "sk_buff",
+    "predicate": "traverses",
+    "object": "Linux Kernel Networking stack",
+    "subject_id": "sk_buff",
+    "object_id": "linux_kernel_networking_stack",
+    "perspective": "Netfilter and Layer 2 Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.45866894721984863
+  },
+  {
+    "subject": "checksum",
+    "predicate": "verifies",
+    "object": "packet integrity",
+    "subject_id": "checksum",
+    "object_id": "packet_integrity",
+    "perspective": "Netfilter and Layer 2 Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d4"
+    ],
+    "score": 0.4468979239463806
+  },
+  {
+    "subject": "kernel networking code",
+    "predicate": "encounters",
+    "object": "atomic operations",
+    "subject_id": "kernel_networking_code",
+    "object_id": "atomic_operations",
+    "perspective": "Netfilter and Layer 2 Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d4"
+    ],
+    "score": 0.43656912446022034
+  },
+  {
+    "subject": "networking layers",
+    "predicate": "semantically_related_to",
+    "object": "kernel networking code",
+    "subject_id": "networking_layers",
+    "object_id": "kernel_networking_code",
+    "perspective": "Netfilter and Layer 2 Processing",
+    "edge_type": "semantic_bridge",
+    "source_ids": [],
+    "score": 0.4241541624069214
+  },
+  {
+    "subject": "netfilter subsystem",
+    "predicate": "features",
+    "object": "Connection Tracking",
+    "subject_id": "netfilter_subsystem",
+    "object_id": "connection_tracking",
+    "perspective": "Netfilter and Layer 2 Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.42387768626213074
+  },
+  {
+    "subject": "netfilter hook",
+    "predicate": "returns",
+    "object": "verdict",
+    "subject_id": "netfilter_hook",
+    "object_id": "verdict",
+    "perspective": "Netfilter and Layer 2 Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.4121762812137604
+  },
+  {
+    "subject": "packet",
+    "predicate": "passed_to",
+    "object": "Layer 3",
+    "subject_id": "packet",
+    "object_id": "layer_3",
+    "perspective": "Netfilter and Layer 2 Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.4096044898033142
+  },
+  {
+    "subject": "kernel",
+    "predicate": "communicates_using",
+    "object": "Netlink sockets",
+    "subject_id": "kernel",
+    "object_id": "netlink_sockets",
+    "perspective": "Netfilter and Layer 2 Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.406371533870697
+  },
+  {
+    "subject": "checksum",
+    "predicate": "depends_on",
+    "object": "IPv4 header",
+    "subject_id": "checksum",
+    "object_id": "ipv4_header",
+    "perspective": "Netfilter and Layer 2 Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.4062389135360718
+  },
+  {
+    "subject": "connection tracking layer",
+    "predicate": "belongs_to",
+    "object": "netfilter subsystem",
+    "subject_id": "connection_tracking_layer",
+    "object_id": "netfilter_subsystem",
+    "perspective": "Netfilter and Layer 2 Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.39636242389678955
+  },
+  {
+    "subject": "checksum",
+    "predicate": "is_member_of",
+    "object": "IPv4 header",
+    "subject_id": "checksum",
+    "object_id": "ipv4_header",
+    "perspective": "Netfilter and Layer 2 Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.3953425884246826
+  },
+  {
+    "subject": "NF_INET_PRE_ROUTING",
+    "predicate": "is_hook_point_of",
+    "object": "netfilter subsystem",
+    "subject_id": "nf_inet_pre_routing",
+    "object_id": "netfilter_subsystem",
+    "perspective": "Netfilter and Layer 2 Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.38532763719558716
+  },
+  {
+    "subject": "ip_rcv_finish",
+    "predicate": "performs",
+    "object": "routing lookup",
+    "subject_id": "ip_rcv_finish",
+    "object_id": "routing_lookup",
+    "perspective": "IP Layer Input Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.5007952451705933
+  },
+  {
+    "subject": "netfilter subsystem",
+    "predicate": "is_infrastructure_for",
+    "object": "iptables",
+    "subject_id": "netfilter_subsystem",
+    "object_id": "iptables",
+    "perspective": "Netfilter and Layer 2 Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.3828379511833191
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "added_to",
+    "object": "sk_buff",
+    "subject_id": "ipv4_header",
+    "object_id": "sk_buff",
+    "perspective": "Netfilter and Layer 2 Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.38181832432746887
+  },
+  {
+    "subject": "lookup",
+    "predicate": "is_performed_in",
+    "object": "IPv4 Routing Subsystem",
+    "subject_id": "lookup",
+    "object_id": "ipv4_routing_subsystem",
+    "perspective": "IP Layer Input Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.6493520736694336
+  },
+  {
+    "subject": "routing subsystem",
+    "predicate": "performs",
+    "object": "routing lookup",
+    "subject_id": "routing_subsystem",
+    "object_id": "routing_lookup",
+    "perspective": "IP Layer Input Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.5339701175689697
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_structure",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "perspective": "IP Layer Input Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.5333314538002014
+  },
+  {
+    "subject": "routing lookup",
+    "predicate": "determines",
+    "object": "forwarding decision",
+    "subject_id": "routing_lookup",
+    "object_id": "forwarding_decision",
+    "perspective": "IP Layer Input Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.5289153456687927
+  },
+  {
+    "subject": "IPv4 packet",
+    "predicate": "handled_by",
+    "object": "ip_rcv",
+    "subject_id": "ipv4_packet",
+    "object_id": "ip_rcv",
+    "perspective": "IP Layer Input Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.5231983661651611
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "belongs_to",
+    "object": "IPv4",
+    "subject_id": "ipv4_header",
+    "object_id": "ipv4",
+    "perspective": "IP Layer Input Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.5061280131340027
+  },
+  {
+    "subject": "ip_rcv_finish",
+    "predicate": "performs_lookup_in",
+    "object": "routing subsystem",
+    "subject_id": "ip_rcv_finish",
+    "object_id": "routing_subsystem",
+    "perspective": "IP Layer Input Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.5058472156524658
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_header",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "perspective": "IP Layer Input Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.49615398049354553
+  },
+  {
+    "subject": "Policy Routing",
+    "predicate": "is_topic_of",
+    "object": "IPv4 Routing Subsystem",
+    "subject_id": "policy_routing",
+    "object_id": "ipv4_routing_subsystem",
+    "perspective": "IP Layer Input Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.4927421808242798
+  },
+  {
+    "subject": "UDPv4 packet",
+    "predicate": "includes",
+    "object": "IPv4 header",
+    "subject_id": "udpv4_packet",
+    "object_id": "ipv4_header",
+    "perspective": "IP Layer Input Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.4909322261810303
+  },
+  {
+    "subject": "ip_rcv",
+    "predicate": "handles",
+    "object": "IPv4 packet",
+    "subject_id": "ip_rcv",
+    "object_id": "ipv4_packet",
+    "perspective": "IP Layer Input Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.4861524999141693
+  },
+  {
+    "subject": "routing table",
+    "predicate": "organized_in",
+    "object": "IPv4 Routing Subsystem",
+    "subject_id": "routing_table",
+    "object_id": "ipv4_routing_subsystem",
+    "perspective": "IP Layer Input Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.4763580858707428
+  },
+  {
+    "subject": "routing lookup",
+    "predicate": "builds",
+    "object": "dst_entry",
+    "subject_id": "routing_lookup",
+    "object_id": "dst_entry",
+    "perspective": "IP Layer Input Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.4763314425945282
+  },
+  {
+    "subject": "packet",
+    "predicate": "traverses",
+    "object": "networking stack",
+    "subject_id": "packet",
+    "object_id": "networking_stack",
+    "perspective": "IP Layer Input Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.4738650321960449
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "adds",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "perspective": "IP Layer Input Processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.46463045477867126
+  }
+]

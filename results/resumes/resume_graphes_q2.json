@@ -1,0 +1,23 @@
+{
+  "SKB Buffer and Header Manipulation": {
+    "noeuds": 28,
+    "aretes": 30,
+    "aretes_originales": 30,
+    "ponts_semantiques": 0,
+    "composantes": 1
+  },
+  "Protocol Detection and Ethertype Resolution": {
+    "noeuds": 27,
+    "aretes": 26,
+    "aretes_originales": 26,
+    "ponts_semantiques": 0,
+    "composantes": 1
+  },
+  "Packet Addressing and Classification": {
+    "noeuds": 26,
+    "aretes": 27,
+    "aretes_originales": 27,
+    "ponts_semantiques": 0,
+    "composantes": 1
+  }
+}

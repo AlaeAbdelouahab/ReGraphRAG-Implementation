@@ -1,0 +1,518 @@
+[
+  {
+    "subject": "IPv6",
+    "predicate": "uses",
+    "object": "ICMP",
+    "subject_id": "ipv6",
+    "object_id": "icmp",
+    "perspective": "ICMP functionality and comparison",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.6743201017379761
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "implemented_in",
+    "object": "IPv6",
+    "subject_id": "icmp",
+    "object_id": "ipv6",
+    "perspective": "ICMP functionality and comparison",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.6684858798980713
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "is_implemented_in",
+    "object": "IPv6",
+    "subject_id": "icmp",
+    "object_id": "ipv6",
+    "perspective": "ICMP functionality and comparison",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.6656803488731384
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "used_in",
+    "object": "IPv6",
+    "subject_id": "icmp",
+    "object_id": "ipv6",
+    "perspective": "ICMP functionality and comparison",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.6624957323074341
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "used_in_ipv6_for",
+    "object": "ND",
+    "subject_id": "icmp",
+    "object_id": "nd",
+    "perspective": "ICMP functionality and comparison",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.6302002668380737
+  },
+  {
+    "subject": "ICMPv6 request",
+    "predicate": "are",
+    "object": "multicast packet",
+    "subject_id": "icmpv6_request",
+    "object_id": "multicast_packet",
+    "perspective": "Multicast implementation and usage",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.6938854455947876
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "is_implemented_in",
+    "object": "IPv4",
+    "subject_id": "icmp",
+    "object_id": "ipv4",
+    "perspective": "ICMP functionality and comparison",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.6154144406318665
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "implemented_in",
+    "object": "IPv4",
+    "subject_id": "icmp",
+    "object_id": "ipv4",
+    "perspective": "ICMP functionality and comparison",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.6089427471160889
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "uses",
+    "object": "ICMP",
+    "subject_id": "ipv4",
+    "object_id": "icmp",
+    "perspective": "ICMP functionality and comparison",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.6055564880371094
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "used_in",
+    "object": "IPv4",
+    "subject_id": "icmp",
+    "object_id": "ipv4",
+    "perspective": "ICMP functionality and comparison",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.6043503284454346
+  },
+  {
+    "subject": "ICMP in IPv6",
+    "predicate": "is_used_for",
+    "object": "MLD",
+    "subject_id": "icmp_in_ipv6",
+    "object_id": "mld",
+    "perspective": "ICMP functionality and comparison",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.6007920503616333
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "used_in_ipv6_for",
+    "object": "MLD",
+    "subject_id": "icmp",
+    "object_id": "mld",
+    "perspective": "ICMP functionality and comparison",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.5845195055007935
+  },
+  {
+    "subject": "IPv6 packet",
+    "predicate": "handled_by",
+    "object": "ipv6_rcv",
+    "subject_id": "ipv6_packet",
+    "object_id": "ipv6_rcv",
+    "perspective": "Multicast implementation and usage",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.5367394089698792
+  },
+  {
+    "subject": "ipv6_rcv",
+    "predicate": "handles",
+    "object": "IPv6 packet",
+    "subject_id": "ipv6_rcv",
+    "object_id": "ipv6_packet",
+    "perspective": "Multicast implementation and usage",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.5215620398521423
+  },
+  {
+    "subject": "IPv6 protocol handler",
+    "predicate": "semantically_related_to",
+    "object": "IPv6 packet",
+    "subject_id": "ipv6_protocol_handler",
+    "object_id": "ipv6_packet",
+    "perspective": "Neighbor discovery mechanisms",
+    "edge_type": "semantic_bridge",
+    "source_ids": [],
+    "score": 0.5251435041427612
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "IPv6 address",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_address",
+    "perspective": "ICMP functionality and comparison",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.48816433548927307
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has_address",
+    "object": "IPv6 address",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_address",
+    "perspective": "ICMP functionality and comparison",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.4868636131286621
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "forwarding",
+    "subject_id": "ipv6",
+    "object_id": "forwarding",
+    "perspective": "ICMP functionality and comparison",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.4602452516555786
+  },
+  {
+    "subject": "ICMPv4 message",
+    "predicate": "has_type",
+    "object": "Time Exceeded",
+    "subject_id": "icmpv4_message",
+    "object_id": "time_exceeded",
+    "perspective": "ICMP functionality and comparison",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.4494079351425171
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "uses",
+    "object": "extension headers",
+    "subject_id": "ipv6",
+    "object_id": "extension_headers",
+    "perspective": "ICMP functionality and comparison",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.44271066784858704
+  },
+  {
+    "subject": "ICMP in IPv6",
+    "predicate": "is_used_for",
+    "object": "Neighbour Discovery",
+    "subject_id": "icmp_in_ipv6",
+    "object_id": "neighbour_discovery",
+    "perspective": "Neighbor discovery mechanisms",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.7205522060394287
+  },
+  {
+    "subject": "ARP",
+    "predicate": "handles",
+    "object": "Neighbor Discovery",
+    "subject_id": "arp",
+    "object_id": "neighbor_discovery",
+    "perspective": "Neighbor discovery mechanisms",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.5375348925590515
+  },
+  {
+    "subject": "ARP",
+    "predicate": "handles",
+    "object": "Neighbour Discovery",
+    "subject_id": "arp",
+    "object_id": "neighbour_discovery",
+    "perspective": "Neighbor discovery mechanisms",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.5166724920272827
+  },
+  {
+    "subject": "ARP",
+    "predicate": "is_used_in",
+    "object": "IPv4",
+    "subject_id": "arp",
+    "object_id": "ipv4",
+    "perspective": "Neighbor discovery mechanisms",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.5102590322494507
+  },
+  {
+    "subject": "DAD",
+    "predicate": "is_mechanism_of",
+    "object": "IPv6",
+    "subject_id": "dad",
+    "object_id": "ipv6",
+    "perspective": "Neighbor discovery mechanisms",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.5003947019577026
+  },
+  {
+    "subject": "ARP",
+    "predicate": "operates_in",
+    "object": "IPv4",
+    "subject_id": "arp",
+    "object_id": "ipv4",
+    "perspective": "Neighbor discovery mechanisms",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.48115405440330505
+  },
+  {
+    "subject": "DAD",
+    "predicate": "is_used_in",
+    "object": "IPv6",
+    "subject_id": "dad",
+    "object_id": "ipv6",
+    "perspective": "Neighbor discovery mechanisms",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.44240236282348633
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_task",
+    "object": "forwarding packets",
+    "subject_id": "ipv4",
+    "object_id": "forwarding_packets",
+    "perspective": "Neighbor discovery mechanisms",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.4267474412918091
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "is_used_in",
+    "object": "IPv6",
+    "subject_id": "ndisc",
+    "object_id": "ipv6",
+    "perspective": "Neighbor discovery mechanisms",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.42392098903656006
+  },
+  {
+    "subject": "multicast packet",
+    "predicate": "processed_by",
+    "object": "host",
+    "subject_id": "multicast_packet",
+    "object_id": "host",
+    "perspective": "Multicast implementation and usage",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.5722292065620422
+  },
+  {
+    "subject": "multicast router",
+    "predicate": "semantically_related_to",
+    "object": "multicast",
+    "subject_id": "multicast_router",
+    "object_id": "multicast",
+    "perspective": "Multicast implementation and usage",
+    "edge_type": "semantic_bridge",
+    "source_ids": [],
+    "score": 0.549927830696106
+  },
+  {
+    "subject": "IGMP",
+    "predicate": "handles_multicast_membership_in",
+    "object": "IPv4",
+    "subject_id": "igmp",
+    "object_id": "ipv4",
+    "perspective": "Multicast implementation and usage",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.5315580368041992
+  },
+  {
+    "subject": "streaming media",
+    "predicate": "can_use",
+    "object": "multicast",
+    "subject_id": "streaming_media",
+    "object_id": "multicast",
+    "perspective": "Multicast implementation and usage",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.5224809646606445
+  },
+  {
+    "subject": "multicast routing",
+    "predicate": "involves",
+    "object": "multicast router",
+    "subject_id": "multicast_routing",
+    "object_id": "multicast_router",
+    "perspective": "Multicast implementation and usage",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.5200064182281494
+  },
+  {
+    "subject": "IGMP",
+    "predicate": "handles",
+    "object": "IPv4 multicast membership",
+    "subject_id": "igmp",
+    "object_id": "ipv4_multicast_membership",
+    "perspective": "Multicast implementation and usage",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.5175496339797974
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "deals_with",
+    "object": "MLD",
+    "subject_id": "ipv6",
+    "object_id": "mld",
+    "perspective": "Multicast implementation and usage",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.513013482093811
+  },
+  {
+    "subject": "multicast",
+    "predicate": "consumes_less",
+    "object": "network resources",
+    "subject_id": "multicast",
+    "object_id": "network_resources",
+    "perspective": "Multicast implementation and usage",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.506570041179657
+  },
+  {
+    "subject": "host",
+    "predicate": "leaves",
+    "object": "multicast group",
+    "subject_id": "host",
+    "object_id": "multicast_group",
+    "perspective": "Multicast implementation and usage",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.5052885413169861
+  },
+  {
+    "subject": "host",
+    "predicate": "configured_as",
+    "object": "multicast router",
+    "subject_id": "host",
+    "object_id": "multicast_router",
+    "perspective": "Multicast implementation and usage",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.5051533579826355
+  },
+  {
+    "subject": "host",
+    "predicate": "joins",
+    "object": "multicast group",
+    "subject_id": "host",
+    "object_id": "multicast_group",
+    "perspective": "Multicast implementation and usage",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.47860944271087646
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "Network Device Driver and NAPI": {
+    "noeuds": 45,
+    "aretes": 51,
+    "aretes_originales": 49,
+    "ponts_semantiques": 2,
+    "composantes": 1
+  },
+  "Netfilter and Layer 2 Processing": {
+    "noeuds": 49,
+    "aretes": 49,
+    "aretes_originales": 48,
+    "ponts_semantiques": 1,
+    "composantes": 1
+  },
+  "IP Layer Input Processing": {
+    "noeuds": 43,
+    "aretes": 46,
+    "aretes_originales": 45,
+    "ponts_semantiques": 1,
+    "composantes": 1
+  }
+}

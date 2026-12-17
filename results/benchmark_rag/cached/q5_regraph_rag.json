@@ -1,0 +1,39 @@
+{
+  "question": "How do ICMP, neighbor discovery and multicast differ between IPv4 and IPv6?",
+  "context": "[d7] IPv6 uses ICMP\n[d2] ICMP implemented in IPv6\n[d2] ICMP is implemented in IPv6\n[d5] ICMP used in IPv6\n[d7] ICMP used in ipv6 for ND\n[d8] ICMPv6 request are multicast packet\n[d2] ICMP is implemented in IPv4\n[d2] ICMP implemented in IPv4\n[d7] IPv4 uses ICMP\n[d5] ICMP used in IPv4\n[d7] ICMP in IPv6 is used for MLD\n[d7] IPv6 deals with MLD\n[d7] IPv6 packet handled by ipv6 rcv\n[d7] ipv6 rcv handles IPv6 packet\nHYPOTHESIS (unverified): IPv6 protocol handler semantically related to IPv6 packet\n[d3] IPv6 includes IPv6 address\n[d7] IPv6 has address IPv6 address\n[d3] IPv6 includes MLD\n[d3] IPv6 includes forwarding\n[d5] ICMPv4 message has type Time Exceeded\n[d7] ICMP in IPv6 is used for Neighbour Discovery\nHYPOTHESIS (unverified): IPv6 packet semantically related to IPv6 protocol handler\n[d8] ARP handles Neighbor Discovery\n[d8] ARP handles Neighbour Discovery\n[d3] ARP is used in IPv4\n[d3] DAD is mechanism of IPv6\n[d8] ARP operates in IPv4\n[d3] DAD is used in IPv6\n[d2] IPv4 has task forwarding packets\n[d3] NDISC is used in IPv6\n[d5] multicast packet processed by host\nHYPOTHESIS (unverified): multicast semantically related to multicast router\n[d5] IGMP handles multicast membership in IPv4\n[d7] ICMP used in ipv6 for MLD\n[d5] streaming media can use multicast\n[d5] multicast routing involves multicast router\n[d5] IGMP handles IPv4 multicast membership\n[d5] multicast consumes less network resources\n[d5] host leaves multicast group\n[d5] host configured as multicast router\n[d5] host joins multicast group",
+  "prompt": "Answer using ONLY the evidence below. Cite document IDs for every factual claim. Hypotheses are unverified and must not be presented as facts. Address every aspect of the question, explicitly compare when requested, and state missing information rather than guessing. Answer in the question language. Return JSON with answer (string), sources_used (list of document IDs), missing (list of strings).\nQuestion: How do ICMP, neighbor discovery and multicast differ between IPv4 and IPv6?\nEvidence:\n[d7] IPv6 uses ICMP\n[d2] ICMP implemented in IPv6\n[d2] ICMP is implemented in IPv6\n[d5] ICMP used in IPv6\n[d7] ICMP used in ipv6 for ND\n[d8] ICMPv6 request are multicast packet\n[d2] ICMP is implemented in IPv4\n[d2] ICMP implemented in IPv4\n[d7] IPv4 uses ICMP\n[d5] ICMP used in IPv4\n[d7] ICMP in IPv6 is used for MLD\n[d7] IPv6 deals with MLD\n[d7] IPv6 packet handled by ipv6 rcv\n[d7] ipv6 rcv handles IPv6 packet\nHYPOTHESIS (unverified): IPv6 protocol handler semantically related to IPv6 packet\n[d3] IPv6 includes IPv6 address\n[d7] IPv6 has address IPv6 address\n[d3] IPv6 includes MLD\n[d3] IPv6 includes forwarding\n[d5] ICMPv4 message has type Time Exceeded\n[d7] ICMP in IPv6 is used for Neighbour Discovery\nHYPOTHESIS (unverified): IPv6 packet semantically related to IPv6 protocol handler\n[d8] ARP handles Neighbor Discovery\n[d8] ARP handles Neighbour Discovery\n[d3] ARP is used in IPv4\n[d3] DAD is mechanism of IPv6\n[d8] ARP operates in IPv4\n[d3] DAD is used in IPv6\n[d2] IPv4 has task forwarding packets\n[d3] NDISC is used in IPv6\n[d5] multicast packet processed by host\nHYPOTHESIS (unverified): multicast semantically related to multicast router\n[d5] IGMP handles multicast membership in IPv4\n[d7] ICMP used in ipv6 for MLD\n[d5] streaming media can use multicast\n[d5] multicast routing involves multicast router\n[d5] IGMP handles IPv4 multicast membership\n[d5] multicast consumes less network resources\n[d5] host leaves multicast group\n[d5] host configured as multicast router\n[d5] host joins multicast group",
+  "response": {
+    "answer": "Based on the provided evidence, both IPv4 and IPv6 use ICMP [d2, d5, d7]. In IPv6, ICMP is used for Neighbor Discovery (NDISC) [d7] and MLD [d7], and ICMPv6 requests are multicast packets [d8]. For IPv4, ARP handles Neighbor Discovery (or Neighbour Discovery) [d8], and IGMP handles multicast membership [d5]. The evidence does not provide explicit comparisons for how multicast fundamentally differs between IPv4 and IPv6 beyond mentioning that ICMPv6 requests are multicast packets [d8], IGMP handles IPv4 multicast membership [d5], and MLD is used with IPv6 ICMP [d7].",
+    "sources_used": [
+      "d2",
+      "d3",
+      "d5",
+      "d7",
+      "d8"
+    ],
+    "missing": [
+      "A direct and comprehensive comparison of how multicast functions between IPv4 and IPv6.",
+      "Details on how ICMP differs in implementation or function between IPv4 and IPv6 beyond their usage in neighbor discovery and multicast/MLD."
+    ]
+  },
+  "metrics": {
+    "question": "q5",
+    "variant": "regraph_rag",
+    "model": "gemini-3.5-flash-lite",
+    "context_chars": 1514,
+    "perspective_s": 0.0009892999987641815,
+    "retrieval_s": 1.0995925000024727,
+    "generation_s": 1.5107191000024613,
+    "total_s": 2.610311600004934,
+    "similarity": 0.8554487228393555,
+    "keyword_recall": 0.5416666666666666,
+    "source_recall": 1.0,
+    "source_precision": 0.6,
+    "unsupported_citations": "",
+    "sources_cited": "d2 d3 d5 d7 d8",
+    "missing": "A direct and comprehensive comparison of how multicast functions between IPv4 and IPv6.; Details on how ICMP differs in implementation or function between IPv4 and IPv6 beyond their usage in neighbor discovery and multicast/MLD.",
+    "factual_0_2": "",
+    "completeness_0_2": "",
+    "faithfulness_0_2": ""
+  }
+}
