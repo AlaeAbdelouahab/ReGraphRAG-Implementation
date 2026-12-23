@@ -1,485 +1,19 @@
 [
   {
-    "subject": "Ethernet type",
-    "predicate": "has_value",
-    "object": "0x86DD",
-    "subject_id": "ethernet_type",
-    "object_id": "0x86dd",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ICMP",
-    "predicate": "sends",
-    "object": "error and control messages",
-    "subject_id": "icmp",
-    "object_id": "error_and_control_messages",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ICMP",
-    "predicate": "is_implemented_in",
-    "object": "IPv4",
-    "subject_id": "icmp",
-    "object_id": "ipv4",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ICMP",
-    "predicate": "implemented_in",
-    "object": "IPv4",
-    "subject_id": "icmp",
-    "object_id": "ipv4",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ICMP",
-    "predicate": "used_in",
-    "object": "IPv4",
-    "subject_id": "icmp",
-    "object_id": "ipv4",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv4",
-    "predicate": "uses",
-    "object": "ICMP",
-    "subject_id": "ipv4",
-    "object_id": "icmp",
-    "perspective": "ICMP functionality and comparison",
+    "subject": "ICMP in IPv6",
+    "predicate": "is_used_for",
+    "object": "Neighbour Discovery",
+    "subject_id": "icmp_in_ipv6",
+    "object_id": "neighbour_discovery",
+    "subject_description": "In IPv6, ICMP is used for many purposes beyond error reporting, such as Neighbour Discovery (ND) and Multicast Listener Discovery (MLD).",
+    "object_description": "Finding the MAC address of a neighbour from its IP address, handled by ARP in IPv4 and NDISC in IPv6.",
+    "description": "",
+    "perspective": "Neighbor Discovery and Address Resolution",
     "edge_type": "original",
     "source_ids": [
       "d7"
     ],
-    "score": null
-  },
-  {
-    "subject": "ICMP",
-    "predicate": "is_implemented_in",
-    "object": "IPv6",
-    "subject_id": "icmp",
-    "object_id": "ipv6",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ICMP",
-    "predicate": "implemented_in",
-    "object": "IPv6",
-    "subject_id": "icmp",
-    "object_id": "ipv6",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ICMP",
-    "predicate": "used_in",
-    "object": "IPv6",
-    "subject_id": "icmp",
-    "object_id": "ipv6",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv6",
-    "predicate": "uses",
-    "object": "ICMP",
-    "subject_id": "ipv6",
-    "object_id": "icmp",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ICMPv4 Time Exceeded message",
-    "predicate": "is_type_of",
-    "object": "ICMP",
-    "subject_id": "icmpv4_time_exceeded_message",
-    "object_id": "icmp",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ICMP",
-    "predicate": "used_in_ipv6_for",
-    "object": "ND",
-    "subject_id": "icmp",
-    "object_id": "nd",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ICMP",
-    "predicate": "used_in_ipv6_for",
-    "object": "MLD",
-    "subject_id": "icmp",
-    "object_id": "mld",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ICMP",
-    "predicate": "sends_messages_about",
-    "object": "L3",
-    "subject_id": "icmp",
-    "object_id": "l3",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ttl",
-    "predicate": "when_zero_triggers",
-    "object": "ICMPv4 Time Exceeded message",
-    "subject_id": "ttl",
-    "object_id": "icmpv4_time_exceeded_message",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv6",
-    "predicate": "includes",
-    "object": "forwarding",
-    "subject_id": "ipv6",
-    "object_id": "forwarding",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d3"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv6",
-    "predicate": "uses",
-    "object": "extension headers",
-    "subject_id": "ipv6",
-    "object_id": "extension_headers",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv6",
-    "predicate": "includes",
-    "object": "extension headers",
-    "subject_id": "ipv6",
-    "object_id": "extension_headers",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d3",
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv6",
-    "predicate": "has",
-    "object": "IPv6 address",
-    "subject_id": "ipv6",
-    "object_id": "ipv6_address",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv6",
-    "predicate": "includes",
-    "object": "IPv6 address",
-    "subject_id": "ipv6",
-    "object_id": "ipv6_address",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d3"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv6",
-    "predicate": "has_address",
-    "object": "IPv6 address",
-    "subject_id": "ipv6",
-    "object_id": "ipv6_address",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "0x86DD",
-    "predicate": "indicates",
-    "object": "IPv6",
-    "subject_id": "0x86dd",
-    "object_id": "ipv6",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NDISC",
-    "predicate": "is_used_in",
-    "object": "IPv6",
-    "subject_id": "ndisc",
-    "object_id": "ipv6",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d3"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NDISC",
-    "predicate": "operates_in",
-    "object": "IPv6",
-    "subject_id": "ndisc",
-    "object_id": "ipv6",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv4",
-    "predicate": "has_task",
-    "object": "forwarding packets",
-    "subject_id": "ipv4",
-    "object_id": "forwarding_packets",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPsec",
-    "predicate": "is_optional_in",
-    "object": "IPv4",
-    "subject_id": "ipsec",
-    "object_id": "ipv4",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ICMPv4 message",
-    "predicate": "has_code",
-    "object": "TTL Count Exceeded",
-    "subject_id": "icmpv4_message",
-    "object_id": "ttl_count_exceeded",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ICMPv4 message",
-    "predicate": "has_type",
-    "object": "Time Exceeded",
-    "subject_id": "icmpv4_message",
-    "object_id": "time_exceeded",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ttl",
-    "predicate": "triggers_on_zero",
-    "object": "ICMPv4 message",
-    "subject_id": "ttl",
-    "object_id": "icmpv4_message",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ipv6_rcv",
-    "predicate": "handles",
-    "object": "IPv6 packet",
-    "subject_id": "ipv6_rcv",
-    "object_id": "ipv6_packet",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv6 packet",
-    "predicate": "handled_by",
-    "object": "ipv6_rcv",
-    "subject_id": "ipv6_packet",
-    "object_id": "ipv6_rcv",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "dev_add_pack()",
-    "predicate": "registers",
-    "object": "IPv6 protocol handler",
-    "subject_id": "dev_add_pack",
-    "object_id": "ipv6_protocol_handler",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ICMPv6 request",
-    "predicate": "are",
-    "object": "multicast packet",
-    "subject_id": "icmpv6_request",
-    "object_id": "multicast_packet",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ICMPv6 request",
-    "predicate": "is_a",
-    "object": "multicast packet",
-    "subject_id": "icmpv6_request",
-    "object_id": "multicast_packet",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NDISC",
-    "predicate": "relies_on",
-    "object": "ICMPv6 request",
-    "subject_id": "ndisc",
-    "object_id": "icmpv6_request",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NDISC",
-    "predicate": "relies_on_sending",
-    "object": "ICMPv6 request",
-    "subject_id": "ndisc",
-    "object_id": "icmpv6_request",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPsec",
-    "predicate": "is_mandatory_according_to",
-    "object": "IPv6 specification",
-    "subject_id": "ipsec",
-    "object_id": "ipv6_specification",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
+    "score": 0.744713306427002
   },
   {
     "subject": "ICMP in IPv6",
@@ -487,617 +21,15 @@
     "object": "MLD",
     "subject_id": "icmp_in_ipv6",
     "object_id": "mld",
-    "perspective": "ICMP functionality and comparison",
+    "subject_description": "In IPv6, ICMP is used for many purposes beyond error reporting, such as Neighbour Discovery (ND) and Multicast Listener Discovery (MLD).",
+    "object_description": "A protocol for Multicast Listener Discovery that utilizes ICMP and is dealt with by the IPv6 subsystem.",
+    "description": "",
+    "perspective": "Across all",
     "edge_type": "original",
     "source_ids": [
       "d7"
     ],
-    "score": null
-  },
-  {
-    "subject": "IPv6 protocol handler",
-    "predicate": "semantically_related_to",
-    "object": "IPv6 packet",
-    "subject_id": "ipv6_protocol_handler",
-    "object_id": "ipv6_packet",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "semantic_bridge",
-    "source_ids": [],
-    "score": null
-  },
-  {
-    "subject": "packet",
-    "predicate": "passed_to",
-    "object": "L3",
-    "subject_id": "packet",
-    "object_id": "l3",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv6 packet",
-    "predicate": "is_type_of",
-    "object": "packet",
-    "subject_id": "ipv6_packet",
-    "object_id": "packet",
-    "perspective": "ICMP functionality and comparison",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv6 protocol handler",
-    "predicate": "semantically_related_to",
-    "object": "IPv6 packet",
-    "subject_id": "ipv6_protocol_handler",
-    "object_id": "ipv6_packet",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "semantic_bridge",
-    "source_ids": [],
-    "score": null
-  },
-  {
-    "subject": "ARP",
-    "predicate": "is_used_in",
-    "object": "IPv4",
-    "subject_id": "arp",
-    "object_id": "ipv4",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d3"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ARP",
-    "predicate": "operates_in",
-    "object": "IPv4",
-    "subject_id": "arp",
-    "object_id": "ipv4",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ARP",
-    "predicate": "handles",
-    "object": "Neighbour Discovery",
-    "subject_id": "arp",
-    "object_id": "neighbour_discovery",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ARP",
-    "predicate": "handles",
-    "object": "Neighbor Discovery",
-    "subject_id": "arp",
-    "object_id": "neighbor_discovery",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ARP",
-    "predicate": "relies_on",
-    "object": "broadcast request",
-    "subject_id": "arp",
-    "object_id": "broadcast_request",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ARP",
-    "predicate": "relies_on_sending",
-    "object": "broadcast request",
-    "subject_id": "arp",
-    "object_id": "broadcast_request",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ICMP in IPv6",
-    "predicate": "is_used_for",
-    "object": "Neighbour Discovery",
-    "subject_id": "icmp_in_ipv6",
-    "object_id": "neighbour_discovery",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NDISC",
-    "predicate": "handles",
-    "object": "Neighbour Discovery",
-    "subject_id": "ndisc",
-    "object_id": "neighbour_discovery",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv6",
-    "predicate": "includes",
-    "object": "forwarding",
-    "subject_id": "ipv6",
-    "object_id": "forwarding",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d3"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv6",
-    "predicate": "has",
-    "object": "IPv6 address",
-    "subject_id": "ipv6",
-    "object_id": "ipv6_address",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv6",
-    "predicate": "includes",
-    "object": "IPv6 address",
-    "subject_id": "ipv6",
-    "object_id": "ipv6_address",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d3"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv6",
-    "predicate": "has_address",
-    "object": "IPv6 address",
-    "subject_id": "ipv6",
-    "object_id": "ipv6_address",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NDISC",
-    "predicate": "handles",
-    "object": "Neighbor Discovery",
-    "subject_id": "ndisc",
-    "object_id": "neighbor_discovery",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NDISC",
-    "predicate": "relies_on",
-    "object": "ICMPv6 request",
-    "subject_id": "ndisc",
-    "object_id": "icmpv6_request",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NDISC",
-    "predicate": "relies_on_sending",
-    "object": "ICMPv6 request",
-    "subject_id": "ndisc",
-    "object_id": "icmpv6_request",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NDISC",
-    "predicate": "is_used_in",
-    "object": "IPv6",
-    "subject_id": "ndisc",
-    "object_id": "ipv6",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d3"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NDISC",
-    "predicate": "operates_in",
-    "object": "IPv6",
-    "subject_id": "ndisc",
-    "object_id": "ipv6",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "DAD",
-    "predicate": "is_mechanism_of",
-    "object": "IPv6",
-    "subject_id": "dad",
-    "object_id": "ipv6",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d3"
-    ],
-    "score": null
-  },
-  {
-    "subject": "DAD",
-    "predicate": "is_used_in",
-    "object": "IPv6",
-    "subject_id": "dad",
-    "object_id": "ipv6",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d3"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ICMP",
-    "predicate": "is_implemented_in",
-    "object": "IPv6",
-    "subject_id": "icmp",
-    "object_id": "ipv6",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ICMP",
-    "predicate": "implemented_in",
-    "object": "IPv6",
-    "subject_id": "icmp",
-    "object_id": "ipv6",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ICMP",
-    "predicate": "used_in",
-    "object": "IPv6",
-    "subject_id": "icmp",
-    "object_id": "ipv6",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv6",
-    "predicate": "uses",
-    "object": "ICMP",
-    "subject_id": "ipv6",
-    "object_id": "icmp",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv4",
-    "predicate": "has_task",
-    "object": "forwarding packets",
-    "subject_id": "ipv4",
-    "object_id": "forwarding_packets",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPsec",
-    "predicate": "is_optional_in",
-    "object": "IPv4",
-    "subject_id": "ipsec",
-    "object_id": "ipv4",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ipv6_rcv",
-    "predicate": "handles",
-    "object": "IPv6 packet",
-    "subject_id": "ipv6_rcv",
-    "object_id": "ipv6_packet",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv6 packet",
-    "predicate": "handled_by",
-    "object": "ipv6_rcv",
-    "subject_id": "ipv6_packet",
-    "object_id": "ipv6_rcv",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv6 packet",
-    "predicate": "is_type_of",
-    "object": "packet",
-    "subject_id": "ipv6_packet",
-    "object_id": "packet",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ICMP",
-    "predicate": "used_in_ipv6_for",
-    "object": "ND",
-    "subject_id": "icmp",
-    "object_id": "nd",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPsec",
-    "predicate": "is_mandatory_according_to",
-    "object": "IPv6 specification",
-    "subject_id": "ipsec",
-    "object_id": "ipv6_specification",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPsec",
-    "predicate": "influences",
-    "object": "packet",
-    "subject_id": "ipsec",
-    "object_id": "packet",
-    "perspective": "Neighbor discovery mechanisms",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IGMP",
-    "predicate": "handles",
-    "object": "IPv4 multicast membership",
-    "subject_id": "igmp",
-    "object_id": "ipv4_multicast_membership",
-    "perspective": "Multicast implementation and usage",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IGMP",
-    "predicate": "handles_multicast_membership_in",
-    "object": "IPv4",
-    "subject_id": "igmp",
-    "object_id": "ipv4",
-    "perspective": "Multicast implementation and usage",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "host",
-    "predicate": "joins",
-    "object": "multicast group",
-    "subject_id": "host",
-    "object_id": "multicast_group",
-    "perspective": "Multicast implementation and usage",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "host",
-    "predicate": "leaves",
-    "object": "multicast group",
-    "subject_id": "host",
-    "object_id": "multicast_group",
-    "perspective": "Multicast implementation and usage",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "multicast routing",
-    "predicate": "forwards",
-    "object": "multicast packet",
-    "subject_id": "multicast_routing",
-    "object_id": "multicast_packet",
-    "perspective": "Multicast implementation and usage",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "multicast routing",
-    "predicate": "involves",
-    "object": "multicast router",
-    "subject_id": "multicast_routing",
-    "object_id": "multicast_router",
-    "perspective": "Multicast implementation and usage",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "multicast routing",
-    "predicate": "requires",
-    "object": "userspace multicast routing daemon",
-    "subject_id": "multicast_routing",
-    "object_id": "userspace_multicast_routing_daemon",
-    "perspective": "Multicast implementation and usage",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "multicast routing",
-    "predicate": "handled_in_conjunction_with",
-    "object": "userspace multicast routing daemon",
-    "subject_id": "multicast_routing",
-    "object_id": "userspace_multicast_routing_daemon",
-    "perspective": "Multicast implementation and usage",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "multicast router",
-    "predicate": "forwards",
-    "object": "multicast traffic",
-    "subject_id": "multicast_router",
-    "object_id": "multicast_traffic",
-    "perspective": "Multicast implementation and usage",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "host",
-    "predicate": "configured_as",
-    "object": "multicast router",
-    "subject_id": "host",
-    "object_id": "multicast_router",
-    "perspective": "Multicast implementation and usage",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "multicast router",
-    "predicate": "semantically_related_to",
-    "object": "multicast",
-    "subject_id": "multicast_router",
-    "object_id": "multicast",
-    "perspective": "Multicast implementation and usage",
-    "edge_type": "semantic_bridge",
-    "source_ids": [],
-    "score": null
-  },
-  {
-    "subject": "ICMPv6 request",
-    "predicate": "are",
-    "object": "multicast packet",
-    "subject_id": "icmpv6_request",
-    "object_id": "multicast_packet",
-    "perspective": "Multicast implementation and usage",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
+    "score": 0.7354786396026611
   },
   {
     "subject": "ICMPv6 request",
@@ -1105,38 +37,31 @@
     "object": "multicast packet",
     "subject_id": "icmpv6_request",
     "object_id": "multicast_packet",
-    "perspective": "Multicast implementation and usage",
+    "subject_description": "Requests used by the NDISC protocol in IPv6, which are in fact multicast packets.",
+    "object_description": "A packet classification that encompasses ICMPv6 requests sent by the NDISC protocol.",
+    "description": "",
+    "perspective": "Across all",
     "edge_type": "original",
     "source_ids": [
       "d8"
     ],
-    "score": null
+    "score": 0.6965373158454895
   },
   {
-    "subject": "NDISC",
-    "predicate": "relies_on",
-    "object": "ICMPv6 request",
-    "subject_id": "ndisc",
-    "object_id": "icmpv6_request",
-    "perspective": "Multicast implementation and usage",
+    "subject": "ICMPv6 request",
+    "predicate": "are",
+    "object": "multicast packet",
+    "subject_id": "icmpv6_request",
+    "object_id": "multicast_packet",
+    "subject_description": "Requests used by the NDISC protocol in IPv6, which are in fact multicast packets.",
+    "object_description": "A packet classification that encompasses ICMPv6 requests sent by the NDISC protocol.",
+    "description": "",
+    "perspective": "Across all",
     "edge_type": "original",
     "source_ids": [
       "d8"
     ],
-    "score": null
-  },
-  {
-    "subject": "NDISC",
-    "predicate": "relies_on_sending",
-    "object": "ICMPv6 request",
-    "subject_id": "ndisc",
-    "object_id": "icmpv6_request",
-    "perspective": "Multicast implementation and usage",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
+    "score": 0.688095211982727
   },
   {
     "subject": "multicast packet",
@@ -1144,64 +69,15 @@
     "object": "host",
     "subject_id": "multicast_packet",
     "object_id": "host",
-    "perspective": "Multicast implementation and usage",
+    "subject_description": "A packet classification that encompasses ICMPv6 requests sent by the NDISC protocol.",
+    "object_description": "Can process packets as part of a group, receive unicast packets, join and leave multicast groups, or be configured as a multicast router.",
+    "description": "",
+    "perspective": "Multicast and Broadcast Mechanics",
     "edge_type": "original",
     "source_ids": [
       "d5"
     ],
-    "score": null
-  },
-  {
-    "subject": "streaming media",
-    "predicate": "can_use",
-    "object": "multicast",
-    "subject_id": "streaming_media",
-    "object_id": "multicast",
-    "perspective": "Multicast implementation and usage",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "multicast",
-    "predicate": "consumes_less",
-    "object": "network resources",
-    "subject_id": "multicast",
-    "object_id": "network_resources",
-    "perspective": "Multicast implementation and usage",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ICMP in IPv6",
-    "predicate": "is_used_for",
-    "object": "MLD",
-    "subject_id": "icmp_in_ipv6",
-    "object_id": "mld",
-    "perspective": "Multicast implementation and usage",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ICMP",
-    "predicate": "used_in_ipv6_for",
-    "object": "MLD",
-    "subject_id": "icmp",
-    "object_id": "mld",
-    "perspective": "Multicast implementation and usage",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
+    "score": 0.6710180044174194
   },
   {
     "subject": "IPv6",
@@ -1209,12 +85,31 @@
     "object": "MLD",
     "subject_id": "ipv6",
     "object_id": "mld",
-    "perspective": "Multicast implementation and usage",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A protocol for Multicast Listener Discovery that utilizes ICMP and is dealt with by the IPv6 subsystem.",
+    "description": "",
+    "perspective": "Across all",
     "edge_type": "original",
     "source_ids": [
       "d3"
     ],
-    "score": null
+    "score": 0.6390911936759949
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "relies_on",
+    "object": "ICMPv6 request",
+    "subject_id": "ndisc",
+    "object_id": "icmpv6_request",
+    "subject_description": "A protocol that handles Neighbor Discovery in IPv6 by relying on sending ICMPv6 requests.",
+    "object_description": "Requests used by the NDISC protocol in IPv6, which are in fact multicast packets.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.6386478543281555
   },
   {
     "subject": "IPv6",
@@ -1222,90 +117,95 @@
     "object": "MLD",
     "subject_id": "ipv6",
     "object_id": "mld",
-    "perspective": "Multicast implementation and usage",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A protocol for Multicast Listener Discovery that utilizes ICMP and is dealt with by the IPv6 subsystem.",
+    "description": "",
+    "perspective": "Across all",
     "edge_type": "original",
     "source_ids": [
       "d7"
     ],
-    "score": null
+    "score": 0.634377121925354
   },
   {
-    "subject": "mrouted",
-    "predicate": "is_a",
-    "object": "userspace multicast routing daemon",
-    "subject_id": "mrouted",
-    "object_id": "userspace_multicast_routing_daemon",
-    "perspective": "Multicast implementation and usage",
+    "subject": "NDISC",
+    "predicate": "relies_on_sending",
+    "object": "ICMPv6 request",
+    "subject_id": "ndisc",
+    "object_id": "icmpv6_request",
+    "subject_description": "A protocol that handles Neighbor Discovery in IPv6 by relying on sending ICMPv6 requests.",
+    "object_description": "Requests used by the NDISC protocol in IPv6, which are in fact multicast packets.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.6341248750686646
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "used_in_ipv6_for",
+    "object": "ND",
+    "subject_id": "icmp",
+    "object_id": "nd",
+    "subject_description": "Internet Control Message Protocol, which sends error and control messages about the network layer; implemented in IPv4 and in IPv6.",
+    "object_description": "An IPv6 protocol for Neighbour Discovery that utilizes ICMP.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.6260524988174438
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "used_in_ipv6_for",
+    "object": "MLD",
+    "subject_id": "icmp",
+    "object_id": "mld",
+    "subject_description": "Internet Control Message Protocol, which sends error and control messages about the network layer; implemented in IPv4 and in IPv6.",
+    "object_description": "A protocol for Multicast Listener Discovery that utilizes ICMP and is dealt with by the IPv6 subsystem.",
+    "description": "",
+    "perspective": "Multicast and Broadcast Mechanics",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.620830237865448
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "uses",
+    "object": "ICMP",
+    "subject_id": "ipv6",
+    "object_id": "icmp",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "Internet Control Message Protocol, which sends error and control messages about the network layer; implemented in IPv4 and in IPv6.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.618291974067688
+  },
+  {
+    "subject": "multicast routing",
+    "predicate": "forwards",
+    "object": "multicast packet",
+    "subject_id": "multicast_routing",
+    "object_id": "multicast_packet",
+    "subject_description": "Case where the host acts as a multicast router and forwards multicast traffic, together with a userspace routing daemon.",
+    "object_description": "A packet classification that encompasses ICMPv6 requests sent by the NDISC protocol.",
+    "description": "",
+    "perspective": "Multicast and Broadcast Mechanics",
     "edge_type": "original",
     "source_ids": [
       "d5"
     ],
-    "score": null
-  },
-  {
-    "subject": "ipv6_rcv",
-    "predicate": "handles",
-    "object": "IPv6 packet",
-    "subject_id": "ipv6_rcv",
-    "object_id": "ipv6_packet",
-    "perspective": "Multicast implementation and usage",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv6 packet",
-    "predicate": "handled_by",
-    "object": "ipv6_rcv",
-    "subject_id": "ipv6_packet",
-    "object_id": "ipv6_rcv",
-    "perspective": "Multicast implementation and usage",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ICMP",
-    "predicate": "is_implemented_in",
-    "object": "IPv4",
-    "subject_id": "icmp",
-    "object_id": "ipv4",
-    "perspective": "Multicast implementation and usage",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ICMP",
-    "predicate": "implemented_in",
-    "object": "IPv4",
-    "subject_id": "icmp",
-    "object_id": "ipv4",
-    "perspective": "Multicast implementation and usage",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ICMP",
-    "predicate": "used_in",
-    "object": "IPv4",
-    "subject_id": "icmp",
-    "object_id": "ipv4",
-    "perspective": "Multicast implementation and usage",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
+    "score": 0.6107147932052612
   },
   {
     "subject": "IPv4",
@@ -1313,38 +213,239 @@
     "object": "ICMP",
     "subject_id": "ipv4",
     "object_id": "icmp",
-    "perspective": "Multicast implementation and usage",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "Internet Control Message Protocol, which sends error and control messages about the network layer; implemented in IPv4 and in IPv6.",
+    "description": "",
+    "perspective": "Across all",
     "edge_type": "original",
     "source_ids": [
       "d7"
     ],
-    "score": null
+    "score": 0.5940274000167847
   },
   {
-    "subject": "IPsec",
-    "predicate": "is_optional_in",
-    "object": "IPv4",
-    "subject_id": "ipsec",
-    "object_id": "ipv4",
-    "perspective": "Multicast implementation and usage",
+    "subject": "ICMP",
+    "predicate": "implemented_in",
+    "object": "IPv6",
+    "subject_id": "icmp",
+    "object_id": "ipv6",
+    "subject_description": "Internet Control Message Protocol, which sends error and control messages about the network layer; implemented in IPv4 and in IPv6.",
+    "object_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.58971107006073
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "is_protocol_of",
+    "object": "network layer",
+    "subject_id": "ipv4",
+    "object_id": "network_layer",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "Layer 3 of the stack, which is IPv4 or IPv6; received packets are passed to it by the device driver.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.5849766731262207
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "used_in",
+    "object": "IPv6",
+    "subject_id": "icmp",
+    "object_id": "ipv6",
+    "subject_description": "Internet Control Message Protocol, which sends error and control messages about the network layer; implemented in IPv4 and in IPv6.",
+    "object_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "description": "",
+    "perspective": "Across all",
     "edge_type": "original",
     "source_ids": [
       "d5"
     ],
-    "score": null
+    "score": 0.5829117298126221
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "concerns",
+    "object": "network layer",
+    "subject_id": "icmp",
+    "object_id": "network_layer",
+    "subject_description": "Internet Control Message Protocol, which sends error and control messages about the network layer; implemented in IPv4 and in IPv6.",
+    "object_description": "Layer 3 of the stack, which is IPv4 or IPv6; received packets are passed to it by the device driver.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.5767219662666321
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "is_implemented_in",
+    "object": "IPv6",
+    "subject_id": "icmp",
+    "object_id": "ipv6",
+    "subject_description": "Internet Control Message Protocol, which sends error and control messages about the network layer; implemented in IPv4 and in IPv6.",
+    "object_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.5763999819755554
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "implemented_in",
+    "object": "IPv4",
+    "subject_id": "icmp",
+    "object_id": "ipv4",
+    "subject_description": "Internet Control Message Protocol, which sends error and control messages about the network layer; implemented in IPv4 and in IPv6.",
+    "object_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.5762400031089783
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "used_in",
+    "object": "IPv4",
+    "subject_id": "icmp",
+    "object_id": "ipv4",
+    "subject_description": "Internet Control Message Protocol, which sends error and control messages about the network layer; implemented in IPv4 and in IPv6.",
+    "object_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.5729700326919556
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "sends_messages_about",
+    "object": "L3",
+    "subject_id": "icmp",
+    "object_id": "l3",
+    "subject_description": "Internet Control Message Protocol, which sends error and control messages about the network layer; implemented in IPv4 and in IPv6.",
+    "object_description": "The network layer that receives packets destined to the local host and passes them to L4.",
+    "description": "",
+    "perspective": "ICMP Architecture and Functions",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.5717998743057251
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "is_implemented_in",
+    "object": "IPv4",
+    "subject_id": "icmp",
+    "object_id": "ipv4",
+    "subject_description": "Internet Control Message Protocol, which sends error and control messages about the network layer; implemented in IPv4 and in IPv6.",
+    "object_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.5611348152160645
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_feature",
+    "object": "IP options",
+    "subject_id": "ipv4",
+    "object_id": "ip_options",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.5537930727005005
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "includes",
+    "object": "IP options",
+    "subject_id": "ipv4",
+    "object_id": "ip_options",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.5474971532821655
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_task",
+    "object": "forwarding packets",
+    "subject_id": "ipv4",
+    "object_id": "forwarding_packets",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "One of the important tasks performed by IPv4.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.5451074242591858
+  },
+  {
+    "subject": "IGMP",
+    "predicate": "handles_multicast_membership_in",
+    "object": "IPv4",
+    "subject_id": "igmp",
+    "object_id": "ipv4",
+    "subject_description": "Internet Group Management Protocol, which handles multicast membership in IPv4 (hosts joining and leaving groups).",
+    "object_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "description": "",
+    "perspective": "Multicast and Broadcast Mechanics",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.5418134927749634
   },
   {
     "subject": "NDISC",
-    "predicate": "is_used_in",
-    "object": "IPv6",
+    "predicate": "handles",
+    "object": "Neighbor Discovery",
     "subject_id": "ndisc",
-    "object_id": "ipv6",
-    "perspective": "Multicast implementation and usage",
+    "object_id": "neighbor_discovery",
+    "subject_description": "A protocol that handles Neighbor Discovery in IPv6 by relying on sending ICMPv6 requests.",
+    "object_description": "A process handled by the ARP protocol in IPv4 and by the NDISC protocol in IPv6.",
+    "description": "",
+    "perspective": "Neighbor Discovery and Address Resolution",
     "edge_type": "original",
     "source_ids": [
-      "d3"
+      "d8"
     ],
-    "score": null
+    "score": 0.5407736301422119
   },
   {
     "subject": "NDISC",
@@ -1352,25 +453,47 @@
     "object": "IPv6",
     "subject_id": "ndisc",
     "object_id": "ipv6",
-    "perspective": "Multicast implementation and usage",
+    "subject_description": "A protocol that handles Neighbor Discovery in IPv6 by relying on sending ICMPv6 requests.",
+    "object_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "description": "",
+    "perspective": "Across all",
     "edge_type": "original",
     "source_ids": [
       "d8"
     ],
-    "score": null
+    "score": 0.5358328223228455
   },
   {
-    "subject": "IPsec",
-    "predicate": "influences",
-    "object": "packet",
-    "subject_id": "ipsec",
-    "object_id": "packet",
-    "perspective": "Multicast implementation and usage",
+    "subject": "IPv6",
+    "predicate": "uses",
+    "object": "extension headers",
+    "subject_id": "ipv6",
+    "object_id": "extension_headers",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A mechanism in IPv6 that is much more efficient than IPv4 IP options in terms of performance.",
+    "description": "",
+    "perspective": "Across all",
     "edge_type": "original",
     "source_ids": [
-      "d5"
+      "d7"
     ],
-    "score": null
+    "score": 0.5340149998664856
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "is_protocol_of",
+    "object": "network layer",
+    "subject_id": "ipv6",
+    "object_id": "network_layer",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "Layer 3 of the stack, which is IPv4 or IPv6; received packets are passed to it by the device driver.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.5300309062004089
   },
   {
     "subject": "IPv6 packet",
@@ -1378,11 +501,1290 @@
     "object": "packet",
     "subject_id": "ipv6_packet",
     "object_id": "packet",
-    "perspective": "Multicast implementation and usage",
+    "subject_description": "Packet of the IPv6 protocol, handled by the ipv6_rcv method when received.",
+    "object_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "description": "",
+    "perspective": "Across all",
     "edge_type": "original",
     "source_ids": [
       "d7"
     ],
-    "score": null
+    "score": 0.5285090208053589
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "handles",
+    "object": "Neighbour Discovery",
+    "subject_id": "ndisc",
+    "object_id": "neighbour_discovery",
+    "subject_description": "A protocol that handles Neighbor Discovery in IPv6 by relying on sending ICMPv6 requests.",
+    "object_description": "Finding the MAC address of a neighbour from its IP address, handled by ARP in IPv4 and NDISC in IPv6.",
+    "description": "",
+    "perspective": "Neighbor Discovery and Address Resolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.5268372297286987
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "extension headers",
+    "subject_id": "ipv6",
+    "object_id": "extension_headers",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A mechanism in IPv6 that is much more efficient than IPv4 IP options in terms of performance.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d3",
+      "d7"
+    ],
+    "score": 0.5176159143447876
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_structure",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.51730877161026
+  },
+  {
+    "subject": "network layer",
+    "predicate": "is",
+    "object": "IPv4",
+    "subject_id": "network_layer",
+    "object_id": "ipv4",
+    "subject_description": "Layer 3 of the stack, which is IPv4 or IPv6; received packets are passed to it by the device driver.",
+    "object_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6",
+      "d7"
+    ],
+    "score": 0.5156002044677734
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "forwarding",
+    "subject_id": "ipv6",
+    "object_id": "forwarding",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A process discussed as part of IPv6 implementation.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.5088938474655151
+  },
+  {
+    "subject": "ICMP",
+    "predicate": "sends",
+    "object": "error and control messages",
+    "subject_id": "icmp",
+    "object_id": "error_and_control_messages",
+    "subject_description": "Internet Control Message Protocol, which sends error and control messages about the network layer; implemented in IPv4 and in IPv6.",
+    "object_description": "Messages about the network layer (L3) sent by ICMP to keep the system behaving correctly.",
+    "description": "",
+    "perspective": "ICMP Architecture and Functions",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.5070095062255859
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "is_used_in",
+    "object": "IPv6",
+    "subject_id": "ndisc",
+    "object_id": "ipv6",
+    "subject_description": "A protocol that handles Neighbor Discovery in IPv6 by relying on sending ICMPv6 requests.",
+    "object_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.506645679473877
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "adds",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.5054442882537842
+  },
+  {
+    "subject": "multicast router",
+    "predicate": "forwards",
+    "object": "multicast traffic",
+    "subject_id": "multicast_router",
+    "object_id": "multicast_traffic",
+    "subject_description": "A host configuration where multicast traffic should be forwarded rather than delivered to the local host.",
+    "object_description": "Traffic in IPv4 that is forwarded rather than delivered locally when a host is configured as a multicast router.",
+    "description": "",
+    "perspective": "Multicast and Broadcast Mechanics",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.5015036463737488
+  },
+  {
+    "subject": "IGMP",
+    "predicate": "handles",
+    "object": "IPv4 multicast membership",
+    "subject_id": "igmp",
+    "object_id": "ipv4_multicast_membership",
+    "subject_description": "Internet Group Management Protocol, which handles multicast membership in IPv4 (hosts joining and leaving groups).",
+    "object_description": "Membership of hosts in IPv4 multicast groups, handled by IGMP.",
+    "description": "",
+    "perspective": "Multicast and Broadcast Mechanics",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.4997747540473938
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_header",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.4973098039627075
+  },
+  {
+    "subject": "IPv6 packet",
+    "predicate": "semantically_related_to",
+    "object": "IPv6 protocol handler",
+    "subject_id": "ipv6_packet",
+    "object_id": "ipv6_protocol_handler",
+    "subject_description": "Packet of the IPv6 protocol, handled by the ipv6_rcv method when received.",
+    "object_description": "The protocol handler for IPv6 that is registered with the dev_add_pack() method.",
+    "description": "Packet of the IPv6 protocol, handled by the ipv6_rcv method when received. The protocol handler for IPv6 that is registered with the dev_add_pack() method.",
+    "perspective": "Across all",
+    "edge_type": "semantic_bridge",
+    "source_ids": [],
+    "score": 0.4947643280029297
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "autoconfiguration",
+    "subject_id": "ipv6",
+    "object_id": "autoconfiguration",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A mechanism discussed in the context of IPv6.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.49423936009407043
+  },
+  {
+    "subject": "IPv6 packet",
+    "predicate": "handled_by",
+    "object": "ipv6_rcv",
+    "subject_id": "ipv6_packet",
+    "object_id": "ipv6_rcv",
+    "subject_description": "Packet of the IPv6 protocol, handled by the ipv6_rcv method when received.",
+    "object_description": "A method that handles an IPv6 packet.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.49413731694221497
+  },
+  {
+    "subject": "ipv6_rcv",
+    "predicate": "handles",
+    "object": "IPv6 packet",
+    "subject_id": "ipv6_rcv",
+    "object_id": "ipv6_packet",
+    "subject_description": "A method that handles an IPv6 packet.",
+    "object_description": "Packet of the IPv6 protocol, handled by the ipv6_rcv method when received.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.4881858229637146
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "IPv6 address",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_address",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A type of address discussed as a topic in IPv6 implementation.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.48214834928512573
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has",
+    "object": "IPv6 address",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_address",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A type of address discussed as a topic in IPv6 implementation.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.48167160153388977
+  },
+  {
+    "subject": "host",
+    "predicate": "joins",
+    "object": "multicast group",
+    "subject_id": "host",
+    "object_id": "multicast_group",
+    "subject_description": "Can process packets as part of a group, receive unicast packets, join and leave multicast groups, or be configured as a multicast router.",
+    "object_description": "A group of hosts that a host can join and leave.",
+    "description": "",
+    "perspective": "Multicast and Broadcast Mechanics",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.4810265600681305
+  },
+  {
+    "subject": "host",
+    "predicate": "configured_as",
+    "object": "multicast router",
+    "subject_id": "host",
+    "object_id": "multicast_router",
+    "subject_description": "Can process packets as part of a group, receive unicast packets, join and leave multicast groups, or be configured as a multicast router.",
+    "object_description": "A host configuration where multicast traffic should be forwarded rather than delivered to the local host.",
+    "description": "",
+    "perspective": "Multicast and Broadcast Mechanics",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.48091909289360046
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has_address",
+    "object": "IPv6 address",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_address",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A type of address discussed as a topic in IPv6 implementation.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.47956565022468567
+  },
+  {
+    "subject": "host",
+    "predicate": "leaves",
+    "object": "multicast group",
+    "subject_id": "host",
+    "object_id": "multicast_group",
+    "subject_description": "Can process packets as part of a group, receive unicast packets, join and leave multicast groups, or be configured as a multicast router.",
+    "object_description": "A group of hosts that a host can join and leave.",
+    "description": "",
+    "perspective": "Multicast and Broadcast Mechanics",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.47549888491630554
+  },
+  {
+    "subject": "IPv6 protocol handler",
+    "predicate": "semantically_related_to",
+    "object": "IPv6 packet",
+    "subject_id": "ipv6_protocol_handler",
+    "object_id": "ipv6_packet",
+    "subject_description": "The protocol handler for IPv6 that is registered with the dev_add_pack() method.",
+    "object_description": "Packet of the IPv6 protocol, handled by the ipv6_rcv method when received.",
+    "description": "Packet of the IPv6 protocol, handled by the ipv6_rcv method when received. The protocol handler for IPv6 that is registered with the dev_add_pack() method.",
+    "perspective": "ICMP Architecture and Functions",
+    "edge_type": "semantic_bridge",
+    "source_ids": [],
+    "score": 0.46547359228134155
+  },
+  {
+    "subject": "IPv6 address",
+    "predicate": "has_size",
+    "object": "128 bit",
+    "subject_id": "ipv6_address",
+    "object_id": "128_bit",
+    "subject_description": "A type of address discussed as a topic in IPv6 implementation.",
+    "object_description": "Length of an IPv6 address, which gives IPv6 a huge address space compared to IPv4.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.46435168385505676
+  },
+  {
+    "subject": "network layer",
+    "predicate": "is",
+    "object": "IPv6",
+    "subject_id": "network_layer",
+    "object_id": "ipv6",
+    "subject_description": "Layer 3 of the stack, which is IPv4 or IPv6; received packets are passed to it by the device driver.",
+    "object_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.46072623133659363
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has",
+    "object": "IPv6 header",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_header",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.4602394998073578
+  },
+  {
+    "subject": "multicast routing",
+    "predicate": "handled_in_conjunction_with",
+    "object": "userspace multicast routing daemon",
+    "subject_id": "multicast_routing",
+    "object_id": "userspace_multicast_routing_daemon",
+    "subject_description": "Case where the host acts as a multicast router and forwards multicast traffic, together with a userspace routing daemon.",
+    "object_description": "Daemon such as pimd or mrouted that works with the kernel for multicast routing.",
+    "description": "",
+    "perspective": "Multicast and Broadcast Mechanics",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.456786572933197
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "IPv6 header",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_header",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.45472097396850586
+  },
+  {
+    "subject": "multicast routing",
+    "predicate": "involves",
+    "object": "multicast router",
+    "subject_id": "multicast_routing",
+    "object_id": "multicast_router",
+    "subject_description": "Case where the host acts as a multicast router and forwards multicast traffic, together with a userspace routing daemon.",
+    "object_description": "A host configuration where multicast traffic should be forwarded rather than delivered to the local host.",
+    "description": "",
+    "perspective": "Multicast and Broadcast Mechanics",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.4534754157066345
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has_header",
+    "object": "IPv6 header",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_header",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.45313572883605957
+  },
+  {
+    "subject": "IPv6 address",
+    "predicate": "has_length",
+    "object": "128 bit",
+    "subject_id": "ipv6_address",
+    "object_id": "128_bit",
+    "subject_description": "A type of address discussed as a topic in IPv6 implementation.",
+    "object_description": "Length of an IPv6 address, which gives IPv6 a huge address space compared to IPv4.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.4519433379173279
+  },
+  {
+    "subject": "multicast router",
+    "predicate": "handled_in_conjunction_with",
+    "object": "userspace multicast routing daemon",
+    "subject_id": "multicast_router",
+    "object_id": "userspace_multicast_routing_daemon",
+    "subject_description": "A host configuration where multicast traffic should be forwarded rather than delivered to the local host.",
+    "object_description": "Daemon such as pimd or mrouted that works with the kernel for multicast routing.",
+    "description": "",
+    "perspective": "Multicast and Broadcast Mechanics",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.4510650038719177
+  },
+  {
+    "subject": "multicast",
+    "predicate": "semantically_related_to",
+    "object": "multicast router",
+    "subject_id": "multicast",
+    "object_id": "multicast_router",
+    "subject_description": "Can be used in streaming media applications in order to consume less network resources.",
+    "object_description": "A host configuration where multicast traffic should be forwarded rather than delivered to the local host.",
+    "description": "A host configuration where multicast traffic should be forwarded rather than delivered to the local host. Can be used in streaming media applications in order to consume less network resources.",
+    "perspective": "Multicast and Broadcast Mechanics",
+    "edge_type": "semantic_bridge",
+    "source_ids": [],
+    "score": 0.4509584903717041
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "belongs_to",
+    "object": "IPv4",
+    "subject_id": "ipv4_header",
+    "object_id": "ipv4",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.44447457790374756
+  },
+  {
+    "subject": "dev_add_pack()",
+    "predicate": "registers",
+    "object": "IPv6 protocol handler",
+    "subject_id": "dev_add_pack",
+    "object_id": "ipv6_protocol_handler",
+    "subject_description": "A method used to register the IPv4 and IPv6 protocol handlers.",
+    "object_description": "The protocol handler for IPv6 that is registered with the dev_add_pack() method.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.4443557560443878
+  },
+  {
+    "subject": "DAD",
+    "predicate": "is_mechanism_of",
+    "object": "IPv6",
+    "subject_id": "dad",
+    "object_id": "ipv6",
+    "subject_description": "Duplicate Address Detection, a mechanism of IPv6 that checks that an address is not already in use.",
+    "object_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "description": "",
+    "perspective": "Neighbor Discovery and Address Resolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.44126564264297485
+  },
+  {
+    "subject": "multicast routing",
+    "predicate": "requires",
+    "object": "userspace multicast routing daemon",
+    "subject_id": "multicast_routing",
+    "object_id": "userspace_multicast_routing_daemon",
+    "subject_description": "Case where the host acts as a multicast router and forwards multicast traffic, together with a userspace routing daemon.",
+    "object_description": "Daemon such as pimd or mrouted that works with the kernel for multicast routing.",
+    "description": "",
+    "perspective": "Multicast and Broadcast Mechanics",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.44108444452285767
+  },
+  {
+    "subject": "dev_add_pack()",
+    "predicate": "registers",
+    "object": "IPv4 protocol handler",
+    "subject_id": "dev_add_pack",
+    "object_id": "ipv4_protocol_handler",
+    "subject_description": "A method used to register the IPv4 and IPv6 protocol handlers.",
+    "object_description": "The protocol handler for IPv4 that is registered with the dev_add_pack() method.",
+    "description": "",
+    "perspective": "ICMP Architecture and Functions",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.43610936403274536
+  },
+  {
+    "subject": "DAD",
+    "predicate": "is_used_in",
+    "object": "IPv6",
+    "subject_id": "dad",
+    "object_id": "ipv6",
+    "subject_description": "Duplicate Address Detection, a mechanism of IPv6 that checks that an address is not already in use.",
+    "object_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "description": "",
+    "perspective": "Neighbor Discovery and Address Resolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.42203187942504883
+  },
+  {
+    "subject": "extension headers",
+    "predicate": "replace",
+    "object": "IP options",
+    "subject_id": "extension_headers",
+    "object_id": "ip_options",
+    "subject_description": "A mechanism in IPv6 that is much more efficient than IPv4 IP options in terms of performance.",
+    "object_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.4174344539642334
+  },
+  {
+    "subject": "ARP",
+    "predicate": "handles",
+    "object": "Neighbour Discovery",
+    "subject_id": "arp",
+    "object_id": "neighbour_discovery",
+    "subject_description": "Address Resolution Protocol used in IPv4 to find a MAC address from an IP address, by sending broadcast requests.",
+    "object_description": "Finding the MAC address of a neighbour from its IP address, handled by ARP in IPv4 and NDISC in IPv6.",
+    "description": "",
+    "perspective": "Neighbor Discovery and Address Resolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.4080337584018707
+  },
+  {
+    "subject": "ARP",
+    "predicate": "handles",
+    "object": "Neighbor Discovery",
+    "subject_id": "arp",
+    "object_id": "neighbor_discovery",
+    "subject_description": "Address Resolution Protocol used in IPv4 to find a MAC address from an IP address, by sending broadcast requests.",
+    "object_description": "A process handled by the ARP protocol in IPv4 and by the NDISC protocol in IPv6.",
+    "description": "",
+    "perspective": "Neighbor Discovery and Address Resolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.4044531583786011
+  },
+  {
+    "subject": "IPv6 header",
+    "predicate": "belongs_to",
+    "object": "IPv6",
+    "subject_id": "ipv6_header",
+    "object_id": "ipv6",
+    "subject_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "object_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.3997325897216797
+  },
+  {
+    "subject": "ICMPv4 Time Exceeded message",
+    "predicate": "is_type_of",
+    "object": "ICMP",
+    "subject_id": "icmpv4_time_exceeded_message",
+    "object_id": "icmp",
+    "subject_description": "ICMPv4 message with the code TTL Count Exceeded, sent back when the ttl of a packet reaches 0.",
+    "object_description": "Internet Control Message Protocol, which sends error and control messages about the network layer; implemented in IPv4 and in IPv6.",
+    "description": "",
+    "perspective": "ICMP Architecture and Functions",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.3966638445854187
+  },
+  {
+    "subject": "ttl",
+    "predicate": "triggers_on_zero",
+    "object": "ICMPv4 message",
+    "subject_id": "ttl",
+    "object_id": "icmpv4_message",
+    "subject_description": "Field of the IPv4 header decremented by 1 in each forwarding device; when it reaches 0 the packet is discarded.",
+    "object_description": "A message sent back with type \"Time Exceeded\" and code \"TTL Count Exceeded\" when a packet's ttl reaches 0.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.3875267207622528
+  },
+  {
+    "subject": "ARP",
+    "predicate": "operates_in",
+    "object": "IPv4",
+    "subject_id": "arp",
+    "object_id": "ipv4",
+    "subject_description": "Address Resolution Protocol used in IPv4 to find a MAC address from an IP address, by sending broadcast requests.",
+    "object_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "description": "",
+    "perspective": "Neighbor Discovery and Address Resolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.38653475046157837
+  },
+  {
+    "subject": "multicast",
+    "predicate": "consumes_less",
+    "object": "network resources",
+    "subject_id": "multicast",
+    "object_id": "network_resources",
+    "subject_description": "Can be used in streaming media applications in order to consume less network resources.",
+    "object_description": "Resources consumed in smaller amounts when streaming media applications use multicast.",
+    "description": "",
+    "perspective": "Multicast and Broadcast Mechanics",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.38579612970352173
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "belongs_to",
+    "object": "packet",
+    "subject_id": "ipv4_header",
+    "object_id": "packet",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.3835046887397766
+  },
+  {
+    "subject": "ARP",
+    "predicate": "is_used_in",
+    "object": "IPv4",
+    "subject_id": "arp",
+    "object_id": "ipv4",
+    "subject_description": "Address Resolution Protocol used in IPv4 to find a MAC address from an IP address, by sending broadcast requests.",
+    "object_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "description": "",
+    "perspective": "Neighbor Discovery and Address Resolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.38247567415237427
+  },
+  {
+    "subject": "0x86DD",
+    "predicate": "indicates",
+    "object": "IPv6",
+    "subject_id": "0x86dd",
+    "object_id": "ipv6",
+    "subject_description": "An Ethernet type value used for IPv6.",
+    "object_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "description": "",
+    "perspective": "ICMP Architecture and Functions",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.37773996591567993
+  },
+  {
+    "subject": "Ethernet type",
+    "predicate": "has_value",
+    "object": "0x86DD",
+    "subject_id": "ethernet_type",
+    "object_id": "0x86dd",
+    "subject_description": "A 2-byte field in the Ethernet header whose value can be 0x0800 for IPv4 or 0x86DD for IPv6.",
+    "object_description": "An Ethernet type value used for IPv6.",
+    "description": "",
+    "perspective": "ICMP Architecture and Functions",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.3648003935813904
+  },
+  {
+    "subject": "IPv6 header",
+    "predicate": "has_size",
+    "object": "40 bytes (fixed)",
+    "subject_id": "ipv6_header",
+    "object_id": "40_bytes_fixed",
+    "subject_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "object_description": "Fixed size of the IPv6 header, which cannot be expanded.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.3582841753959656
+  },
+  {
+    "subject": "mrouted",
+    "predicate": "is_a",
+    "object": "userspace multicast routing daemon",
+    "subject_id": "mrouted",
+    "object_id": "userspace_multicast_routing_daemon",
+    "subject_description": "An example of a userspace multicast routing daemon.",
+    "object_description": "Daemon such as pimd or mrouted that works with the kernel for multicast routing.",
+    "description": "",
+    "perspective": "Multicast and Broadcast Mechanics",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.3579617738723755
+  },
+  {
+    "subject": "UDPv4 packet",
+    "predicate": "includes",
+    "object": "IPv4 header",
+    "subject_id": "udpv4_packet",
+    "object_id": "ipv4_header",
+    "subject_description": "An example of an IPv4 packet consisting of an Ethernet header, an IPv4 header, a UDPv4 header, and payload.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.35762402415275574
+  },
+  {
+    "subject": "pimd",
+    "predicate": "is_a",
+    "object": "userspace multicast routing daemon",
+    "subject_id": "pimd",
+    "object_id": "userspace_multicast_routing_daemon",
+    "subject_description": "An example of a userspace multicast routing daemon.",
+    "object_description": "Daemon such as pimd or mrouted that works with the kernel for multicast routing.",
+    "description": "",
+    "perspective": "Multicast and Broadcast Mechanics",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.35544729232788086
+  },
+  {
+    "subject": "UDPv4 packet",
+    "predicate": "includes",
+    "object": "Ethernet header",
+    "subject_id": "udpv4_packet",
+    "object_id": "ethernet_header",
+    "subject_description": "An example of an IPv4 packet consisting of an Ethernet header, an IPv4 header, a UDPv4 header, and payload.",
+    "object_description": "Layer 2 header at the start of each Ethernet packet, 14 bytes long, holding the Ethernet type and the source and destination MAC addresses.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.35159173607826233
+  },
+  {
+    "subject": "ttl",
+    "predicate": "when_zero_triggers",
+    "object": "ICMPv4 Time Exceeded message",
+    "subject_id": "ttl",
+    "object_id": "icmpv4_time_exceeded_message",
+    "subject_description": "Field of the IPv4 header decremented by 1 in each forwarding device; when it reaches 0 the packet is discarded.",
+    "object_description": "ICMPv4 message with the code TTL Count Exceeded, sent back when the ttl of a packet reaches 0.",
+    "description": "",
+    "perspective": "ICMP Architecture and Functions",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.3475343883037567
+  },
+  {
+    "subject": "IP options",
+    "predicate": "expands",
+    "object": "IPv4 header",
+    "subject_id": "ip_options",
+    "object_id": "ipv4_header",
+    "subject_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.3446836471557617
+  },
+  {
+    "subject": "streaming media",
+    "predicate": "can_use",
+    "object": "multicast",
+    "subject_id": "streaming_media",
+    "object_id": "multicast",
+    "subject_description": "Applications that can use multicast in order to consume less network resources.",
+    "object_description": "Can be used in streaming media applications in order to consume less network resources.",
+    "description": "",
+    "perspective": "Multicast and Broadcast Mechanics",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.3420619070529938
+  },
+  {
+    "subject": "IP options",
+    "predicate": "expand",
+    "object": "IPv4 header",
+    "subject_id": "ip_options",
+    "object_id": "ipv4_header",
+    "subject_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.34192851185798645
+  },
+  {
+    "subject": "ARP",
+    "predicate": "relies_on",
+    "object": "broadcast request",
+    "subject_id": "arp",
+    "object_id": "broadcast_request",
+    "subject_description": "Address Resolution Protocol used in IPv4 to find a MAC address from an IP address, by sending broadcast requests.",
+    "object_description": "Requests sent to all hosts of the local network, used by ARP.",
+    "description": "",
+    "perspective": "Neighbor Discovery and Address Resolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.3381838798522949
+  },
+  {
+    "subject": "ARP",
+    "predicate": "relies_on_sending",
+    "object": "broadcast request",
+    "subject_id": "arp",
+    "object_id": "broadcast_request",
+    "subject_description": "Address Resolution Protocol used in IPv4 to find a MAC address from an IP address, by sending broadcast requests.",
+    "object_description": "Requests sent to all hosts of the local network, used by ARP.",
+    "description": "",
+    "perspective": "Neighbor Discovery and Address Resolution",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.3380723297595978
+  },
+  {
+    "subject": "IP options",
+    "predicate": "added_to",
+    "object": "IPv4 header",
+    "subject_id": "ip_options",
+    "object_id": "ipv4_header",
+    "subject_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.3346284329891205
+  },
+  {
+    "subject": "IPv6 header",
+    "predicate": "has_fixed_length",
+    "object": "40 bytes",
+    "subject_id": "ipv6_header",
+    "object_id": "40_bytes",
+    "subject_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "object_description": "The fixed length of the IPv6 header.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.33433395624160767
+  },
+  {
+    "subject": "HWMP",
+    "predicate": "works_in",
+    "object": "Layer 2",
+    "subject_id": "hwmp",
+    "object_id": "layer_2",
+    "subject_description": "Hybrid Wireless Mesh Protocol, a Layer 2 routing protocol for wireless mesh networks that deals with MAC addresses.",
+    "object_description": "The layer in which the HWMP routing protocol works.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.3304811716079712
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_field",
+    "object": "ttl",
+    "subject_id": "ipv4_header",
+    "object_id": "ttl",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "Field of the IPv4 header decremented by 1 in each forwarding device; when it reaches 0 the packet is discarded.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.32987481355667114
+  },
+  {
+    "subject": "HWMP",
+    "predicate": "works_at",
+    "object": "Layer 2",
+    "subject_id": "hwmp",
+    "object_id": "layer_2",
+    "subject_description": "Hybrid Wireless Mesh Protocol, a Layer 2 routing protocol for wireless mesh networks that deals with MAC addresses.",
+    "object_description": "The layer in which the HWMP routing protocol works.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.32915595173835754
+  },
+  {
+    "subject": "HWMP",
+    "predicate": "deals_with",
+    "object": "MAC address",
+    "subject_id": "hwmp",
+    "object_id": "mac_address",
+    "subject_description": "Hybrid Wireless Mesh Protocol, a Layer 2 routing protocol for wireless mesh networks that deals with MAC addresses.",
+    "object_description": "A 48-bit address assigned to each Ethernet network interface, provided by the manufacturer, which can be changed by userspace commands.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.3241135776042938
+  },
+  {
+    "subject": "packet",
+    "predicate": "passed_to",
+    "object": "L3",
+    "subject_id": "packet",
+    "object_id": "l3",
+    "subject_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "object_description": "The network layer that receives packets destined to the local host and passes them to L4.",
+    "description": "",
+    "perspective": "ICMP Architecture and Functions",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.3193724453449249
+  },
+  {
+    "subject": "ICMPv4 message",
+    "predicate": "has_type",
+    "object": "Time Exceeded",
+    "subject_id": "icmpv4_message",
+    "object_id": "time_exceeded",
+    "subject_description": "A message sent back with type \"Time Exceeded\" and code \"TTL Count Exceeded\" when a packet's ttl reaches 0.",
+    "object_description": "An ICMPv4 message sent back when the ttl of a forwarded packet reaches 0.",
+    "description": "",
+    "perspective": "ICMP Architecture and Functions",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.30972322821617126
+  },
+  {
+    "subject": "packet",
+    "predicate": "delivered_to",
+    "object": "transport layer",
+    "subject_id": "packet",
+    "object_id": "transport_layer",
+    "subject_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "object_description": "Also known as L4 or Layer 4, it receives packets for local delivery to be handled by listening sockets.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.30676329135894775
+  },
+  {
+    "subject": "IPsec",
+    "predicate": "is_optional_in",
+    "object": "IPv4",
+    "subject_id": "ipsec",
+    "object_id": "ipv4",
+    "subject_description": "Network layer security solution using the ESP and AH protocols, with transport mode and tunnel mode; it can influence packet traversal.",
+    "object_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.29930049180984497
+  },
+  {
+    "subject": "ICMPv4 message",
+    "predicate": "has_code",
+    "object": "TTL Count Exceeded",
+    "subject_id": "icmpv4_message",
+    "object_id": "ttl_count_exceeded",
+    "subject_description": "A message sent back with type \"Time Exceeded\" and code \"TTL Count Exceeded\" when a packet's ttl reaches 0.",
+    "object_description": "The code included with an ICMPv4 \"Time Exceeded\" message sent when ttl reaches 0.",
+    "description": "",
+    "perspective": "ICMP Architecture and Functions",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.2929881513118744
+  },
+  {
+    "subject": "ttl",
+    "predicate": "is_field_in",
+    "object": "IPv4 header",
+    "subject_id": "ttl",
+    "object_id": "ipv4_header",
+    "subject_description": "Field of the IPv4 header decremented by 1 in each forwarding device; when it reaches 0 the packet is discarded.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.28809818625450134
+  },
+  {
+    "subject": "ttl",
+    "predicate": "is_member_of",
+    "object": "IPv4 header",
+    "subject_id": "ttl",
+    "object_id": "ipv4_header",
+    "subject_description": "Field of the IPv4 header decremented by 1 in each forwarding device; when it reaches 0 the packet is discarded.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.2752178907394409
+  },
+  {
+    "subject": "IPsec",
+    "predicate": "is_mandatory_according_to",
+    "object": "IPv6 specification",
+    "subject_id": "ipsec",
+    "object_id": "ipv6_specification",
+    "subject_description": "Network layer security solution using the ESP and AH protocols, with transport mode and tunnel mode; it can influence packet traversal.",
+    "object_description": "The specification according to which IPsec is mandatory.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.25523850321769714
+  },
+  {
+    "subject": "IPsec",
+    "predicate": "influences",
+    "object": "packet",
+    "subject_id": "ipsec",
+    "object_id": "packet",
+    "subject_description": "Network layer security solution using the ESP and AH protocols, with transport mode and tunnel mode; it can influence packet traversal.",
+    "object_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.22788915038108826
+  },
+  {
+    "subject": "DCCP",
+    "predicate": "is_member_of",
+    "object": "transport layer",
+    "subject_id": "dccp",
+    "object_id": "transport_layer",
+    "subject_description": "A newer transport protocol that adopted features from TCP and UDP and has not been tested so far in larger-scale Internet setups.",
+    "object_description": "Also known as L4 or Layer 4, it receives packets for local delivery to be handled by listening sockets.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.2276870310306549
+  },
+  {
+    "subject": "DCCP",
+    "predicate": "is_protocol_of",
+    "object": "Layer 4",
+    "subject_id": "dccp",
+    "object_id": "layer_4",
+    "subject_description": "A newer transport protocol that adopted features from TCP and UDP and has not been tested so far in larger-scale Internet setups.",
+    "object_description": "Transport layer protocol such as UDP, TCP, SCTP or DCCP.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.22682732343673706
+  },
+  {
+    "subject": "DCCP",
+    "predicate": "is_a",
+    "object": "Layer 4",
+    "subject_id": "dccp",
+    "object_id": "layer_4",
+    "subject_description": "A newer transport protocol that adopted features from TCP and UDP and has not been tested so far in larger-scale Internet setups.",
+    "object_description": "Transport layer protocol such as UDP, TCP, SCTP or DCCP.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.22158247232437134
+  },
+  {
+    "subject": "Ethernet header",
+    "predicate": "contains",
+    "object": "MAC address",
+    "subject_id": "ethernet_header",
+    "object_id": "mac_address",
+    "subject_description": "Layer 2 header at the start of each Ethernet packet, 14 bytes long, holding the Ethernet type and the source and destination MAC addresses.",
+    "object_description": "A 48-bit address assigned to each Ethernet network interface, provided by the manufacturer, which can be changed by userspace commands.",
+    "description": "",
+    "perspective": "Protocol Design and Implementation",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.2074354588985443
   }
 ]

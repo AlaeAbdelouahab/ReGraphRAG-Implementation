@@ -1,22 +1,29 @@
 {
-  "SKB Buffer and Header Manipulation": {
-    "noeuds": 28,
+  "Protocol identification": {
+    "noeuds": 31,
     "aretes": 30,
     "aretes_originales": 30,
     "ponts_semantiques": 0,
     "composantes": 1
   },
-  "Protocol Detection and Ethertype Resolution": {
-    "noeuds": 27,
-    "aretes": 26,
-    "aretes_originales": 26,
+  "SKB structure modification": {
+    "noeuds": 49,
+    "aretes": 51,
+    "aretes_originales": 51,
     "ponts_semantiques": 0,
     "composantes": 1
   },
-  "Packet Addressing and Classification": {
-    "noeuds": 26,
-    "aretes": 27,
-    "aretes_originales": 27,
+  "Packet classification and metadata": {
+    "noeuds": 58,
+    "aretes": 59,
+    "aretes_originales": 57,
+    "ponts_semantiques": 2,
+    "composantes": 1
+  },
+  "Layer 3 handoff": {
+    "noeuds": 43,
+    "aretes": 46,
+    "aretes_originales": 46,
     "ponts_semantiques": 0,
     "composantes": 1
   }

@@ -1,22 +1,29 @@
 {
-  "Packet Entry Points and Initial Handlers": {
-    "noeuds": 39,
-    "aretes": 41,
-    "aretes_originales": 40,
+  "Entry points and netfilter hooks": {
+    "noeuds": 41,
+    "aretes": 42,
+    "aretes_originales": 41,
     "ponts_semantiques": 1,
     "composantes": 1
   },
-  "Layer 3 Header Processing and Validation": {
-    "noeuds": 26,
-    "aretes": 26,
-    "aretes_originales": 25,
+  "Packet validation and checksums": {
+    "noeuds": 36,
+    "aretes": 36,
+    "aretes_originales": 35,
     "ponts_semantiques": 1,
     "composantes": 1
   },
-  "Routing Lookup Mechanism": {
-    "noeuds": 32,
-    "aretes": 33,
-    "aretes_originales": 32,
+  "Addressing and extension headers": {
+    "noeuds": 51,
+    "aretes": 51,
+    "aretes_originales": 50,
+    "ponts_semantiques": 1,
+    "composantes": 1
+  },
+  "Routing decision integration": {
+    "noeuds": 36,
+    "aretes": 36,
+    "aretes_originales": 35,
     "ponts_semantiques": 1,
     "composantes": 1
   }

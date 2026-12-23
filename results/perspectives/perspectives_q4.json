@@ -1,10 +1,22 @@
 {
-  "Header Size and Structure": [
-    "What is the total length of the IPv4 header and how is it calculated?",
-    "What is the fixed size of the IPv6 header compared to IPv4?"
+  "IPv4 header size and structure": [
+    "What is the standard fixed length of an IPv4 header?",
+    "How do IPv4 header length fields function?",
+    "What is the maximum size an IPv4 header can reach with options?"
   ],
-  "Extension Mechanisms": [
-    "How does IPv4 handle options for header extension?",
-    "How do IPv6 extension headers work in packet routing?"
+  "IPv6 header size and structure": [
+    "What is the fixed length of a base IPv6 header?",
+    "Why is the IPv6 header size kept constant compared to IPv4?",
+    "Which fields from the IPv4 header were removed in IPv6 to reduce size?"
+  ],
+  "IPv4 extension and options mechanism": [
+    "How are options handled within an IPv4 header?",
+    "What are the performance impacts of IPv4 header options?",
+    "How is variable-length data processed in IPv4 packets?"
+  ],
+  "IPv6 extension header mechanism": [
+    "How do IPv6 extension headers work in a daisy-chain fashion?",
+    "What is the role of the Next Header field in IPv6 extension handling?",
+    "How do IPv6 extension headers improve routing efficiency over IPv4 options?"
   ]
 }

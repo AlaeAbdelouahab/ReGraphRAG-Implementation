@@ -1,0 +1,2546 @@
+[
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_size",
+    "object": "20 to 60 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "20_to_60_bytes",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "Size range of an IPv4 header: 20 bytes minimum, up to 60 bytes when IP options are added.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IP options",
+    "predicate": "expand",
+    "object": "IPv4 header",
+    "subject_id": "ip_options",
+    "object_id": "ipv4_header",
+    "subject_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IP options",
+    "predicate": "added_to",
+    "object": "IPv4 header",
+    "subject_id": "ip_options",
+    "object_id": "ipv4_header",
+    "subject_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IP options",
+    "predicate": "expands",
+    "object": "IPv4 header",
+    "subject_id": "ip_options",
+    "object_id": "ipv4_header",
+    "subject_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_minimum_size",
+    "object": "20 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "20_bytes",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "The minimum length of an IPv4 header.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_minimum_length",
+    "object": "20 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "20_bytes",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "The minimum length of an IPv4 header.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_maximum_size",
+    "object": "60 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "60_bytes",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "The maximum size of an IPv4 header when IP options are added.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_maximum_length",
+    "object": "60 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "60_bytes",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "The maximum size of an IPv4 header when IP options are added.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_field",
+    "object": "ttl",
+    "subject_id": "ipv4_header",
+    "object_id": "ttl",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "Field of the IPv4 header decremented by 1 in each forwarding device; when it reaches 0 the packet is discarded.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ttl",
+    "predicate": "is_field_in",
+    "object": "IPv4 header",
+    "subject_id": "ttl",
+    "object_id": "ipv4_header",
+    "subject_description": "Field of the IPv4 header decremented by 1 in each forwarding device; when it reaches 0 the packet is discarded.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ttl",
+    "predicate": "is_member_of",
+    "object": "IPv4 header",
+    "subject_id": "ttl",
+    "object_id": "ipv4_header",
+    "subject_description": "Field of the IPv4 header decremented by 1 in each forwarding device; when it reaches 0 the packet is discarded.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "UDPv4 packet",
+    "predicate": "includes",
+    "object": "IPv4 header",
+    "subject_id": "udpv4_packet",
+    "object_id": "ipv4_header",
+    "subject_description": "An example of an IPv4 packet consisting of an Ethernet header, an IPv4 header, a UDPv4 header, and payload.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 header",
+    "predicate": "has_fixed_length",
+    "object": "40 bytes",
+    "subject_id": "ipv6_header",
+    "object_id": "40_bytes",
+    "subject_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "object_description": "The fixed length of the IPv6 header.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "uses",
+    "object": "extension headers",
+    "subject_id": "ipv6",
+    "object_id": "extension_headers",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A mechanism in IPv6 that is much more efficient than IPv4 IP options in terms of performance.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "extension headers",
+    "subject_id": "ipv6",
+    "object_id": "extension_headers",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A mechanism in IPv6 that is much more efficient than IPv4 IP options in terms of performance.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d3",
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has",
+    "object": "IPv6 header",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_header",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "IPv6 header",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_header",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 header",
+    "predicate": "belongs_to",
+    "object": "IPv6",
+    "subject_id": "ipv6_header",
+    "object_id": "ipv6",
+    "subject_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "object_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has_header",
+    "object": "IPv6 header",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_header",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "solves_shortage_of",
+    "object": "IPv4 address",
+    "subject_id": "ipv6",
+    "object_id": "ipv4_address",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "The network address used in IPv4, having a length of only 32 bit.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has",
+    "object": "IPv6 address",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_address",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A type of address discussed as a topic in IPv6 implementation.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "IPv6 address",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_address",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A type of address discussed as a topic in IPv6 implementation.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has_address",
+    "object": "IPv6 address",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_address",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A type of address discussed as a topic in IPv6 implementation.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 address",
+    "predicate": "has_size",
+    "object": "32 bit",
+    "subject_id": "ipv4_address",
+    "object_id": "32_bit",
+    "subject_description": "The network address used in IPv4, having a length of only 32 bit.",
+    "object_description": "Length of an IPv4 address, which limits the IPv4 address space.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 address",
+    "predicate": "has_length",
+    "object": "32 bit",
+    "subject_id": "ipv4_address",
+    "object_id": "32_bit",
+    "subject_description": "The network address used in IPv4, having a length of only 32 bit.",
+    "object_description": "Length of an IPv4 address, which limits the IPv4 address space.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 header",
+    "predicate": "has_size",
+    "object": "40 bytes (fixed)",
+    "subject_id": "ipv6_header",
+    "object_id": "40_bytes_fixed",
+    "subject_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "object_description": "Fixed size of the IPv6 header, which cannot be expanded.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "extension headers",
+    "predicate": "replace",
+    "object": "IP options",
+    "subject_id": "extension_headers",
+    "object_id": "ip_options",
+    "subject_description": "A mechanism in IPv6 that is much more efficient than IPv4 IP options in terms of performance.",
+    "object_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "UDPv4 header",
+    "predicate": "has_size",
+    "object": "8 bytes",
+    "subject_id": "udpv4_header",
+    "object_id": "8_bytes",
+    "subject_description": "Layer 4 header of a UDP packet over IPv4, 8 bytes.",
+    "object_description": "Size of a UDPv4 header (Layer 4).",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "UDPv4 packet",
+    "predicate": "includes",
+    "object": "UDPv4 header",
+    "subject_id": "udpv4_packet",
+    "object_id": "udpv4_header",
+    "subject_description": "An example of an IPv4 packet consisting of an Ethernet header, an IPv4 header, a UDPv4 header, and payload.",
+    "object_description": "Layer 4 header of a UDP packet over IPv4, 8 bytes.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 address",
+    "predicate": "has_size",
+    "object": "128 bit",
+    "subject_id": "ipv6_address",
+    "object_id": "128_bit",
+    "subject_description": "A type of address discussed as a topic in IPv6 implementation.",
+    "object_description": "Length of an IPv6 address, which gives IPv6 a huge address space compared to IPv4.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 address",
+    "predicate": "has_length",
+    "object": "128 bit",
+    "subject_id": "ipv6_address",
+    "object_id": "128_bit",
+    "subject_description": "A type of address discussed as a topic in IPv6 implementation.",
+    "object_description": "Length of an IPv6 address, which gives IPv6 a huge address space compared to IPv4.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "UDPv4 packet",
+    "predicate": "includes",
+    "object": "Ethernet header",
+    "subject_id": "udpv4_packet",
+    "object_id": "ethernet_header",
+    "subject_description": "An example of an IPv4 packet consisting of an Ethernet header, an IPv4 header, a UDPv4 header, and payload.",
+    "object_description": "Layer 2 header at the start of each Ethernet packet, 14 bytes long, holding the Ethernet type and the source and destination MAC addresses.",
+    "description": "",
+    "perspective": "IPv4 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_size",
+    "object": "20 to 60 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "20_to_60_bytes",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "Size range of an IPv4 header: 20 bytes minimum, up to 60 bytes when IP options are added.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IP options",
+    "predicate": "expand",
+    "object": "IPv4 header",
+    "subject_id": "ip_options",
+    "object_id": "ipv4_header",
+    "subject_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IP options",
+    "predicate": "added_to",
+    "object": "IPv4 header",
+    "subject_id": "ip_options",
+    "object_id": "ipv4_header",
+    "subject_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IP options",
+    "predicate": "expands",
+    "object": "IPv4 header",
+    "subject_id": "ip_options",
+    "object_id": "ipv4_header",
+    "subject_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_minimum_size",
+    "object": "20 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "20_bytes",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "The minimum length of an IPv4 header.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_minimum_length",
+    "object": "20 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "20_bytes",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "The minimum length of an IPv4 header.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_maximum_size",
+    "object": "60 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "60_bytes",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "The maximum size of an IPv4 header when IP options are added.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_maximum_length",
+    "object": "60 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "60_bytes",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "The maximum size of an IPv4 header when IP options are added.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "UDPv4 packet",
+    "predicate": "includes",
+    "object": "IPv4 header",
+    "subject_id": "udpv4_packet",
+    "object_id": "ipv4_header",
+    "subject_description": "An example of an IPv4 packet consisting of an Ethernet header, an IPv4 header, a UDPv4 header, and payload.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "belongs_to",
+    "object": "packet",
+    "subject_id": "ipv4_header",
+    "object_id": "packet",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "adds",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_structure",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "belongs_to",
+    "object": "IPv4",
+    "subject_id": "ipv4_header",
+    "object_id": "ipv4",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_header",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 header",
+    "predicate": "has_fixed_length",
+    "object": "40 bytes",
+    "subject_id": "ipv6_header",
+    "object_id": "40_bytes",
+    "subject_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "object_description": "The fixed length of the IPv6 header.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "uses",
+    "object": "extension headers",
+    "subject_id": "ipv6",
+    "object_id": "extension_headers",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A mechanism in IPv6 that is much more efficient than IPv4 IP options in terms of performance.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "extension headers",
+    "subject_id": "ipv6",
+    "object_id": "extension_headers",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A mechanism in IPv6 that is much more efficient than IPv4 IP options in terms of performance.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d3",
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has",
+    "object": "IPv6 header",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_header",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "IPv6 header",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_header",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 header",
+    "predicate": "belongs_to",
+    "object": "IPv6",
+    "subject_id": "ipv6_header",
+    "object_id": "ipv6",
+    "subject_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "object_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has_header",
+    "object": "IPv6 header",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_header",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has",
+    "object": "IPv6 address",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_address",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A type of address discussed as a topic in IPv6 implementation.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "IPv6 address",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_address",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A type of address discussed as a topic in IPv6 implementation.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has_address",
+    "object": "IPv6 address",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_address",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A type of address discussed as a topic in IPv6 implementation.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "solves_shortage_of",
+    "object": "IPv4 address",
+    "subject_id": "ipv6",
+    "object_id": "ipv4_address",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "The network address used in IPv4, having a length of only 32 bit.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "0x86DD",
+    "predicate": "indicates",
+    "object": "IPv6",
+    "subject_id": "0x86dd",
+    "object_id": "ipv6",
+    "subject_description": "An Ethernet type value used for IPv6.",
+    "object_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 header",
+    "predicate": "has_size",
+    "object": "40 bytes (fixed)",
+    "subject_id": "ipv6_header",
+    "object_id": "40_bytes_fixed",
+    "subject_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "object_description": "Fixed size of the IPv6 header, which cannot be expanded.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "extension headers",
+    "predicate": "replace",
+    "object": "IP options",
+    "subject_id": "extension_headers",
+    "object_id": "ip_options",
+    "subject_description": "A mechanism in IPv6 that is much more efficient than IPv4 IP options in terms of performance.",
+    "object_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ipv6_rcv",
+    "predicate": "handles",
+    "object": "IPv6 packet",
+    "subject_id": "ipv6_rcv",
+    "object_id": "ipv6_packet",
+    "subject_description": "A method that handles an IPv6 packet.",
+    "object_description": "Packet of the IPv6 protocol, handled by the ipv6_rcv method when received.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 packet",
+    "predicate": "handled_by",
+    "object": "ipv6_rcv",
+    "subject_id": "ipv6_packet",
+    "object_id": "ipv6_rcv",
+    "subject_description": "Packet of the IPv6 protocol, handled by the ipv6_rcv method when received.",
+    "object_description": "A method that handles an IPv6 packet.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "UDPv4 header",
+    "predicate": "has_size",
+    "object": "8 bytes",
+    "subject_id": "udpv4_header",
+    "object_id": "8_bytes",
+    "subject_description": "Layer 4 header of a UDP packet over IPv4, 8 bytes.",
+    "object_description": "Size of a UDPv4 header (Layer 4).",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "UDPv4 packet",
+    "predicate": "includes",
+    "object": "UDPv4 header",
+    "subject_id": "udpv4_packet",
+    "object_id": "udpv4_header",
+    "subject_description": "An example of an IPv4 packet consisting of an Ethernet header, an IPv4 header, a UDPv4 header, and payload.",
+    "object_description": "Layer 4 header of a UDP packet over IPv4, 8 bytes.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 address",
+    "predicate": "has_size",
+    "object": "128 bit",
+    "subject_id": "ipv6_address",
+    "object_id": "128_bit",
+    "subject_description": "A type of address discussed as a topic in IPv6 implementation.",
+    "object_description": "Length of an IPv6 address, which gives IPv6 a huge address space compared to IPv4.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 address",
+    "predicate": "has_length",
+    "object": "128 bit",
+    "subject_id": "ipv6_address",
+    "object_id": "128_bit",
+    "subject_description": "A type of address discussed as a topic in IPv6 implementation.",
+    "object_description": "Length of an IPv6 address, which gives IPv6 a huge address space compared to IPv4.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 address",
+    "predicate": "has_size",
+    "object": "32 bit",
+    "subject_id": "ipv4_address",
+    "object_id": "32_bit",
+    "subject_description": "The network address used in IPv4, having a length of only 32 bit.",
+    "object_description": "Length of an IPv4 address, which limits the IPv4 address space.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 address",
+    "predicate": "has_length",
+    "object": "32 bit",
+    "subject_id": "ipv4_address",
+    "object_id": "32_bit",
+    "subject_description": "The network address used in IPv4, having a length of only 32 bit.",
+    "object_description": "Length of an IPv4 address, which limits the IPv4 address space.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPsec",
+    "predicate": "is_mandatory_according_to",
+    "object": "IPv6 specification",
+    "subject_id": "ipsec",
+    "object_id": "ipv6_specification",
+    "subject_description": "Network layer security solution using the ESP and AH protocols, with transport mode and tunnel mode; it can influence packet traversal.",
+    "object_description": "The specification according to which IPsec is mandatory.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "Ethernet type",
+    "predicate": "has_value",
+    "object": "0x86DD",
+    "subject_id": "ethernet_type",
+    "object_id": "0x86dd",
+    "subject_description": "A 2-byte field in the Ethernet header whose value can be 0x0800 for IPv4 or 0x86DD for IPv6.",
+    "object_description": "An Ethernet type value used for IPv6.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 packet",
+    "predicate": "is_type_of",
+    "object": "packet",
+    "subject_id": "ipv6_packet",
+    "object_id": "packet",
+    "subject_description": "Packet of the IPv6 protocol, handled by the ipv6_rcv method when received.",
+    "object_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPsec",
+    "predicate": "is_optional_in",
+    "object": "IPv4",
+    "subject_id": "ipsec",
+    "object_id": "ipv4",
+    "subject_description": "Network layer security solution using the ESP and AH protocols, with transport mode and tunnel mode; it can influence packet traversal.",
+    "object_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "description": "",
+    "perspective": "IPv6 header size and structure",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_size",
+    "object": "20 to 60 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "20_to_60_bytes",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "Size range of an IPv4 header: 20 bytes minimum, up to 60 bytes when IP options are added.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IP options",
+    "predicate": "expand",
+    "object": "IPv4 header",
+    "subject_id": "ip_options",
+    "object_id": "ipv4_header",
+    "subject_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IP options",
+    "predicate": "added_to",
+    "object": "IPv4 header",
+    "subject_id": "ip_options",
+    "object_id": "ipv4_header",
+    "subject_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IP options",
+    "predicate": "expands",
+    "object": "IPv4 header",
+    "subject_id": "ip_options",
+    "object_id": "ipv4_header",
+    "subject_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "adds",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_structure",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "belongs_to",
+    "object": "IPv4",
+    "subject_id": "ipv4_header",
+    "object_id": "ipv4",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_header",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_minimum_size",
+    "object": "20 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "20_bytes",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "The minimum length of an IPv4 header.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_minimum_length",
+    "object": "20 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "20_bytes",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "The minimum length of an IPv4 header.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_maximum_size",
+    "object": "60 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "60_bytes",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "The maximum size of an IPv4 header when IP options are added.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_maximum_length",
+    "object": "60 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "60_bytes",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "The maximum size of an IPv4 header when IP options are added.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "UDPv4 packet",
+    "predicate": "includes",
+    "object": "IPv4 header",
+    "subject_id": "udpv4_packet",
+    "object_id": "ipv4_header",
+    "subject_description": "An example of an IPv4 packet consisting of an Ethernet header, an IPv4 header, a UDPv4 header, and payload.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "belongs_to",
+    "object": "packet",
+    "subject_id": "ipv4_header",
+    "object_id": "packet",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "is_a",
+    "object": "L3 header",
+    "subject_id": "ipv4_header",
+    "object_id": "l3_header",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "The network header fetched from an SKB by calling the skb_network_header() method.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 header",
+    "predicate": "has_fixed_length",
+    "object": "40 bytes",
+    "subject_id": "ipv6_header",
+    "object_id": "40_bytes",
+    "subject_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "object_description": "The fixed length of the IPv6 header.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "uses",
+    "object": "extension headers",
+    "subject_id": "ipv6",
+    "object_id": "extension_headers",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A mechanism in IPv6 that is much more efficient than IPv4 IP options in terms of performance.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "extension headers",
+    "subject_id": "ipv6",
+    "object_id": "extension_headers",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A mechanism in IPv6 that is much more efficient than IPv4 IP options in terms of performance.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d3",
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has",
+    "object": "IPv6 header",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_header",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "IPv6 header",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_header",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 header",
+    "predicate": "belongs_to",
+    "object": "IPv6",
+    "subject_id": "ipv6_header",
+    "object_id": "ipv6",
+    "subject_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "object_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has_header",
+    "object": "IPv6 header",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_header",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "is_used_in",
+    "object": "IPv6",
+    "subject_id": "ndisc",
+    "object_id": "ipv6",
+    "subject_description": "A protocol that handles Neighbor Discovery in IPv6 by relying on sending ICMPv6 requests.",
+    "object_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "operates_in",
+    "object": "IPv6",
+    "subject_id": "ndisc",
+    "object_id": "ipv6",
+    "subject_description": "A protocol that handles Neighbor Discovery in IPv6 by relying on sending ICMPv6 requests.",
+    "object_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 header",
+    "predicate": "has_size",
+    "object": "40 bytes (fixed)",
+    "subject_id": "ipv6_header",
+    "object_id": "40_bytes_fixed",
+    "subject_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "object_description": "Fixed size of the IPv6 header, which cannot be expanded.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "extension headers",
+    "predicate": "replace",
+    "object": "IP options",
+    "subject_id": "extension_headers",
+    "object_id": "ip_options",
+    "subject_description": "A mechanism in IPv6 that is much more efficient than IPv4 IP options in terms of performance.",
+    "object_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_feature",
+    "object": "IP options",
+    "subject_id": "ipv4",
+    "object_id": "ip_options",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "includes",
+    "object": "IP options",
+    "subject_id": "ipv4",
+    "object_id": "ip_options",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_task",
+    "object": "forwarding packets",
+    "subject_id": "ipv4",
+    "object_id": "forwarding_packets",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "One of the important tasks performed by IPv4.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_path",
+    "object": "Tx",
+    "subject_id": "ipv4",
+    "object_id": "tx",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "A processing path within the IPv4 protocol.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 packet",
+    "predicate": "is_type_of",
+    "object": "packet",
+    "subject_id": "ipv4_packet",
+    "object_id": "packet",
+    "subject_description": "Packet of the IPv4 protocol, handled by the ip_rcv method when received.",
+    "object_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "UDPv4 packet",
+    "predicate": "is_a",
+    "object": "IPv4 packet",
+    "subject_id": "udpv4_packet",
+    "object_id": "ipv4_packet",
+    "subject_description": "An example of an IPv4 packet consisting of an Ethernet header, an IPv4 header, a UDPv4 header, and payload.",
+    "object_description": "Packet of the IPv4 protocol, handled by the ip_rcv method when received.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 packet",
+    "predicate": "semantically_related_to",
+    "object": "IPv4 protocol handler",
+    "subject_id": "ipv4_packet",
+    "object_id": "ipv4_protocol_handler",
+    "subject_description": "Packet of the IPv4 protocol, handled by the ip_rcv method when received.",
+    "object_description": "The protocol handler for IPv4 that is registered with the dev_add_pack() method.",
+    "description": "Packet of the IPv4 protocol, handled by the ip_rcv method when received. The protocol handler for IPv4 that is registered with the dev_add_pack() method.",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "semantic_bridge",
+    "source_ids": [],
+    "score": null
+  },
+  {
+    "subject": "UDPv4 packet",
+    "predicate": "includes",
+    "object": "UDPv4 header",
+    "subject_id": "udpv4_packet",
+    "object_id": "udpv4_header",
+    "subject_description": "An example of an IPv4 packet consisting of an Ethernet header, an IPv4 header, a UDPv4 header, and payload.",
+    "object_description": "Layer 4 header of a UDP packet over IPv4, 8 bytes.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "UDPv4 header",
+    "predicate": "has_size",
+    "object": "8 bytes",
+    "subject_id": "udpv4_header",
+    "object_id": "8_bytes",
+    "subject_description": "Layer 4 header of a UDP packet over IPv4, 8 bytes.",
+    "object_description": "Size of a UDPv4 header (Layer 4).",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "packet header",
+    "predicate": "includes",
+    "object": "L3 header",
+    "subject_id": "packet_header",
+    "object_id": "l3_header",
+    "subject_description": "A header in the SKB that can be added or removed during packet traversal in the network stack.",
+    "object_description": "The network header fetched from an SKB by calling the skb_network_header() method.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 routing cache",
+    "predicate": "removed_from",
+    "object": "IPv4 Routing Subsystem",
+    "subject_id": "ipv4_routing_cache",
+    "object_id": "ipv4_routing_subsystem",
+    "subject_description": "A routing cache associated with the IPv4 routing subsystem whose removal is discussed.",
+    "object_description": "A subsystem where lookups are performed, routing tables are organized, optimizations are used, and the IPv4 routing cache was removed.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "relies_on",
+    "object": "ICMPv6 request",
+    "subject_id": "ndisc",
+    "object_id": "icmpv6_request",
+    "subject_description": "A protocol that handles Neighbor Discovery in IPv6 by relying on sending ICMPv6 requests.",
+    "object_description": "Requests used by the NDISC protocol in IPv6, which are in fact multicast packets.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "relies_on_sending",
+    "object": "ICMPv6 request",
+    "subject_id": "ndisc",
+    "object_id": "icmpv6_request",
+    "subject_description": "A protocol that handles Neighbor Discovery in IPv6 by relying on sending ICMPv6 requests.",
+    "object_description": "Requests used by the NDISC protocol in IPv6, which are in fact multicast packets.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMPv6 request",
+    "predicate": "are",
+    "object": "multicast packet",
+    "subject_id": "icmpv6_request",
+    "object_id": "multicast_packet",
+    "subject_description": "Requests used by the NDISC protocol in IPv6, which are in fact multicast packets.",
+    "object_description": "A packet classification that encompasses ICMPv6 requests sent by the NDISC protocol.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMPv6 request",
+    "predicate": "is_a",
+    "object": "multicast packet",
+    "subject_id": "icmpv6_request",
+    "object_id": "multicast_packet",
+    "subject_description": "Requests used by the NDISC protocol in IPv6, which are in fact multicast packets.",
+    "object_description": "A packet classification that encompasses ICMPv6 requests sent by the NDISC protocol.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "multicast routing",
+    "predicate": "forwards",
+    "object": "multicast packet",
+    "subject_id": "multicast_routing",
+    "object_id": "multicast_packet",
+    "subject_description": "Case where the host acts as a multicast router and forwards multicast traffic, together with a userspace routing daemon.",
+    "object_description": "A packet classification that encompasses ICMPv6 requests sent by the NDISC protocol.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "multicast routing",
+    "predicate": "is_topic_of",
+    "object": "IPv4 Routing Subsystem",
+    "subject_id": "multicast_routing",
+    "object_id": "ipv4_routing_subsystem",
+    "subject_description": "Case where the host acts as a multicast router and forwards multicast traffic, together with a userspace routing daemon.",
+    "object_description": "A subsystem where lookups are performed, routing tables are organized, optimizations are used, and the IPv4 routing cache was removed.",
+    "description": "",
+    "perspective": "IPv4 extension and options mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IP options",
+    "predicate": "expand",
+    "object": "IPv4 header",
+    "subject_id": "ip_options",
+    "object_id": "ipv4_header",
+    "subject_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IP options",
+    "predicate": "added_to",
+    "object": "IPv4 header",
+    "subject_id": "ip_options",
+    "object_id": "ipv4_header",
+    "subject_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IP options",
+    "predicate": "expands",
+    "object": "IPv4 header",
+    "subject_id": "ip_options",
+    "object_id": "ipv4_header",
+    "subject_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "adds",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_structure",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "belongs_to",
+    "object": "IPv4",
+    "subject_id": "ipv4_header",
+    "object_id": "ipv4",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_header",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "belongs_to",
+    "object": "packet",
+    "subject_id": "ipv4_header",
+    "object_id": "packet",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 header",
+    "predicate": "has_fixed_length",
+    "object": "40 bytes",
+    "subject_id": "ipv6_header",
+    "object_id": "40_bytes",
+    "subject_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "object_description": "The fixed length of the IPv6 header.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "DAD",
+    "predicate": "is_mechanism_of",
+    "object": "IPv6",
+    "subject_id": "dad",
+    "object_id": "ipv6",
+    "subject_description": "Duplicate Address Detection, a mechanism of IPv6 that checks that an address is not already in use.",
+    "object_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "DAD",
+    "predicate": "is_used_in",
+    "object": "IPv6",
+    "subject_id": "dad",
+    "object_id": "ipv6",
+    "subject_description": "Duplicate Address Detection, a mechanism of IPv6 that checks that an address is not already in use.",
+    "object_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "uses",
+    "object": "extension headers",
+    "subject_id": "ipv6",
+    "object_id": "extension_headers",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A mechanism in IPv6 that is much more efficient than IPv4 IP options in terms of performance.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "extension headers",
+    "subject_id": "ipv6",
+    "object_id": "extension_headers",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A mechanism in IPv6 that is much more efficient than IPv4 IP options in terms of performance.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d3",
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has",
+    "object": "IPv6 address",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_address",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A type of address discussed as a topic in IPv6 implementation.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "IPv6 address",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_address",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A type of address discussed as a topic in IPv6 implementation.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has_address",
+    "object": "IPv6 address",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_address",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A type of address discussed as a topic in IPv6 implementation.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has",
+    "object": "IPv6 header",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_header",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "IPv6 header",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_header",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 header",
+    "predicate": "belongs_to",
+    "object": "IPv6",
+    "subject_id": "ipv6_header",
+    "object_id": "ipv6",
+    "subject_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "object_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has_header",
+    "object": "IPv6 header",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_header",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "autoconfiguration",
+    "subject_id": "ipv6",
+    "object_id": "autoconfiguration",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A mechanism discussed in the context of IPv6.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "forwarding",
+    "subject_id": "ipv6",
+    "object_id": "forwarding",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A process discussed as part of IPv6 implementation.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "is_used_in",
+    "object": "IPv6",
+    "subject_id": "ndisc",
+    "object_id": "ipv6",
+    "subject_description": "A protocol that handles Neighbor Discovery in IPv6 by relying on sending ICMPv6 requests.",
+    "object_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "operates_in",
+    "object": "IPv6",
+    "subject_id": "ndisc",
+    "object_id": "ipv6",
+    "subject_description": "A protocol that handles Neighbor Discovery in IPv6 by relying on sending ICMPv6 requests.",
+    "object_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 header",
+    "predicate": "has_size",
+    "object": "40 bytes (fixed)",
+    "subject_id": "ipv6_header",
+    "object_id": "40_bytes_fixed",
+    "subject_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "object_description": "Fixed size of the IPv6 header, which cannot be expanded.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "extension headers",
+    "predicate": "replace",
+    "object": "IP options",
+    "subject_id": "extension_headers",
+    "object_id": "ip_options",
+    "subject_description": "A mechanism in IPv6 that is much more efficient than IPv4 IP options in terms of performance.",
+    "object_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_feature",
+    "object": "IP options",
+    "subject_id": "ipv4",
+    "object_id": "ip_options",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "includes",
+    "object": "IP options",
+    "subject_id": "ipv4",
+    "object_id": "ip_options",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ipv6_rcv",
+    "predicate": "handles",
+    "object": "IPv6 packet",
+    "subject_id": "ipv6_rcv",
+    "object_id": "ipv6_packet",
+    "subject_description": "A method that handles an IPv6 packet.",
+    "object_description": "Packet of the IPv6 protocol, handled by the ipv6_rcv method when received.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 packet",
+    "predicate": "handled_by",
+    "object": "ipv6_rcv",
+    "subject_id": "ipv6_packet",
+    "object_id": "ipv6_rcv",
+    "subject_description": "Packet of the IPv6 protocol, handled by the ipv6_rcv method when received.",
+    "object_description": "A method that handles an IPv6 packet.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "dev_add_pack()",
+    "predicate": "registers",
+    "object": "IPv6 protocol handler",
+    "subject_id": "dev_add_pack",
+    "object_id": "ipv6_protocol_handler",
+    "subject_description": "A method used to register the IPv4 and IPv6 protocol handlers.",
+    "object_description": "The protocol handler for IPv6 that is registered with the dev_add_pack() method.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 protocol handler",
+    "predicate": "semantically_related_to",
+    "object": "IPv6 packet",
+    "subject_id": "ipv6_protocol_handler",
+    "object_id": "ipv6_packet",
+    "subject_description": "The protocol handler for IPv6 that is registered with the dev_add_pack() method.",
+    "object_description": "Packet of the IPv6 protocol, handled by the ipv6_rcv method when received.",
+    "description": "Packet of the IPv6 protocol, handled by the ipv6_rcv method when received. The protocol handler for IPv6 that is registered with the dev_add_pack() method.",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "semantic_bridge",
+    "source_ids": [],
+    "score": null
+  },
+  {
+    "subject": "dev_add_pack()",
+    "predicate": "registers",
+    "object": "IPv4 protocol handler",
+    "subject_id": "dev_add_pack",
+    "object_id": "ipv4_protocol_handler",
+    "subject_description": "A method used to register the IPv4 and IPv6 protocol handlers.",
+    "object_description": "The protocol handler for IPv4 that is registered with the dev_add_pack() method.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPsec",
+    "predicate": "is_mandatory_according_to",
+    "object": "IPv6 specification",
+    "subject_id": "ipsec",
+    "object_id": "ipv6_specification",
+    "subject_description": "Network layer security solution using the ESP and AH protocols, with transport mode and tunnel mode; it can influence packet traversal.",
+    "object_description": "The specification according to which IPsec is mandatory.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv6 packet",
+    "predicate": "is_type_of",
+    "object": "packet",
+    "subject_id": "ipv6_packet",
+    "object_id": "packet",
+    "subject_description": "Packet of the IPv6 protocol, handled by the ipv6_rcv method when received.",
+    "object_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_task",
+    "object": "forwarding packets",
+    "subject_id": "ipv4",
+    "object_id": "forwarding_packets",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "One of the important tasks performed by IPv4.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPsec",
+    "predicate": "is_optional_in",
+    "object": "IPv4",
+    "subject_id": "ipsec",
+    "object_id": "ipv4",
+    "subject_description": "Network layer security solution using the ESP and AH protocols, with transport mode and tunnel mode; it can influence packet traversal.",
+    "object_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  },
+  {
+    "subject": "IPv4 routing cache",
+    "predicate": "removed_from",
+    "object": "IPv4 Routing Subsystem",
+    "subject_id": "ipv4_routing_cache",
+    "object_id": "ipv4_routing_subsystem",
+    "subject_description": "A routing cache associated with the IPv4 routing subsystem whose removal is discussed.",
+    "object_description": "A subsystem where lookups are performed, routing tables are organized, optimizations are used, and the IPv4 routing cache was removed.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "multicast routing",
+    "predicate": "is_topic_of",
+    "object": "IPv4 Routing Subsystem",
+    "subject_id": "multicast_routing",
+    "object_id": "ipv4_routing_subsystem",
+    "subject_description": "Case where the host acts as a multicast router and forwards multicast traffic, together with a userspace routing daemon.",
+    "object_description": "A subsystem where lookups are performed, routing tables are organized, optimizations are used, and the IPv4 routing cache was removed.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "relies_on",
+    "object": "ICMPv6 request",
+    "subject_id": "ndisc",
+    "object_id": "icmpv6_request",
+    "subject_description": "A protocol that handles Neighbor Discovery in IPv6 by relying on sending ICMPv6 requests.",
+    "object_description": "Requests used by the NDISC protocol in IPv6, which are in fact multicast packets.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "relies_on_sending",
+    "object": "ICMPv6 request",
+    "subject_id": "ndisc",
+    "object_id": "icmpv6_request",
+    "subject_description": "A protocol that handles Neighbor Discovery in IPv6 by relying on sending ICMPv6 requests.",
+    "object_description": "Requests used by the NDISC protocol in IPv6, which are in fact multicast packets.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMPv6 request",
+    "predicate": "are",
+    "object": "multicast packet",
+    "subject_id": "icmpv6_request",
+    "object_id": "multicast_packet",
+    "subject_description": "Requests used by the NDISC protocol in IPv6, which are in fact multicast packets.",
+    "object_description": "A packet classification that encompasses ICMPv6 requests sent by the NDISC protocol.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "ICMPv6 request",
+    "predicate": "is_a",
+    "object": "multicast packet",
+    "subject_id": "icmpv6_request",
+    "object_id": "multicast_packet",
+    "subject_description": "Requests used by the NDISC protocol in IPv6, which are in fact multicast packets.",
+    "object_description": "A packet classification that encompasses ICMPv6 requests sent by the NDISC protocol.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": null
+  },
+  {
+    "subject": "multicast routing",
+    "predicate": "forwards",
+    "object": "multicast packet",
+    "subject_id": "multicast_routing",
+    "object_id": "multicast_packet",
+    "subject_description": "Case where the host acts as a multicast router and forwards multicast traffic, together with a userspace routing daemon.",
+    "object_description": "A packet classification that encompasses ICMPv6 requests sent by the NDISC protocol.",
+    "description": "",
+    "perspective": "IPv6 extension header mechanism",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": null
+  }
+]

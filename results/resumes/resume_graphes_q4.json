@@ -1,15 +1,29 @@
 {
-  "Header Size and Structure": {
-    "noeuds": 22,
-    "aretes": 21,
-    "aretes_originales": 21,
+  "IPv4 header size and structure": {
+    "noeuds": 19,
+    "aretes": 18,
+    "aretes_originales": 18,
     "ponts_semantiques": 0,
     "composantes": 1
   },
-  "Extension Mechanisms": {
+  "IPv6 header size and structure": {
     "noeuds": 25,
-    "aretes": 25,
+    "aretes": 24,
     "aretes_originales": 24,
+    "ponts_semantiques": 0,
+    "composantes": 1
+  },
+  "IPv4 extension and options mechanism": {
+    "noeuds": 27,
+    "aretes": 28,
+    "aretes_originales": 27,
+    "ponts_semantiques": 1,
+    "composantes": 1
+  },
+  "IPv6 extension header mechanism": {
+    "noeuds": 27,
+    "aretes": 27,
+    "aretes_originales": 26,
     "ponts_semantiques": 1,
     "composantes": 1
   }

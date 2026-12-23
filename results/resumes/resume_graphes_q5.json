@@ -1,22 +1,29 @@
 {
-  "ICMP functionality and comparison": {
-    "noeuds": 29,
+  "ICMP Architecture and Functions": {
+    "noeuds": 28,
+    "aretes": 27,
+    "aretes_originales": 26,
+    "ponts_semantiques": 1,
+    "composantes": 1
+  },
+  "Neighbor Discovery and Address Resolution": {
+    "noeuds": 28,
     "aretes": 28,
     "aretes_originales": 27,
     "ponts_semantiques": 1,
     "composantes": 1
   },
-  "Neighbor discovery mechanisms": {
-    "noeuds": 21,
-    "aretes": 21,
-    "aretes_originales": 20,
+  "Multicast and Broadcast Mechanics": {
+    "noeuds": 27,
+    "aretes": 28,
+    "aretes_originales": 27,
     "ponts_semantiques": 1,
     "composantes": 1
   },
-  "Multicast implementation and usage": {
-    "noeuds": 24,
-    "aretes": 24,
-    "aretes_originales": 23,
+  "Protocol Design and Implementation": {
+    "noeuds": 38,
+    "aretes": 41,
+    "aretes_originales": 40,
     "ponts_semantiques": 1,
     "composantes": 1
   }

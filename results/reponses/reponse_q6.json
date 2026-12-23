@@ -1,11 +1,7 @@
 {
+  "question_id": "q6",
   "question": "How does the Linux kernel handle a received IPv6 packet differently from an IPv4 packet, from ipv6_rcv or ip_rcv up to the routing decision?",
-  "answer": "An IPv4 packet is handled by ip_rcv [d7], whereas an IPv6 packet is handled by ipv6_rcv [d7]. For IPv4, ip_rcv proceeds to the NF_INET_PRE_ROUTING hook callback [d7], which can discard the IPv4 packet [d7], and then proceeds to ip_rcv_finish [d7] which performs the routing lookup [d7]. The facts do not cover the specific path from ipv6_rcv up to the routing decision for IPv6, nor do they detail IPv6 routing lookup mechanisms.",
-  "sources_used": [
-    "d7"
-  ],
-  "missing": [
-    "The specific path from ipv6_rcv up to the routing decision for IPv6 packets",
-    "IPv6 routing lookup mechanism"
-  ]
+  "mode": "complet",
+  "n_triplets": 128,
+  "answer": "Based on the provided Perspective-wise Knowledge Graph, the Linux kernel handles received IPv4 and IPv6 packets through distinct initial pathways leading up to the routing decision:\n\n* **Entry and Handling Methods:**\n  - **IPv4 Packets:** Handled by the `ip_rcv` method, which performs sanity checks and forwards the packets to an `NF_INET_PRE_ROUTING` hook callback (`Entry points and netfilter hooks`, `Across all`).\n  - **IPv6 Packets:** Handled by the `ipv6_rcv` method, and are associated with the IPv6 protocol handler registered via `dev_add_pack()` (`Across all`).\n\n* **Netfilter Hooks and Pre-Routing:**\n  - **IPv4:** The `ip_rcv` method passes the packet to the `NF_INET_PRE_ROUTING` netfilter hook point before any routing lookup is performed (`Entry points and netfilter hooks`). The `NF_INET_PRE_ROUTING` hook callback may discard the IPv4 packet (`Across all`). If not discarded, it proceeds to the `ip_rcv_finish` method (`Across all`).\n  - *Limitation:* The provided graph explicitly details the pre-routing hook and `ip_rcv_finish` progression for IPv4 packets, but does not detail the exact Netfilter hook or intermediate callback sequence for IPv6 packets between `ipv6_rcv` and the routing subsystem.\n\n* **Routing Lookup:**\n  - **IPv4:** If an IPv4 packet survives the hook callback, `ip_rcv_finish` executes and performs a routing lookup in the routing subsystem to build a `dst_entry`, determining if the packet should be forwarded and on which interface it should be sent (`Across all`, `Addressing and extension headers`)."
 }

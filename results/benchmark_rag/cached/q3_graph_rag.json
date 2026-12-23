@@ -1,32 +1,33 @@
 {
   "question": "Describe the path of a received IPv4 packet from the network device driver to the routing lookup.",
-  "context": "[d2] IPv4 has path Tx\n[d7] IPv4 is protocol of network layer\n[d6, d7] network layer is IPv4\n[d2] IPv4 has path Rx\n[d7] IPv4 has IPv4 address\n[d7] IPv4 has address IPv4 address\n[d2] IPv4 has task forwarding packets\n[d8] locally generated packets are passed to network layer",
-  "prompt": "Answer using ONLY the evidence below. Cite document IDs for every factual claim. Hypotheses are unverified and must not be presented as facts. Address every aspect of the question, explicitly compare when requested, and state missing information rather than guessing. Answer in the question language. Return JSON with answer (string), sources_used (list of document IDs), missing (list of strings).\nQuestion: Describe the path of a received IPv4 packet from the network device driver to the routing lookup.\nEvidence:\n[d2] IPv4 has path Tx\n[d7] IPv4 is protocol of network layer\n[d6, d7] network layer is IPv4\n[d2] IPv4 has path Rx\n[d7] IPv4 has IPv4 address\n[d7] IPv4 has address IPv4 address\n[d2] IPv4 has task forwarding packets\n[d8] locally generated packets are passed to network layer",
+  "context": "[d6, d7] network layer (Layer 3 of the stack, which is IPv4 or IPv6; received packets are passed to it by the device driver.). Relation : is. IPv4 (A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.).\n[d2] IPv4 (A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.). Relation : has path. Tx (A processing path within the IPv4 protocol.).\n[d7] IPv4 (A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.). Relation : is protocol of. network layer (Layer 3 of the stack, which is IPv4 or IPv6; received packets are passed to it by the device driver.).\n[d2] IPv4 (A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.). Relation : has path. Rx (A processing path within the IPv4 protocol.).\n[d7] IPv4 (A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.). Relation : has address. IPv4 address (The network address used in IPv4, having a length of only 32 bit.).\n[d7] IPv4 (A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.). Relation : has. IPv4 address (The network address used in IPv4, having a length of only 32 bit.).\n[d2] IPv4 (A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.). Relation : has task. forwarding packets (One of the important tasks performed by IPv4.).\n[d8] locally generated packets (Packets created by Layer 4 sockets on the local host and passed to the network layer, then to the device driver.). Relation : are passed to. network layer (Layer 3 of the stack, which is IPv4 or IPv6; received packets are passed to it by the device driver.).",
+  "prompt": "Answer using ONLY the evidence below. Cite document IDs for every factual claim. Hypotheses are unverified and must not be presented as facts. Address every aspect of the question, explicitly compare when requested, and state missing information rather than guessing. Answer in the question language. Return JSON with answer (string), sources_used (list of document IDs), missing (list of strings).\nQuestion: Describe the path of a received IPv4 packet from the network device driver to the routing lookup.\nEvidence:\n[d6, d7] network layer (Layer 3 of the stack, which is IPv4 or IPv6; received packets are passed to it by the device driver.). Relation : is. IPv4 (A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.).\n[d2] IPv4 (A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.). Relation : has path. Tx (A processing path within the IPv4 protocol.).\n[d7] IPv4 (A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.). Relation : is protocol of. network layer (Layer 3 of the stack, which is IPv4 or IPv6; received packets are passed to it by the device driver.).\n[d2] IPv4 (A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.). Relation : has path. Rx (A processing path within the IPv4 protocol.).\n[d7] IPv4 (A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.). Relation : has address. IPv4 address (The network address used in IPv4, having a length of only 32 bit.).\n[d7] IPv4 (A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.). Relation : has. IPv4 address (The network address used in IPv4, having a length of only 32 bit.).\n[d2] IPv4 (A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.). Relation : has task. forwarding packets (One of the important tasks performed by IPv4.).\n[d8] locally generated packets (Packets created by Layer 4 sockets on the local host and passed to the network layer, then to the device driver.). Relation : are passed to. network layer (Layer 3 of the stack, which is IPv4 or IPv6; received packets are passed to it by the device driver.).",
   "response": {
-    "answer": "The provided evidence states that IPv4 has an Rx path [d2], but it does not contain information detailing the specific path of a received IPv4 packet from the network device driver to the routing lookup.",
+    "answer": "Received packets are passed by the device driver to the network layer, which is Layer 3 of the stack (IPv4 or IPv6) [d6, d7].",
     "sources_used": [
-      "d2"
+      "d6",
+      "d7"
     ],
     "missing": [
-      "The specific path from the network device driver to the routing lookup for a received IPv4 packet."
+      "Specific steps between the network layer and the routing lookup"
     ]
   },
   "metrics": {
     "question": "q3",
     "variant": "graph_rag",
     "model": "gemini-3.5-flash-lite",
-    "context_chars": 272,
+    "context_chars": 2085,
     "perspective_s": 0.0,
-    "retrieval_s": 0.07414870000138762,
-    "generation_s": 3.1635935999984213,
-    "total_s": 3.237742299999809,
-    "similarity": 0.4563295245170593,
-    "keyword_recall": 0.14705882352941177,
-    "source_recall": 0.0,
-    "source_precision": 0.0,
+    "retrieval_s": 0.1653946000005817,
+    "generation_s": 2.192823799996404,
+    "total_s": 2.3582183999969857,
+    "similarity": 0.548416018486023,
+    "keyword_recall": 0.058823529411764705,
+    "source_recall": 0.6666666666666666,
+    "source_precision": 1.0,
     "unsupported_citations": "",
-    "sources_cited": "d2",
-    "missing": "The specific path from the network device driver to the routing lookup for a received IPv4 packet.",
+    "sources_cited": "d6 d7",
+    "missing": "Specific steps between the network layer and the routing lookup",
     "factual_0_2": "",
     "completeness_0_2": "",
     "faithfulness_0_2": ""

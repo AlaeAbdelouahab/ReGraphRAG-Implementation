@@ -1,14 +1,22 @@
 {
-  "ICMP functionality and comparison": [
-    "How does ICMPv4 differ from ICMPv6 in error reporting and message types?",
-    "What role do ICMPv6 router solicitation and advertisement messages play compared to IPv4?"
+  "ICMP Architecture and Functions": [
+    "How does ICMPv6 replace and expand upon ICMPv4 functions?",
+    "What new message types were introduced in ICMPv6 compared to ICMPv4?",
+    "How is error reporting handled differently between ICMPv4 and ICMPv6?"
   ],
-  "Neighbor discovery mechanisms": [
-    "How does IPv6 Neighbor Discovery Protocol replace ARP functionality in IPv4?",
-    "What are the security and operational differences between IPv4 ARP and IPv6 Neighbor Discovery?"
+  "Neighbor Discovery and Address Resolution": [
+    "How does IPv6 Neighbor Discovery replace IPv4 ARP?",
+    "What role do Router Solicitation and Router Advertisement messages play in IPv6?",
+    "How does IPv6 handle duplicate address detection compared to IPv4?"
   ],
-  "Multicast implementation and usage": [
-    "How is multicast utilized differently in IPv4 versus IPv6 networks?",
-    "What happened to broadcast traffic in IPv4 and how does IPv6 handle this using multicast?"
+  "Multicast and Broadcast Mechanics": [
+    "How does IPv6 eliminate broadcast in favor of multicast?",
+    "What are the differences between IPv4 multicast groups and IPv6 multicast scopes?",
+    "How do nodes join and leave multicast groups in IPv4 versus IPv6?"
+  ],
+  "Protocol Design and Implementation": [
+    "How do IPv4 and IPv6 header structures impact the processing of control messages?",
+    "What are the security implications of ICMPv6 compared to ICMPv4?",
+    "How do upper-layer protocols interact with ICMPv4 versus ICMPv6?"
   ]
 }

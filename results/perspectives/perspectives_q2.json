@@ -1,14 +1,22 @@
 {
-  "SKB Buffer and Header Manipulation": [
-    "How does eth_type_trans modify the data pointer and length of an sk_buff?",
-    "How does eth_type_trans handle pulling the Ethernet header from a packet before Layer 3?"
+  "Protocol identification": [
+    "How does eth_type_trans determine the network layer protocol of an Ethernet frame?",
+    "How are Ethernet II frames distinguished from 802.3 frames during protocol extraction?",
+    "What role does the Ethernet header type field play in eth_type_trans?"
   ],
-  "Protocol Detection and Ethertype Resolution": [
-    "How does eth_type_trans determine the Layer 3 protocol of an incoming Ethernet frame?",
-    "What value does eth_type_trans return to be assigned to skb->protocol?"
+  "SKB structure modification": [
+    "How does eth_type_trans adjust the data pointer of the socket buffer?",
+    "How is the network header offset updated inside the sk_buff structure?",
+    "How does the function assign the receiving network interface to the packet?"
   ],
-  "Packet Addressing and Classification": [
-    "How does eth_type_trans determine and set skb->pkt_type based on destination MAC address?",
-    "What packet types, such as PACKET_HOST or PACKET_OTHERHOST, does eth_type_trans assign to an sk_buff?"
+  "Packet classification and metadata": [
+    "How does eth_type_trans set the packet type field in the socket buffer?",
+    "How does the function handle incoming multicast and broadcast Ethernet addresses?",
+    "How are hardware offload flags or checksum statuses preserved during the transformation?"
+  ],
+  "Layer 3 handoff": [
+    "What function or subsystem receives the sk_buff after eth_type_trans completes?",
+    "How does Netfilter interact with the packet immediately following eth_type_trans?",
+    "How does the packet transition from the network device driver to the IP layer input function?"
   ]
 }

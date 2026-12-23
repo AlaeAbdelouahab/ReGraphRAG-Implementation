@@ -1,17 +1,22 @@
 {
-  "Network Device Driver and NAPI": [
-    "How does the network device driver receive an IPv4 packet from the network interface card?",
-    "What is the role of the NAPI subsystem in processing incoming packets in the Linux kernel?",
-    "How is a received raw packet converted into an sk_buff structure by the driver?"
+  "Driver level reception": [
+    "How does the network device driver receive a packet from the NIC?",
+    "What is the role of NAPI in polling and receiving packets?",
+    "How is the packet handed off from the driver to the OS network stack?"
   ],
-  "Netfilter and Layer 2 Processing": [
-    "What link layer processing occurs on an sk_buff before it reaches the network layer?",
-    "At what point do early Netfilter hooks or firewall rules inspect the incoming IPv4 packet?",
-    "How does the kernel handle packet checksum verification and interface queue handoff?"
+  "Initial stack processing": [
+    "How does the kernel handle the network interface queue for incoming packets?",
+    "What network layer registration functions handle the incoming packet?",
+    "How is the sk_buff structure initialized upon packet arrival?"
   ],
-  "IP Layer Input Processing": [
-    "What are the primary functions of the ip_rcv function in the Linux network stack?",
-    "How does the kernel handle IPv4 packet reassembly and header validation before routing?",
-    "What triggers the transition from generic IP input processing to the routing subsystem lookup?"
+  "IPv4 parsing and validation": [
+    "How does the kernel validate the IPv4 packet header checksum?",
+    "What length and version checks are performed on the IPv4 header?",
+    "How are IP options handled during initial packet parsing?"
+  ],
+  "Pre-routing and lookup preparation": [
+    "What netfilter hooks are traversed before the routing lookup?",
+    "How is the socket buffer prepared for the routing subsystem?",
+    "How does the IPv4 routing subsystem receive the packet for the destination lookup?"
   ]
 }

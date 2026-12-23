@@ -1,8 +1,7 @@
 {
+  "question_id": "q1",
   "question": "How does a netfilter hook callback influence the traversal of a received packet?",
-  "answer": "A netfilter hook can influence packet traversal [d5] by returning a verdict [d5]. Depending on the verdict, NF ACCEPT allows continued packet traversal [d5], while NF DROP causes packet discard [d5].",
-  "sources_used": [
-    "d5"
-  ],
-  "missing": []
+  "mode": "complet",
+  "n_triplets": 98,
+  "answer": "Based on the provided Perspective-wise Knowledge Graph, a netfilter hook callback influences the traversal of a received packet through the network stack in the following ways:\n\n* **Handling and Verdicts (Across all perspectives):** \n  Registered at points in the network stack (via mechanisms such as `nf_register_hook` or `nf_register_hooks` in netfilter kernel modules), a netfilter hook callback handles packets and returns a verdict that determines their subsequent traversal. \n\n* **Pre-Routing and Discarding (`ip_rcv` and Hook Interaction):**\n  - **Across all / Verdict outcomes and control flow / Hook registration and priority:** Received IPv4 packets pass from the `ip_rcv()` method (after sanity checks) to the first netfilter hook point, **`NF_INET_PRE_ROUTING`**, occurring before any routing lookup is performed.\n  - An `NF_INET_PRE_ROUTING` hook callback may discard the packet via an **`NF_DROP`** verdict, causing packet discard.\n  - If the packet is not discarded, it proceeds to **`ip_rcv_finish`** to perform a lookup in the routing subsystem.\n\n* **Acceptance and Continued Traversal (Across all perspectives):**\n  When a netfilter callback returns an **`NF_ACCEPT`** verdict, it allows the packet to continue its traversal through the network stack as usual."
 }

@@ -1,12 +1,20 @@
 ﻿question,perspective,source,target,cosine
-q3,Network Device Driver and NAPI,ipv4_packet,ipv4_protocol_handler,0.7326071262359619
-q3,Network Device Driver and NAPI,networking_layers,atomic_operations,0.6330227851867676
-q3,Netfilter and Layer 2 Processing,kernel_networking_code,networking_layers,0.636222243309021
-q3,IP Layer Input Processing,ipv4_protocol_handler,ipv4_packet,0.7326071262359619
-q4,Extension Mechanisms,ipv6_protocol_handler,ipv6_packet,0.7740095257759094
-q5,ICMP functionality and comparison,ipv6_protocol_handler,ipv6_packet,0.7740095257759094
-q5,Neighbor discovery mechanisms,ipv6_packet,ipv6_protocol_handler,0.7740095257759094
-q5,Multicast implementation and usage,multicast_router,multicast,0.7142500877380371
-q6,Packet Entry Points and Initial Handlers,ipv6_packet,ipv6_protocol_handler,0.7740095257759094
-q6,Layer 3 Header Processing and Validation,ipv6_packet,ipv6_protocol_handler,0.7740095257759094
-q6,Routing Lookup Mechanism,ipv6_packet,ipv6_protocol_handler,0.7740095257759094
+q1,Hook registration and priority,ipv4_protocol_handler,ipv4_packet,0.7326071262359619
+q1,Hook registration and priority,packet_traversal,atomic_operations,0.546676516532898
+q1,Stateful inspection and connection tracking,ipv4_protocol_handler,ipv4,0.6120209693908691
+q2,Packet classification and metadata,multicast_router,multicast,0.7142500877380371
+q2,Packet classification and metadata,kernel_networking_code,networking_subsystem,0.6206752061843872
+q3,Driver level reception,locking_and_synchronization,kernel,0.6054353713989258
+q3,Initial stack processing,networking_layers,kernel_networking_code,0.636222243309021
+q3,Initial stack processing,dev_add_pack,ipv6,0.643883228302002
+q3,IPv4 parsing and validation,ipv4_packet,ipv4_protocol_handler,0.7326071262359619
+q4,IPv4 extension and options mechanism,ipv4_protocol_handler,ipv4_packet,0.7326071262359619
+q4,IPv6 extension header mechanism,ipv6_protocol_handler,ipv6_packet,0.7740095257759094
+q5,ICMP Architecture and Functions,ipv6_protocol_handler,ipv6_packet,0.7740095257759094
+q5,Neighbor Discovery and Address Resolution,ipv6_protocol_handler,ipv6_packet,0.7740095257759094
+q5,Multicast and Broadcast Mechanics,multicast_router,multicast,0.7142500877380371
+q5,Protocol Design and Implementation,ipv6_protocol_handler,ipv6_packet,0.7740095257759094
+q6,Entry points and netfilter hooks,ipv6_packet,ipv6_protocol_handler,0.7740095257759094
+q6,Packet validation and checksums,ipv6_protocol_handler,ipv6_packet,0.7740095257759094
+q6,Addressing and extension headers,ipv6_protocol_handler,ipv6_packet,0.7740095257759094
+q6,Routing decision integration,ipv6_packet,ipv6_protocol_handler,0.7740095257759094

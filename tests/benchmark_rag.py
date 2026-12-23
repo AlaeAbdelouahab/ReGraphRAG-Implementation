@@ -69,7 +69,11 @@ def context_for(variant, q, passages, vectors, fresh):
         for fragment in fragments:
             graph = nx.compose(graph, fragment)
         triplets = m3.graphe_vers_triplets(graph, 'Question')
-        ranked = m3.scorer_triplets(triplets, question)
+        ranked = sorted(
+            m3.scorer_triplets(triplets, question),
+            key=lambda t: t["score"],
+            reverse=True
+        )
         return pack(triplet_lines(ranked)), 0.0
     start = perf_counter()
     perspectives = (m3.generer_perspectives(question) if fresh else
@@ -77,7 +81,7 @@ def context_for(variant, q, passages, vectors, fresh):
     perspective_s = perf_counter() - start
     graphs = m3.recuperer_graphes(perspectives, k=K)
     triplets = [t for name, graph in graphs.items() for t in m3.graphe_vers_triplets(graph, name)]
-    ranked = m3.selectionner_triplets(triplets, question, perspectives, top_k=20)
+    ranked = m3.preparer_triplets(triplets, question)
     # Preserve perspective grouping and existing selection order.
     return pack(triplet_lines(ranked)), perspective_s
 

@@ -1,9 +1,7 @@
 {
+  "question_id": "q3",
   "question": "Describe the path of a received IPv4 packet from the network device driver to the routing lookup.",
-  "answer": "The network device driver passes the packet [d7]. The network device driver calls eth type trans [d6]. The packet is handled by ip rcv [d7], and ip rcv finish performs the routing lookup in the routing subsystem [d7].",
-  "sources_used": [
-    "d6",
-    "d7"
-  ],
-  "missing": []
+  "mode": "complet",
+  "n_triplets": 185,
+  "answer": "Based on the provided Perspective-wise Knowledge Graph, the path of a received IPv4 packet from the network device driver to the routing lookup proceeds through the following stages:\n\n* **Driver Level Reception Perspective:**\n  - Upon receiving a packet on the wire, the network device driver calls `netdev_alloc_skb` to allocate a socket buffer (`sk_buff` or SKB).\n  - The driver calls `eth_type_trans()`, which sets the protocol field and `pkt_type` (such as `PACKET_HOST` or `PACKET_BROADCAST`), and advances the `skb->data` pointer past the Ethernet header.\n  - The network device driver then passes the packet to Layer 3 (the network layer, which handles IPv4).\n\n* **Initial Stack Processing Perspective:**\n  - At the network layer, the SKB structure contains fields such as `skb->data`, network headers, and payload. Protocol handlers (such as for IPv4) are registered via `dev_add_pack()`.\n\n* **IPv4 Parsing and Validation Perspective:**\n  - Received IPv4 packets are handled by the `ip_rcv` method, which performs sanity checks on the IPv4 packet before proceeding.\n\n* **Pre-Routing and Lookup Preparation Perspective:**\n  - The `ip_rcv_finish` method (or hook callback) forwards the packet to the first netfilter hook point, **`NF_INET_PRE_ROUTING`**, which occurs before a routing lookup is performed.\n  - If the packet is accepted (returning a verdict of `NF_ACCEPT` to continue traversal), **`ip_rcv_finish`** performs a lookup in the **routing subsystem** (routing lookup) to build a `dst_entry` and determine the forwarding decision and outgoing interface."
 }

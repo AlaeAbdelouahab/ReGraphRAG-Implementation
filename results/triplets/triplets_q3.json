@@ -1,42 +1,36 @@
 [
   {
-    "subject": "Ethernet header",
-    "predicate": "consists_of",
-    "object": "destination MAC address",
-    "subject_id": "ethernet_header",
-    "object_id": "destination_mac_address",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "0x0800",
-    "predicate": "indicates",
+    "subject": "network layer",
+    "predicate": "is",
     "object": "IPv4",
-    "subject_id": "0x0800",
+    "subject_id": "network_layer",
     "object_id": "ipv4",
-    "perspective": "Network Device Driver and NAPI",
+    "subject_description": "Layer 3 of the stack, which is IPv4 or IPv6; received packets are passed to it by the device driver.",
+    "object_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "description": "",
+    "perspective": "Driver level reception",
     "edge_type": "original",
     "source_ids": [
-      "d8"
+      "d6",
+      "d7"
     ],
-    "score": null
+    "score": 0.6544738411903381
   },
   {
-    "subject": "Ethernet type",
-    "predicate": "has_value",
-    "object": "0x0800",
-    "subject_id": "ethernet_type",
-    "object_id": "0x0800",
-    "perspective": "Network Device Driver and NAPI",
+    "subject": "network layer",
+    "predicate": "adds",
+    "object": "IPv4 header",
+    "subject_id": "network_layer",
+    "object_id": "ipv4_header",
+    "subject_description": "Layer 3 of the stack, which is IPv4 or IPv6; received packets are passed to it by the device driver.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "Initial stack processing",
     "edge_type": "original",
     "source_ids": [
-      "d8"
+      "d6"
     ],
-    "score": null
+    "score": 0.6408195495605469
   },
   {
     "subject": "IPv4",
@@ -44,166 +38,15 @@
     "object": "Tx",
     "subject_id": "ipv4",
     "object_id": "tx",
-    "perspective": "Network Device Driver and NAPI",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "A processing path within the IPv4 protocol.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
     "edge_type": "original",
     "source_ids": [
       "d2"
     ],
-    "score": null
-  },
-  {
-    "subject": "IPv4 packet",
-    "predicate": "is_type_of",
-    "object": "packet",
-    "subject_id": "ipv4_packet",
-    "object_id": "packet",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "network device driver",
-    "predicate": "passes",
-    "object": "packet",
-    "subject_id": "network_device_driver",
-    "object_id": "packet",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "packet",
-    "predicate": "passed_to",
-    "object": "network device driver",
-    "subject_id": "packet",
-    "object_id": "network_device_driver",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "packet",
-    "predicate": "interacts_with",
-    "object": "networking layers",
-    "subject_id": "packet",
-    "object_id": "networking_layers",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d4"
-    ],
-    "score": null
-  },
-  {
-    "subject": "sk_buff",
-    "predicate": "represents",
-    "object": "packet",
-    "subject_id": "sk_buff",
-    "object_id": "packet",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "routing subsystem",
-    "predicate": "performs_lookup_for",
-    "object": "packet",
-    "subject_id": "routing_subsystem",
-    "object_id": "packet",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "packet",
-    "predicate": "triggers_lookup_in",
-    "object": "routing subsystem",
-    "subject_id": "packet",
-    "object_id": "routing_subsystem",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "packet",
-    "predicate": "traverses",
-    "object": "Linux Kernel Networking stack",
-    "subject_id": "packet",
-    "object_id": "linux_kernel_networking_stack",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d4"
-    ],
-    "score": null
-  },
-  {
-    "subject": "packet",
-    "predicate": "interacts_with",
-    "object": "networking subsystem",
-    "subject_id": "packet",
-    "object_id": "networking_subsystem",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d4"
-    ],
-    "score": null
-  },
-  {
-    "subject": "packet",
-    "predicate": "handled_by",
-    "object": "netfilter hook",
-    "subject_id": "packet",
-    "object_id": "netfilter_hook",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "packet",
-    "predicate": "represented_in",
-    "object": "Linux kernel",
-    "subject_id": "packet",
-    "object_id": "linux_kernel",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv4 packet",
-    "predicate": "semantically_related_to",
-    "object": "IPv4 protocol handler",
-    "subject_id": "ipv4_packet",
-    "object_id": "ipv4_protocol_handler",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "semantic_bridge",
-    "source_ids": [],
-    "score": null
+    "score": 0.6375414133071899
   },
   {
     "subject": "IPv4",
@@ -211,1580 +54,15 @@
     "object": "network layer",
     "subject_id": "ipv4",
     "object_id": "network_layer",
-    "perspective": "Network Device Driver and NAPI",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "Layer 3 of the stack, which is IPv4 or IPv6; received packets are passed to it by the device driver.",
+    "description": "",
+    "perspective": "Driver level reception",
     "edge_type": "original",
     "source_ids": [
       "d7"
     ],
-    "score": null
-  },
-  {
-    "subject": "network layer",
-    "predicate": "is",
-    "object": "IPv4",
-    "subject_id": "network_layer",
-    "object_id": "ipv4",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d6",
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv4",
-    "predicate": "has_task",
-    "object": "forwarding packets",
-    "subject_id": "ipv4",
-    "object_id": "forwarding_packets",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv4",
-    "predicate": "has_path",
-    "object": "Rx",
-    "subject_id": "ipv4",
-    "object_id": "rx",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
-  },
-  {
-    "subject": "locally generated packets",
-    "predicate": "are_passed_to",
-    "object": "network layer",
-    "subject_id": "locally_generated_packets",
-    "object_id": "network_layer",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "network device driver",
-    "predicate": "calls",
-    "object": "netdev_alloc_skb",
-    "subject_id": "network_device_driver",
-    "object_id": "netdev_alloc_skb",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "network device driver",
-    "predicate": "calls",
-    "object": "eth_type_trans",
-    "subject_id": "network_device_driver",
-    "object_id": "eth_type_trans",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "network device driver",
-    "predicate": "passes_packets_to",
-    "object": "network layer",
-    "subject_id": "network_device_driver",
-    "object_id": "network_layer",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "network device driver",
-    "predicate": "allocates",
-    "object": "sk_buff",
-    "subject_id": "network_device_driver",
-    "object_id": "sk_buff",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "eth_type_trans",
-    "predicate": "sets",
-    "object": "pkt_type",
-    "subject_id": "eth_type_trans",
-    "object_id": "pkt_type",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "eth_type_trans",
-    "predicate": "determines",
-    "object": "pkt_type",
-    "subject_id": "eth_type_trans",
-    "object_id": "pkt_type",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "eth_type_trans",
-    "predicate": "calls",
-    "object": "skb_pull_inline()",
-    "subject_id": "eth_type_trans",
-    "object_id": "skb_pull_inline",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "eth_type_trans",
-    "predicate": "advances",
-    "object": "skb->data pointer",
-    "subject_id": "eth_type_trans",
-    "object_id": "skb_data_pointer",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "netdev_alloc_skb",
-    "predicate": "allocates",
-    "object": "sk_buff",
-    "subject_id": "netdev_alloc_skb",
-    "object_id": "sk_buff",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "MAC address",
-    "predicate": "assigned_to",
-    "object": "Ethernet network interface",
-    "subject_id": "mac_address",
-    "object_id": "ethernet_network_interface",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "MAC address",
-    "predicate": "identifies",
-    "object": "Layer 2 network interface",
-    "subject_id": "mac_address",
-    "object_id": "layer_2_network_interface",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "netfilter hook",
-    "predicate": "can_influence",
-    "object": "packet traversal",
-    "subject_id": "netfilter_hook",
-    "object_id": "packet_traversal",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "networking layers",
-    "predicate": "semantically_related_to",
-    "object": "atomic operations",
-    "subject_id": "networking_layers",
-    "object_id": "atomic_operations",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "semantic_bridge",
-    "source_ids": [],
-    "score": null
-  },
-  {
-    "subject": "netfilter subsystem",
-    "predicate": "is_infrastructure_for",
-    "object": "iptables",
-    "subject_id": "netfilter_subsystem",
-    "object_id": "iptables",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "netfilter hook",
-    "predicate": "belongs_to",
-    "object": "netfilter subsystem",
-    "subject_id": "netfilter_hook",
-    "object_id": "netfilter_subsystem",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "netfilter subsystem",
-    "predicate": "features",
-    "object": "netfilter hook",
-    "subject_id": "netfilter_subsystem",
-    "object_id": "netfilter_hook",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d3"
-    ],
-    "score": null
-  },
-  {
-    "subject": "sk_buff",
-    "predicate": "traverses",
-    "object": "Linux Kernel Networking stack",
-    "subject_id": "sk_buff",
-    "object_id": "linux_kernel_networking_stack",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "pkt_type",
-    "predicate": "is_member_of",
-    "object": "sk_buff",
-    "subject_id": "pkt_type",
-    "object_id": "sk_buff",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "skb->data pointer",
-    "predicate": "is_member_of",
-    "object": "sk_buff",
-    "subject_id": "skb_data_pointer",
-    "object_id": "sk_buff",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "kfree_skb",
-    "predicate": "takes_parameter",
-    "object": "sk_buff",
-    "subject_id": "kfree_skb",
-    "object_id": "sk_buff",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "dev_kfree_skb()",
-    "predicate": "takes_parameter",
-    "object": "sk_buff",
-    "subject_id": "dev_kfree_skb",
-    "object_id": "sk_buff",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "sk_buff",
-    "predicate": "includes",
-    "object": "packet payload",
-    "subject_id": "sk_buff",
-    "object_id": "packet_payload",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "sk_buff",
-    "predicate": "is_defined_in",
-    "object": "include/linux/skbuff.h",
-    "subject_id": "sk_buff",
-    "object_id": "include_linux_skbuff_h",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "Linux Kernel Networking stack",
-    "predicate": "implements",
-    "object": "networking subsystem",
-    "subject_id": "linux_kernel_networking_stack",
-    "object_id": "networking_subsystem",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d4"
-    ],
-    "score": null
-  },
-  {
-    "subject": "Netlink sockets",
-    "predicate": "are_used_by",
-    "object": "networking subsystem",
-    "subject_id": "netlink_sockets",
-    "object_id": "networking_subsystem",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
-  },
-  {
-    "subject": "networking subsystem",
-    "predicate": "uses",
-    "object": "Netlink sockets",
-    "subject_id": "networking_subsystem",
-    "object_id": "netlink_sockets",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
-  },
-  {
-    "subject": "nf_register_hooks()",
-    "predicate": "registers",
-    "object": "netfilter hook",
-    "subject_id": "nf_register_hooks",
-    "object_id": "netfilter_hook",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "Linux Kernel Networking stack",
-    "predicate": "is_subsystem_of",
-    "object": "Linux kernel",
-    "subject_id": "linux_kernel_networking_stack",
-    "object_id": "linux_kernel",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d4"
-    ],
-    "score": null
-  },
-  {
-    "subject": "Netlink sockets",
-    "predicate": "provide_communication_between",
-    "object": "kernel",
-    "subject_id": "netlink_sockets",
-    "object_id": "kernel",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
-  },
-  {
-    "subject": "Netlink sockets",
-    "predicate": "provides_bidirectional_communication_between",
-    "object": "kernel",
-    "subject_id": "netlink_sockets",
-    "object_id": "kernel",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
-  },
-  {
-    "subject": "kernel",
-    "predicate": "communicates_using",
-    "object": "Netlink sockets",
-    "subject_id": "kernel",
-    "object_id": "netlink_sockets",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "end",
-    "predicate": "has_type",
-    "object": "sk_buff_data_t",
-    "subject_id": "end",
-    "object_id": "sk_buff_data_t",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "transport_header",
-    "predicate": "has_type",
-    "object": "sk_buff_data_t",
-    "subject_id": "transport_header",
-    "object_id": "sk_buff_data_t",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "network_header",
-    "predicate": "has_type",
-    "object": "sk_buff_data_t",
-    "subject_id": "network_header",
-    "object_id": "sk_buff_data_t",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "mac_header",
-    "predicate": "has_type",
-    "object": "sk_buff_data_t",
-    "subject_id": "mac_header",
-    "object_id": "sk_buff_data_t",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "end",
-    "predicate": "declared_in",
-    "object": "include/linux/skbuff.h",
-    "subject_id": "end",
-    "object_id": "include_linux_skbuff_h",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "Ethernet header",
-    "predicate": "contains",
-    "object": "MAC address",
-    "subject_id": "ethernet_header",
-    "object_id": "mac_address",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "Ethernet header",
-    "predicate": "consists_of",
-    "object": "Ethernet type",
-    "subject_id": "ethernet_header",
-    "object_id": "ethernet_type",
-    "perspective": "Network Device Driver and NAPI",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "tail",
-    "predicate": "has_type",
-    "object": "sk_buff_data_t",
-    "subject_id": "tail",
-    "object_id": "sk_buff_data_t",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "end",
-    "predicate": "has_type",
-    "object": "sk_buff_data_t",
-    "subject_id": "end",
-    "object_id": "sk_buff_data_t",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "transport_header",
-    "predicate": "has_type",
-    "object": "sk_buff_data_t",
-    "subject_id": "transport_header",
-    "object_id": "sk_buff_data_t",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "network_header",
-    "predicate": "has_type",
-    "object": "sk_buff_data_t",
-    "subject_id": "network_header",
-    "object_id": "sk_buff_data_t",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "end",
-    "predicate": "declared_in",
-    "object": "include/linux/skbuff.h",
-    "subject_id": "end",
-    "object_id": "include_linux_skbuff_h",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "sk_buff",
-    "predicate": "stands_for",
-    "object": "socket buffer",
-    "subject_id": "sk_buff",
-    "object_id": "socket_buffer",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "socket buffer",
-    "predicate": "is_same_as",
-    "object": "sk_buff",
-    "subject_id": "socket_buffer",
-    "object_id": "sk_buff",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "netdev_alloc_skb",
-    "predicate": "allocates",
-    "object": "sk_buff",
-    "subject_id": "netdev_alloc_skb",
-    "object_id": "sk_buff",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "skb->data pointer",
-    "predicate": "is_member_of",
-    "object": "sk_buff",
-    "subject_id": "skb_data_pointer",
-    "object_id": "sk_buff",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "sk",
-    "predicate": "is_member_of",
-    "object": "sk_buff",
-    "subject_id": "sk",
-    "object_id": "sk_buff",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "sk_buff",
-    "predicate": "has_associated",
-    "object": "sk",
-    "subject_id": "sk_buff",
-    "object_id": "sk",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "kfree_skb",
-    "predicate": "takes_parameter",
-    "object": "sk_buff",
-    "subject_id": "kfree_skb",
-    "object_id": "sk_buff",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "dev_kfree_skb()",
-    "predicate": "takes_parameter",
-    "object": "sk_buff",
-    "subject_id": "dev_kfree_skb",
-    "object_id": "sk_buff",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "sk_buff",
-    "predicate": "traverses",
-    "object": "Linux Kernel Networking stack",
-    "subject_id": "sk_buff",
-    "object_id": "linux_kernel_networking_stack",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "sk_buff",
-    "predicate": "is_defined_in",
-    "object": "include/linux/skbuff.h",
-    "subject_id": "sk_buff",
-    "object_id": "include_linux_skbuff_h",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "sk_buff",
-    "predicate": "represents",
-    "object": "packet",
-    "subject_id": "sk_buff",
-    "object_id": "packet",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "pkt_type",
-    "predicate": "is_member_of",
-    "object": "sk_buff",
-    "subject_id": "pkt_type",
-    "object_id": "sk_buff",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv4 header",
-    "predicate": "added_to",
-    "object": "sk_buff",
-    "subject_id": "ipv4_header",
-    "object_id": "sk_buff",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "Linux Kernel Networking stack",
-    "predicate": "implements",
-    "object": "networking subsystem",
-    "subject_id": "linux_kernel_networking_stack",
-    "object_id": "networking_subsystem",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d4"
-    ],
-    "score": null
-  },
-  {
-    "subject": "packet",
-    "predicate": "passed_to",
-    "object": "Layer 3",
-    "subject_id": "packet",
-    "object_id": "layer_3",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "pkt_type",
-    "predicate": "determined_in",
-    "object": "L2",
-    "subject_id": "pkt_type",
-    "object_id": "l2",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "netfilter hook",
-    "predicate": "can_influence",
-    "object": "packet traversal",
-    "subject_id": "netfilter_hook",
-    "object_id": "packet_traversal",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "netfilter hook",
-    "predicate": "returns",
-    "object": "verdict",
-    "subject_id": "netfilter_hook",
-    "object_id": "verdict",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NF_ACCEPT",
-    "predicate": "is_a",
-    "object": "verdict",
-    "subject_id": "nf_accept",
-    "object_id": "verdict",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NF_DROP",
-    "predicate": "is_a",
-    "object": "verdict",
-    "subject_id": "nf_drop",
-    "object_id": "verdict",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NF_HOOK",
-    "predicate": "invokes",
-    "object": "netfilter hook",
-    "subject_id": "nf_hook",
-    "object_id": "netfilter_hook",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NF_ACCEPT",
-    "predicate": "allows",
-    "object": "continued packet traversal",
-    "subject_id": "nf_accept",
-    "object_id": "continued_packet_traversal",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "netfilter hook",
-    "predicate": "belongs_to",
-    "object": "netfilter subsystem",
-    "subject_id": "netfilter_hook",
-    "object_id": "netfilter_subsystem",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "netfilter subsystem",
-    "predicate": "features",
-    "object": "netfilter hook",
-    "subject_id": "netfilter_subsystem",
-    "object_id": "netfilter_hook",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d3"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NF_INET_PRE_ROUTING",
-    "predicate": "is_hook_point_of",
-    "object": "netfilter subsystem",
-    "subject_id": "nf_inet_pre_routing",
-    "object_id": "netfilter_subsystem",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "netfilter subsystem",
-    "predicate": "features",
-    "object": "Connection Tracking",
-    "subject_id": "netfilter_subsystem",
-    "object_id": "connection_tracking",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d3"
-    ],
-    "score": null
-  },
-  {
-    "subject": "connection tracking layer",
-    "predicate": "belongs_to",
-    "object": "netfilter subsystem",
-    "subject_id": "connection_tracking_layer",
-    "object_id": "netfilter_subsystem",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "netfilter subsystem",
-    "predicate": "is_infrastructure_for",
-    "object": "iptables",
-    "subject_id": "netfilter_subsystem",
-    "object_id": "iptables",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ip_rcv",
-    "predicate": "performs",
-    "object": "sanity checks",
-    "subject_id": "ip_rcv",
-    "object_id": "sanity_checks",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ip_rcv",
-    "predicate": "passes_packet_to",
-    "object": "NF_INET_PRE_ROUTING",
-    "subject_id": "ip_rcv",
-    "object_id": "nf_inet_pre_routing",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NF_INET_PRE_ROUTING",
-    "predicate": "is_first_hook_point_for",
-    "object": "packet",
-    "subject_id": "nf_inet_pre_routing",
-    "object_id": "packet",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NF_INET_PRE_ROUTING",
-    "predicate": "occurs_before",
-    "object": "routing lookup",
-    "subject_id": "nf_inet_pre_routing",
-    "object_id": "routing_lookup",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "nf_register_hook",
-    "predicate": "registers",
-    "object": "netfilter hook",
-    "subject_id": "nf_register_hook",
-    "object_id": "netfilter_hook",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NF_ACCEPT",
-    "predicate": "is_verdict_of",
-    "object": "netfilter hook",
-    "subject_id": "nf_accept",
-    "object_id": "netfilter_hook",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "nf_register_hooks()",
-    "predicate": "registers",
-    "object": "netfilter hook",
-    "subject_id": "nf_register_hooks",
-    "object_id": "netfilter_hook",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "netfilter kernel module",
-    "predicate": "invokes",
-    "object": "nf_register_hook",
-    "subject_id": "netfilter_kernel_module",
-    "object_id": "nf_register_hook",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ip_rcv_finish",
-    "predicate": "performs",
-    "object": "routing lookup",
-    "subject_id": "ip_rcv_finish",
-    "object_id": "routing_lookup",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "checksum",
-    "predicate": "verifies",
-    "object": "packet integrity",
-    "subject_id": "checksum",
-    "object_id": "packet_integrity",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d4"
-    ],
-    "score": null
-  },
-  {
-    "subject": "checksum",
-    "predicate": "is_implemented_in",
-    "object": "network device",
-    "subject_id": "checksum",
-    "object_id": "network_device",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d4"
-    ],
-    "score": null
-  },
-  {
-    "subject": "checksum",
-    "predicate": "calculates",
-    "object": "hash",
-    "subject_id": "checksum",
-    "object_id": "hash",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d4"
-    ],
-    "score": null
-  },
-  {
-    "subject": "checksum",
-    "predicate": "attaches_to_packet",
-    "object": "hash",
-    "subject_id": "checksum",
-    "object_id": "hash",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d4"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv4 header",
-    "predicate": "has",
-    "object": "checksum",
-    "subject_id": "ipv4_header",
-    "object_id": "checksum",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "checksum",
-    "predicate": "is_member_of",
-    "object": "IPv4 header",
-    "subject_id": "checksum",
-    "object_id": "ipv4_header",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "checksum",
-    "predicate": "depends_on",
-    "object": "IPv4 header",
-    "subject_id": "checksum",
-    "object_id": "ipv4_header",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "packet",
-    "predicate": "interacts_with",
-    "object": "networking layers",
-    "subject_id": "packet",
-    "object_id": "networking_layers",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d4"
-    ],
-    "score": null
-  },
-  {
-    "subject": "networking layers",
-    "predicate": "semantically_related_to",
-    "object": "kernel networking code",
-    "subject_id": "networking_layers",
-    "object_id": "kernel_networking_code",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "semantic_bridge",
-    "source_ids": [],
-    "score": null
-  },
-  {
-    "subject": "kernel networking code",
-    "predicate": "encounters",
-    "object": "atomic operations",
-    "subject_id": "kernel_networking_code",
-    "object_id": "atomic_operations",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d4"
-    ],
-    "score": null
-  },
-  {
-    "subject": "Netlink sockets",
-    "predicate": "provide_communication_between",
-    "object": "kernel",
-    "subject_id": "netlink_sockets",
-    "object_id": "kernel",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
-  },
-  {
-    "subject": "Netlink sockets",
-    "predicate": "provides_bidirectional_communication_between",
-    "object": "kernel",
-    "subject_id": "netlink_sockets",
-    "object_id": "kernel",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
-  },
-  {
-    "subject": "kernel",
-    "predicate": "communicates_using",
-    "object": "Netlink sockets",
-    "subject_id": "kernel",
-    "object_id": "netlink_sockets",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d8"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NF_DROP",
-    "predicate": "causes",
-    "object": "packet discard",
-    "subject_id": "nf_drop",
-    "object_id": "packet_discard",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "Netlink sockets",
-    "predicate": "are_used_by",
-    "object": "networking subsystem",
-    "subject_id": "netlink_sockets",
-    "object_id": "networking_subsystem",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
-  },
-  {
-    "subject": "networking subsystem",
-    "predicate": "uses",
-    "object": "Netlink sockets",
-    "subject_id": "networking_subsystem",
-    "object_id": "netlink_sockets",
-    "perspective": "Netfilter and Layer 2 Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NF_INET_PRE_ROUTING hook callback",
-    "predicate": "proceeds_to",
-    "object": "ip_rcv_finish",
-    "subject_id": "nf_inet_pre_routing_hook_callback",
-    "object_id": "ip_rcv_finish",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ip_rcv_finish",
-    "predicate": "performs",
-    "object": "routing lookup",
-    "subject_id": "ip_rcv_finish",
-    "object_id": "routing_lookup",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ip_rcv_finish",
-    "predicate": "performs_lookup_in",
-    "object": "routing subsystem",
-    "subject_id": "ip_rcv_finish",
-    "object_id": "routing_subsystem",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ip_rcv",
-    "predicate": "proceeds_to",
-    "object": "NF_INET_PRE_ROUTING hook callback",
-    "subject_id": "ip_rcv",
-    "object_id": "nf_inet_pre_routing_hook_callback",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ip_rcv",
-    "predicate": "handles",
-    "object": "IPv4 packet",
-    "subject_id": "ip_rcv",
-    "object_id": "ipv4_packet",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv4 packet",
-    "predicate": "handled_by",
-    "object": "ip_rcv",
-    "subject_id": "ipv4_packet",
-    "object_id": "ip_rcv",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ip_rcv",
-    "predicate": "performs",
-    "object": "sanity checks",
-    "subject_id": "ip_rcv",
-    "object_id": "sanity_checks",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NF_INET_PRE_ROUTING hook callback",
-    "predicate": "discards",
-    "object": "IPv4 packet",
-    "subject_id": "nf_inet_pre_routing_hook_callback",
-    "object_id": "ipv4_packet",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "UDPv4 packet",
-    "predicate": "is_a",
-    "object": "IPv4 packet",
-    "subject_id": "udpv4_packet",
-    "object_id": "ipv4_packet",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv4 packet",
-    "predicate": "is_type_of",
-    "object": "packet",
-    "subject_id": "ipv4_packet",
-    "object_id": "packet",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv4 packet",
-    "predicate": "semantically_related_to",
-    "object": "IPv4 protocol handler",
-    "subject_id": "ipv4_packet",
-    "object_id": "ipv4_protocol_handler",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "semantic_bridge",
-    "source_ids": [],
-    "score": null
-  },
-  {
-    "subject": "packet",
-    "predicate": "interacts_with",
-    "object": "networking layers",
-    "subject_id": "packet",
-    "object_id": "networking_layers",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d4"
-    ],
-    "score": null
-  },
-  {
-    "subject": "dev_add_pack()",
-    "predicate": "registers",
-    "object": "IPv4 protocol handler",
-    "subject_id": "dev_add_pack",
-    "object_id": "ipv4_protocol_handler",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ipv6_rcv",
-    "predicate": "handles",
-    "object": "IPv6 packet",
-    "subject_id": "ipv6_rcv",
-    "object_id": "ipv6_packet",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv6 packet",
-    "predicate": "handled_by",
-    "object": "ipv6_rcv",
-    "subject_id": "ipv6_packet",
-    "object_id": "ipv6_rcv",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv6 packet",
-    "predicate": "is_type_of",
-    "object": "packet",
-    "subject_id": "ipv6_packet",
-    "object_id": "packet",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv4",
-    "predicate": "adds",
-    "object": "IPv4 header",
-    "subject_id": "ipv4",
-    "object_id": "ipv4_header",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv4",
-    "predicate": "has_structure",
-    "object": "IPv4 header",
-    "subject_id": "ipv4",
-    "object_id": "ipv4_header",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv4 header",
-    "predicate": "belongs_to",
-    "object": "IPv4",
-    "subject_id": "ipv4_header",
-    "object_id": "ipv4",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv4",
-    "predicate": "has_header",
-    "object": "IPv4 header",
-    "subject_id": "ipv4",
-    "object_id": "ipv4_header",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "UDPv4 packet",
-    "predicate": "includes",
-    "object": "IPv4 header",
-    "subject_id": "udpv4_packet",
-    "object_id": "ipv4_header",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
+    "score": 0.6283203363418579
   },
   {
     "subject": "IPv4 header",
@@ -1792,181 +70,15 @@
     "object": "ttl",
     "subject_id": "ipv4_header",
     "object_id": "ttl",
-    "perspective": "IP Layer Input Processing",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "Field of the IPv4 header decremented by 1 in each forwarding device; when it reaches 0 the packet is discarded.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
     "edge_type": "original",
     "source_ids": [
       "d5"
     ],
-    "score": null
-  },
-  {
-    "subject": "ttl",
-    "predicate": "is_field_in",
-    "object": "IPv4 header",
-    "subject_id": "ttl",
-    "object_id": "ipv4_header",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "ttl",
-    "predicate": "is_member_of",
-    "object": "IPv4 header",
-    "subject_id": "ttl",
-    "object_id": "ipv4_header",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv4 header",
-    "predicate": "is_a",
-    "object": "L3 header",
-    "subject_id": "ipv4_header",
-    "object_id": "l3_header",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IP options",
-    "predicate": "expand",
-    "object": "IPv4 header",
-    "subject_id": "ip_options",
-    "object_id": "ipv4_header",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IP options",
-    "predicate": "added_to",
-    "object": "IPv4 header",
-    "subject_id": "ip_options",
-    "object_id": "ipv4_header",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IP options",
-    "predicate": "expands",
-    "object": "IPv4 header",
-    "subject_id": "ip_options",
-    "object_id": "ipv4_header",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv4",
-    "predicate": "has_path",
-    "object": "Rx",
-    "subject_id": "ipv4",
-    "object_id": "rx",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv4",
-    "predicate": "has_task",
-    "object": "forwarding packets",
-    "subject_id": "ipv4",
-    "object_id": "forwarding_packets",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPsec",
-    "predicate": "is_optional_in",
-    "object": "IPv4",
-    "subject_id": "ipsec",
-    "object_id": "ipv4",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "packet",
-    "predicate": "traverses",
-    "object": "Linux Kernel Networking stack",
-    "subject_id": "packet",
-    "object_id": "linux_kernel_networking_stack",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d4"
-    ],
-    "score": null
-  },
-  {
-    "subject": "packet",
-    "predicate": "traverses",
-    "object": "networking stack",
-    "subject_id": "packet",
-    "object_id": "networking_stack",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "UDPv4 packet",
-    "predicate": "includes",
-    "object": "UDPv4 header",
-    "subject_id": "udpv4_packet",
-    "object_id": "udpv4_header",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv4 routing cache",
-    "predicate": "removed_from",
-    "object": "IPv4 Routing Subsystem",
-    "subject_id": "ipv4_routing_cache",
-    "object_id": "ipv4_routing_subsystem",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
+    "score": 0.6264927387237549
   },
   {
     "subject": "lookup",
@@ -1974,117 +86,397 @@
     "object": "IPv4 Routing Subsystem",
     "subject_id": "lookup",
     "object_id": "ipv4_routing_subsystem",
-    "perspective": "IP Layer Input Processing",
+    "subject_description": "An operation performed in the routing subsystem.",
+    "object_description": "A subsystem where lookups are performed, routing tables are organized, optimizations are used, and the IPv4 routing cache was removed.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
     "edge_type": "original",
     "source_ids": [
       "d2"
     ],
-    "score": null
+    "score": 0.6137489676475525
   },
   {
-    "subject": "routing table",
-    "predicate": "organized_in",
-    "object": "IPv4 Routing Subsystem",
-    "subject_id": "routing_table",
-    "object_id": "ipv4_routing_subsystem",
-    "perspective": "IP Layer Input Processing",
+    "subject": "IPv4",
+    "predicate": "has_path",
+    "object": "Rx",
+    "subject_id": "ipv4",
+    "object_id": "rx",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "A processing path within the IPv4 protocol.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
     "edge_type": "original",
     "source_ids": [
       "d2"
     ],
-    "score": null
+    "score": 0.6096863746643066
   },
   {
-    "subject": "Policy Routing",
-    "predicate": "is_topic_of",
-    "object": "IPv4 Routing Subsystem",
-    "subject_id": "policy_routing",
-    "object_id": "ipv4_routing_subsystem",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
-  },
-  {
-    "subject": "multicast routing",
-    "predicate": "is_topic_of",
-    "object": "IPv4 Routing Subsystem",
-    "subject_id": "multicast_routing",
-    "object_id": "ipv4_routing_subsystem",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d2"
-    ],
-    "score": null
-  },
-  {
-    "subject": "packet header",
-    "predicate": "includes",
-    "object": "L3 header",
-    "subject_id": "packet_header",
-    "object_id": "l3_header",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d6"
-    ],
-    "score": null
-  },
-  {
-    "subject": "extension headers",
-    "predicate": "replace",
-    "object": "IP options",
-    "subject_id": "extension_headers",
-    "object_id": "ip_options",
-    "perspective": "IP Layer Input Processing",
+    "subject": "IPv4",
+    "predicate": "has_address",
+    "object": "IPv4 address",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_address",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "The network address used in IPv4, having a length of only 32 bit.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
     "edge_type": "original",
     "source_ids": [
       "d7"
     ],
-    "score": null
+    "score": 0.608261227607727
   },
   {
-    "subject": "IPv6",
-    "predicate": "uses",
-    "object": "extension headers",
-    "subject_id": "ipv6",
-    "object_id": "extension_headers",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPv6",
-    "predicate": "includes",
-    "object": "extension headers",
-    "subject_id": "ipv6",
-    "object_id": "extension_headers",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d3",
-      "d7"
-    ],
-    "score": null
-  },
-  {
-    "subject": "IPsec",
-    "predicate": "can_influence",
-    "object": "packet traversal",
-    "subject_id": "ipsec",
-    "object_id": "packet_traversal",
-    "perspective": "IP Layer Input Processing",
+    "subject": "IPv4 header",
+    "predicate": "belongs_to",
+    "object": "packet",
+    "subject_id": "ipv4_header",
+    "object_id": "packet",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "description": "",
+    "perspective": "Initial stack processing",
     "edge_type": "original",
     "source_ids": [
       "d5"
     ],
-    "score": null
+    "score": 0.6057810187339783
+  },
+  {
+    "subject": "network device driver",
+    "predicate": "passes_packets_to",
+    "object": "network layer",
+    "subject_id": "network_device_driver",
+    "object_id": "network_layer",
+    "subject_description": "A driver that allocates an SKB upon receiving a packet on the wire and typically calls eth_type_trans() in its Rx path.",
+    "object_description": "Layer 3 of the stack, which is IPv4 or IPv6; received packets are passed to it by the device driver.",
+    "description": "",
+    "perspective": "Driver level reception",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.6016025543212891
+  },
+  {
+    "subject": "IPv4 packet",
+    "predicate": "is_type_of",
+    "object": "packet",
+    "subject_id": "ipv4_packet",
+    "object_id": "packet",
+    "subject_description": "Packet of the IPv4 protocol, handled by the ip_rcv method when received.",
+    "object_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.597230076789856
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has",
+    "object": "IPv4 address",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_address",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "The network address used in IPv4, having a length of only 32 bit.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.5966350436210632
+  },
+  {
+    "subject": "network layer",
+    "predicate": "is",
+    "object": "IPv6",
+    "subject_id": "network_layer",
+    "object_id": "ipv6",
+    "subject_description": "Layer 3 of the stack, which is IPv4 or IPv6; received packets are passed to it by the device driver.",
+    "object_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.5932426452636719
+  },
+  {
+    "subject": "IPv4 packet",
+    "predicate": "handled_by",
+    "object": "ip_rcv",
+    "subject_id": "ipv4_packet",
+    "object_id": "ip_rcv",
+    "subject_description": "Packet of the IPv4 protocol, handled by the ip_rcv method when received.",
+    "object_description": "A method that handles IPv4 packets, performs sanity checks, and forwards packets to an NF_INET_PRE_ROUTING hook callback.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.5830415487289429
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_task",
+    "object": "forwarding packets",
+    "subject_id": "ipv4",
+    "object_id": "forwarding_packets",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "One of the important tasks performed by IPv4.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.5806318521499634
+  },
+  {
+    "subject": "locally generated packets",
+    "predicate": "are_passed_to",
+    "object": "network layer",
+    "subject_id": "locally_generated_packets",
+    "object_id": "network_layer",
+    "subject_description": "Packets created by Layer 4 sockets on the local host and passed to the network layer, then to the device driver.",
+    "object_description": "Layer 3 of the stack, which is IPv4 or IPv6; received packets are passed to it by the device driver.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.5803129076957703
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_structure",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.5768145322799683
+  },
+  {
+    "subject": "IPv4 packet",
+    "predicate": "semantically_related_to",
+    "object": "IPv4 protocol handler",
+    "subject_id": "ipv4_packet",
+    "object_id": "ipv4_protocol_handler",
+    "subject_description": "Packet of the IPv4 protocol, handled by the ip_rcv method when received.",
+    "object_description": "The protocol handler for IPv4 that is registered with the dev_add_pack() method.",
+    "description": "Packet of the IPv4 protocol, handled by the ip_rcv method when received. The protocol handler for IPv4 that is registered with the dev_add_pack() method.",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "semantic_bridge",
+    "source_ids": [],
+    "score": 0.5728058815002441
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "adds",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.5724999308586121
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "has_header",
+    "object": "IPv4 header",
+    "subject_id": "ipv4",
+    "object_id": "ipv4_header",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.5704028606414795
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "belongs_to",
+    "object": "IPv4",
+    "subject_id": "ipv4_header",
+    "object_id": "ipv4",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.5701994895935059
+  },
+  {
+    "subject": "ip_rcv_finish",
+    "predicate": "performs_lookup_in",
+    "object": "routing subsystem",
+    "subject_id": "ip_rcv_finish",
+    "object_id": "routing_subsystem",
+    "subject_description": "A method executed if a packet is not discarded by the hook callback, performing a lookup in the routing subsystem.",
+    "object_description": "A subsystem where a lookup is performed for each packet to decide whether it should be forwarded and on which interface it should be sent.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.5643866658210754
+  },
+  {
+    "subject": "ttl",
+    "predicate": "is_field_in",
+    "object": "IPv4 header",
+    "subject_id": "ttl",
+    "object_id": "ipv4_header",
+    "subject_description": "Field of the IPv4 header decremented by 1 in each forwarding device; when it reaches 0 the packet is discarded.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.5631527900695801
+  },
+  {
+    "subject": "ip_rcv_finish",
+    "predicate": "performs",
+    "object": "routing lookup",
+    "subject_id": "ip_rcv_finish",
+    "object_id": "routing_lookup",
+    "subject_description": "A method executed if a packet is not discarded by the hook callback, performing a lookup in the routing subsystem.",
+    "object_description": "Lookup in the routing subsystem for each packet, which builds a dst_entry and decides forwarding and outgoing interface.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.562974214553833
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "is_a",
+    "object": "L3 header",
+    "subject_id": "ipv4_header",
+    "object_id": "l3_header",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "The network header fetched from an SKB by calling the skb_network_header() method.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.5610097646713257
+  },
+  {
+    "subject": "packet",
+    "predicate": "traverses",
+    "object": "networking stack",
+    "subject_id": "packet",
+    "object_id": "networking_stack",
+    "subject_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "object_description": "Traversed by packets along either the receive path or the transmit path.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.5593383312225342
+  },
+  {
+    "subject": "packet",
+    "predicate": "passed_to",
+    "object": "network device driver",
+    "subject_id": "packet",
+    "object_id": "network_device_driver",
+    "subject_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "object_description": "A driver that allocates an SKB upon receiving a packet on the wire and typically calls eth_type_trans() in its Rx path.",
+    "description": "",
+    "perspective": "Driver level reception",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.5589696168899536
+  },
+  {
+    "subject": "IPv4",
+    "predicate": "requires",
+    "object": "fragmentation",
+    "subject_id": "ipv4",
+    "object_id": "fragmentation",
+    "subject_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "object_description": "Splitting a large packet into smaller ones before it is sent; it can be required by the MTU of the network device.",
+    "description": "",
+    "perspective": "Driver level reception",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.5538755655288696
+  },
+  {
+    "subject": "ttl",
+    "predicate": "is_member_of",
+    "object": "IPv4 header",
+    "subject_id": "ttl",
+    "object_id": "ipv4_header",
+    "subject_description": "Field of the IPv4 header decremented by 1 in each forwarding device; when it reaches 0 the packet is discarded.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.5527594685554504
+  },
+  {
+    "subject": "network device driver",
+    "predicate": "passes",
+    "object": "packet",
+    "subject_id": "network_device_driver",
+    "object_id": "packet",
+    "subject_description": "A driver that allocates an SKB upon receiving a packet on the wire and typically calls eth_type_trans() in its Rx path.",
+    "object_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "description": "",
+    "perspective": "Driver level reception",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.5492595434188843
   },
   {
     "subject": "routing lookup",
@@ -2092,51 +484,303 @@
     "object": "forwarding decision",
     "subject_id": "routing_lookup",
     "object_id": "forwarding_decision",
-    "perspective": "IP Layer Input Processing",
+    "subject_description": "Lookup in the routing subsystem for each packet, which builds a dst_entry and decides forwarding and outgoing interface.",
+    "object_description": "Decision on whether a packet should be forwarded, taken from the result of the routing lookup.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
     "edge_type": "original",
     "source_ids": [
       "d5"
     ],
-    "score": null
+    "score": 0.541806697845459
   },
   {
-    "subject": "NF_INET_PRE_ROUTING",
-    "predicate": "occurs_before",
-    "object": "routing lookup",
-    "subject_id": "nf_inet_pre_routing",
-    "object_id": "routing_lookup",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "routing lookup",
-    "predicate": "builds",
-    "object": "dst_entry",
-    "subject_id": "routing_lookup",
-    "object_id": "dst_entry",
-    "perspective": "IP Layer Input Processing",
+    "subject": "ip_rcv",
+    "predicate": "passes_packet_to",
+    "object": "NF_INET_PRE_ROUTING",
+    "subject_id": "ip_rcv",
+    "object_id": "nf_inet_pre_routing",
+    "subject_description": "A method that handles IPv4 packets, performs sanity checks, and forwards packets to an NF_INET_PRE_ROUTING hook callback.",
+    "object_description": "The first netfilter hook point of a received packet, occurring before a routing lookup is performed.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
     "edge_type": "original",
     "source_ids": [
       "d7"
     ],
-    "score": null
+    "score": 0.5399149656295776
   },
   {
-    "subject": "routing subsystem",
-    "predicate": "performs",
-    "object": "routing lookup",
-    "subject_id": "routing_subsystem",
-    "object_id": "routing_lookup",
-    "perspective": "IP Layer Input Processing",
+    "subject": "ip_rcv",
+    "predicate": "handles",
+    "object": "IPv4 packet",
+    "subject_id": "ip_rcv",
+    "object_id": "ipv4_packet",
+    "subject_description": "A method that handles IPv4 packets, performs sanity checks, and forwards packets to an NF_INET_PRE_ROUTING hook callback.",
+    "object_description": "Packet of the IPv4 protocol, handled by the ip_rcv method when received.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.5384947061538696
+  },
+  {
+    "subject": "routing lookup",
+    "predicate": "determines",
+    "object": "outgoing interface",
+    "subject_id": "routing_lookup",
+    "object_id": "outgoing_interface",
+    "subject_description": "Lookup in the routing subsystem for each packet, which builds a dst_entry and decides forwarding and outgoing interface.",
+    "object_description": "Interface on which a packet is sent, determined by the routing lookup.",
+    "description": "",
+    "perspective": "Across all",
     "edge_type": "original",
     "source_ids": [
       "d5"
     ],
-    "score": null
+    "score": 0.5357474088668823
+  },
+  {
+    "subject": "UDPv4 packet",
+    "predicate": "is_a",
+    "object": "IPv4 packet",
+    "subject_id": "udpv4_packet",
+    "object_id": "ipv4_packet",
+    "subject_description": "An example of an IPv4 packet consisting of an Ethernet header, an IPv4 header, a UDPv4 header, and payload.",
+    "object_description": "Packet of the IPv4 protocol, handled by the ip_rcv method when received.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.5356508493423462
+  },
+  {
+    "subject": "network device driver",
+    "predicate": "calls",
+    "object": "eth_type_trans",
+    "subject_id": "network_device_driver",
+    "object_id": "eth_type_trans",
+    "subject_description": "A driver that allocates an SKB upon receiving a packet on the wire and typically calls eth_type_trans() in its Rx path.",
+    "object_description": "Kernel method called in the Rx path of Ethernet drivers that sets pkt_type and the protocol field and advances skb->data past the Ethernet header.",
+    "description": "",
+    "perspective": "Driver level reception",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.5324927568435669
+  },
+  {
+    "subject": "network device driver",
+    "predicate": "calls",
+    "object": "netdev_alloc_skb",
+    "subject_id": "network_device_driver",
+    "object_id": "netdev_alloc_skb",
+    "subject_description": "A driver that allocates an SKB upon receiving a packet on the wire and typically calls eth_type_trans() in its Rx path.",
+    "object_description": "Method called by the network device driver to allocate an SKB when a packet is received.",
+    "description": "",
+    "perspective": "Driver level reception",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.5287726521492004
+  },
+  {
+    "subject": "routing table",
+    "predicate": "organized_in",
+    "object": "IPv4 Routing Subsystem",
+    "subject_id": "routing_table",
+    "object_id": "ipv4_routing_subsystem",
+    "subject_description": "Tables whose organization is covered within the IPv4 routing subsystem.",
+    "object_description": "A subsystem where lookups are performed, routing tables are organized, optimizations are used, and the IPv4 routing cache was removed.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.5253674983978271
+  },
+  {
+    "subject": "UDPv4 packet",
+    "predicate": "includes",
+    "object": "IPv4 header",
+    "subject_id": "udpv4_packet",
+    "object_id": "ipv4_header",
+    "subject_description": "An example of an IPv4 packet consisting of an Ethernet header, an IPv4 header, a UDPv4 header, and payload.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.5247456431388855
+  },
+  {
+    "subject": "IPv4 routing cache",
+    "predicate": "removed_from",
+    "object": "IPv4 Routing Subsystem",
+    "subject_id": "ipv4_routing_cache",
+    "object_id": "ipv4_routing_subsystem",
+    "subject_description": "A routing cache associated with the IPv4 routing subsystem whose removal is discussed.",
+    "object_description": "A subsystem where lookups are performed, routing tables are organized, optimizations are used, and the IPv4 routing cache was removed.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.5180580615997314
+  },
+  {
+    "subject": "multicast routing",
+    "predicate": "is_topic_of",
+    "object": "IPv4 Routing Subsystem",
+    "subject_id": "multicast_routing",
+    "object_id": "ipv4_routing_subsystem",
+    "subject_description": "Case where the host acts as a multicast router and forwards multicast traffic, together with a userspace routing daemon.",
+    "object_description": "A subsystem where lookups are performed, routing tables are organized, optimizations are used, and the IPv4 routing cache was removed.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.5171343684196472
+  },
+  {
+    "subject": "packet",
+    "predicate": "traverses",
+    "object": "Linux Kernel Networking stack",
+    "subject_id": "packet",
+    "object_id": "linux_kernel_networking_stack",
+    "subject_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "object_description": "The networking stack in which the traversal of an SKB can be influenced by information fetched from an attached network device.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d4"
+    ],
+    "score": 0.5165679454803467
+  },
+  {
+    "subject": "UDPv4 packet",
+    "predicate": "includes",
+    "object": "Ethernet header",
+    "subject_id": "udpv4_packet",
+    "object_id": "ethernet_header",
+    "subject_description": "An example of an IPv4 packet consisting of an Ethernet header, an IPv4 header, a UDPv4 header, and payload.",
+    "object_description": "Layer 2 header at the start of each Ethernet packet, 14 bytes long, holding the Ethernet type and the source and destination MAC addresses.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.5161871910095215
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "Rx path",
+    "subject_id": "ipv6",
+    "object_id": "rx_path",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "The reception path of Ethernet network drivers where eth_type_trans() is called.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.5147509574890137
+  },
+  {
+    "subject": "packet",
+    "predicate": "handled_by",
+    "object": "netfilter hook",
+    "subject_id": "packet",
+    "object_id": "netfilter_hook",
+    "subject_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "object_description": "A callback of the netfilter subsystem registered at points in the network stack to handle packets and return verdicts.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.5127365589141846
+  },
+  {
+    "subject": "UDPv4 packet",
+    "predicate": "includes",
+    "object": "UDPv4 header",
+    "subject_id": "udpv4_packet",
+    "object_id": "udpv4_header",
+    "subject_description": "An example of an IPv4 packet consisting of an Ethernet header, an IPv4 header, a UDPv4 header, and payload.",
+    "object_description": "Layer 4 header of a UDP packet over IPv4, 8 bytes.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.5125306844711304
+  },
+  {
+    "subject": "UDPv4 header",
+    "predicate": "has_size",
+    "object": "8 bytes",
+    "subject_id": "udpv4_header",
+    "object_id": "8_bytes",
+    "subject_description": "Layer 4 header of a UDP packet over IPv4, 8 bytes.",
+    "object_description": "Size of a UDPv4 header (Layer 4).",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.5077532529830933
+  },
+  {
+    "subject": "packet",
+    "predicate": "interacts_with",
+    "object": "networking layers",
+    "subject_id": "packet",
+    "object_id": "networking_layers",
+    "subject_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "object_description": "Layers that interact with the packet during its traversal in the Linux Kernel Networking stack.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d4"
+    ],
+    "score": 0.5015157461166382
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has",
+    "object": "checksum",
+    "subject_id": "ipv4_header",
+    "object_id": "checksum",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "A mechanism to verify that a packet was not damaged in transit by calculating a hash from the packet and attaching it to the packet.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.5014839172363281
   },
   {
     "subject": "NF_INET_PRE_ROUTING",
@@ -2144,64 +788,95 @@
     "object": "routing subsystem",
     "subject_id": "nf_inet_pre_routing",
     "object_id": "routing_subsystem",
-    "perspective": "IP Layer Input Processing",
+    "subject_description": "The first netfilter hook point of a received packet, occurring before a routing lookup is performed.",
+    "object_description": "A subsystem where a lookup is performed for each packet to decide whether it should be forwarded and on which interface it should be sent.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
     "edge_type": "original",
     "source_ids": [
       "d5"
     ],
-    "score": null
+    "score": 0.5004935264587402
   },
   {
-    "subject": "routing subsystem",
-    "predicate": "builds",
-    "object": "dst_entry",
-    "subject_id": "routing_subsystem",
-    "object_id": "dst_entry",
-    "perspective": "IP Layer Input Processing",
+    "subject": "iproute2",
+    "predicate": "is_based_on",
+    "object": "Netlink sockets",
+    "subject_id": "iproute2",
+    "object_id": "netlink_sockets",
+    "subject_description": "Userspace package based on netlink sockets, used to configure networking in the kernel.",
+    "object_description": "A mechanism providing bidirectional communication between userspace and the kernel, used by the networking subsystem and other subsystems.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
     "edge_type": "original",
     "source_ids": [
-      "d7"
+      "d8"
     ],
-    "score": null
+    "score": 0.49986743927001953
   },
   {
-    "subject": "NF_ACCEPT",
-    "predicate": "allows",
-    "object": "continued packet traversal",
-    "subject_id": "nf_accept",
-    "object_id": "continued_packet_traversal",
-    "perspective": "IP Layer Input Processing",
-    "edge_type": "original",
-    "source_ids": [
-      "d5"
-    ],
-    "score": null
-  },
-  {
-    "subject": "NF_ACCEPT",
-    "predicate": "lets_continue",
+    "subject": "NF_INET_PRE_ROUTING",
+    "predicate": "is_first_hook_point_for",
     "object": "packet",
-    "subject_id": "nf_accept",
+    "subject_id": "nf_inet_pre_routing",
     "object_id": "packet",
-    "perspective": "IP Layer Input Processing",
+    "subject_description": "The first netfilter hook point of a received packet, occurring before a routing lookup is performed.",
+    "object_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "description": "",
+    "perspective": "Initial stack processing",
     "edge_type": "original",
     "source_ids": [
       "d5"
     ],
-    "score": null
+    "score": 0.4992792308330536
   },
   {
-    "subject": "NF_ACCEPT",
-    "predicate": "continues_traversal_of",
-    "object": "packet",
-    "subject_id": "nf_accept",
-    "object_id": "packet",
-    "perspective": "IP Layer Input Processing",
+    "subject": "eth_type_trans",
+    "predicate": "is_called_in",
+    "object": "Rx path",
+    "subject_id": "eth_type_trans",
+    "object_id": "rx_path",
+    "subject_description": "Kernel method called in the Rx path of Ethernet drivers that sets pkt_type and the protocol field and advances skb->data past the Ethernet header.",
+    "object_description": "The reception path of Ethernet network drivers where eth_type_trans() is called.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
     "edge_type": "original",
     "source_ids": [
-      "d5"
+      "d6"
     ],
-    "score": null
+    "score": 0.4977208375930786
+  },
+  {
+    "subject": "packet header",
+    "predicate": "includes",
+    "object": "L3 header",
+    "subject_id": "packet_header",
+    "object_id": "l3_header",
+    "subject_description": "A header in the SKB that can be added or removed during packet traversal in the network stack.",
+    "object_description": "The network header fetched from an SKB by calling the skb_network_header() method.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.4969181418418884
+  },
+  {
+    "subject": "eth_type_trans",
+    "predicate": "sets",
+    "object": "PACKET_HOST",
+    "subject_id": "eth_type_trans",
+    "object_id": "packet_host",
+    "subject_description": "Kernel method called in the Rx path of Ethernet drivers that sets pkt_type and the protocol field and advances skb->data past the Ethernet header.",
+    "object_description": "The value to which pkt_type is set when the destination Ethernet address is the address of the local host.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.4953283667564392
   },
   {
     "subject": "multicast routing",
@@ -2209,77 +884,685 @@
     "object": "multicast packet",
     "subject_id": "multicast_routing",
     "object_id": "multicast_packet",
-    "perspective": "IP Layer Input Processing",
+    "subject_description": "Case where the host acts as a multicast router and forwards multicast traffic, together with a userspace routing daemon.",
+    "object_description": "A packet classification that encompasses ICMPv6 requests sent by the NDISC protocol.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
     "edge_type": "original",
     "source_ids": [
       "d5"
     ],
-    "score": null
+    "score": 0.49527063965797424
   },
   {
-    "subject": "ICMPv6 request",
-    "predicate": "are",
-    "object": "multicast packet",
-    "subject_id": "icmpv6_request",
-    "object_id": "multicast_packet",
-    "perspective": "IP Layer Input Processing",
+    "subject": "IPv4 address",
+    "predicate": "has_size",
+    "object": "32 bit",
+    "subject_id": "ipv4_address",
+    "object_id": "32_bit",
+    "subject_description": "The network address used in IPv4, having a length of only 32 bit.",
+    "object_description": "Length of an IPv4 address, which limits the IPv4 address space.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.49484992027282715
+  },
+  {
+    "subject": "IPv4 address",
+    "predicate": "has_length",
+    "object": "32 bit",
+    "subject_id": "ipv4_address",
+    "object_id": "32_bit",
+    "subject_description": "The network address used in IPv4, having a length of only 32 bit.",
+    "object_description": "Length of an IPv4 address, which limits the IPv4 address space.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.4940827488899231
+  },
+  {
+    "subject": "ip_rcv",
+    "predicate": "performs",
+    "object": "sanity checks",
+    "subject_id": "ip_rcv",
+    "object_id": "sanity_checks",
+    "subject_description": "A method that handles IPv4 packets, performs sanity checks, and forwards packets to an NF_INET_PRE_ROUTING hook callback.",
+    "object_description": "Checks done by ip_rcv on a received IPv4 packet before moving on.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.4862158000469208
+  },
+  {
+    "subject": "Layer 4 socket",
+    "predicate": "create",
+    "object": "locally generated packets",
+    "subject_id": "layer_4_socket",
+    "object_id": "locally_generated_packets",
+    "subject_description": "Sockets (for example TCP or UDP sockets) created by userspace applications that generate local packets.",
+    "object_description": "Packets created by Layer 4 sockets on the local host and passed to the network layer, then to the device driver.",
+    "description": "",
+    "perspective": "Driver level reception",
     "edge_type": "original",
     "source_ids": [
       "d8"
     ],
-    "score": null
+    "score": 0.4845350384712219
   },
   {
-    "subject": "ICMPv6 request",
-    "predicate": "is_a",
-    "object": "multicast packet",
-    "subject_id": "icmpv6_request",
-    "object_id": "multicast_packet",
-    "perspective": "IP Layer Input Processing",
+    "subject": "IPv6",
+    "predicate": "is_protocol_of",
+    "object": "network layer",
+    "subject_id": "ipv6",
+    "object_id": "network_layer",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "Layer 3 of the stack, which is IPv4 or IPv6; received packets are passed to it by the device driver.",
+    "description": "",
+    "perspective": "Across all",
     "edge_type": "original",
     "source_ids": [
-      "d8"
+      "d7"
     ],
-    "score": null
+    "score": 0.484121173620224
   },
   {
-    "subject": "NDISC",
-    "predicate": "relies_on",
-    "object": "ICMPv6 request",
-    "subject_id": "ndisc",
-    "object_id": "icmpv6_request",
-    "perspective": "IP Layer Input Processing",
+    "subject": "packet",
+    "predicate": "interacts_with",
+    "object": "networking subsystem",
+    "subject_id": "packet",
+    "object_id": "networking_subsystem",
+    "subject_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "object_description": "Protocols whose implementation is described in the context of kernel networking.",
+    "description": "",
+    "perspective": "Across all",
     "edge_type": "original",
     "source_ids": [
-      "d8"
+      "d4"
     ],
-    "score": null
+    "score": 0.48160821199417114
   },
   {
-    "subject": "NDISC",
-    "predicate": "relies_on_sending",
-    "object": "ICMPv6 request",
-    "subject_id": "ndisc",
-    "object_id": "icmpv6_request",
-    "perspective": "IP Layer Input Processing",
+    "subject": "NF_INET_PRE_ROUTING",
+    "predicate": "occurs_before",
+    "object": "routing lookup",
+    "subject_id": "nf_inet_pre_routing",
+    "object_id": "routing_lookup",
+    "subject_description": "The first netfilter hook point of a received packet, occurring before a routing lookup is performed.",
+    "object_description": "Lookup in the routing subsystem for each packet, which builds a dst_entry and decides forwarding and outgoing interface.",
+    "description": "",
+    "perspective": "Across all",
     "edge_type": "original",
     "source_ids": [
-      "d8"
+      "d5"
     ],
-    "score": null
+    "score": 0.481083482503891
   },
   {
-    "subject": "NDISC",
-    "predicate": "is_used_in",
+    "subject": "eth_type_trans",
+    "predicate": "sets",
+    "object": "PACKET_BROADCAST",
+    "subject_id": "eth_type_trans",
+    "object_id": "packet_broadcast",
+    "subject_description": "Kernel method called in the Rx path of Ethernet drivers that sets pkt_type and the protocol field and advances skb->data past the Ethernet header.",
+    "object_description": "The value to which pkt_type is set when the destination Ethernet address is a broadcast address.",
+    "description": "",
+    "perspective": "Driver level reception",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.47752511501312256
+  },
+  {
+    "subject": "dev_add_pack()",
+    "predicate": "registers",
+    "object": "IPv4 protocol handler",
+    "subject_id": "dev_add_pack",
+    "object_id": "ipv4_protocol_handler",
+    "subject_description": "A method used to register the IPv4 and IPv6 protocol handlers.",
+    "object_description": "The protocol handler for IPv4 that is registered with the dev_add_pack() method.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.475912868976593
+  },
+  {
+    "subject": "NF_INET_PRE_ROUTING",
+    "predicate": "is_hook_point_of",
+    "object": "netfilter subsystem",
+    "subject_id": "nf_inet_pre_routing",
+    "object_id": "netfilter_subsystem",
+    "subject_description": "The first netfilter hook point of a received packet, occurring before a routing lookup is performed.",
+    "object_description": "A kernel subsystem providing five hook points in the network stack, serving as the infrastructure for iptables and containing a connection tracking layer.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.47350871562957764
+  },
+  {
+    "subject": "routing subsystem",
+    "predicate": "performs",
+    "object": "routing lookup",
+    "subject_id": "routing_subsystem",
+    "object_id": "routing_lookup",
+    "subject_description": "A subsystem where a lookup is performed for each packet to decide whether it should be forwarded and on which interface it should be sent.",
+    "object_description": "Lookup in the routing subsystem for each packet, which builds a dst_entry and decides forwarding and outgoing interface.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.4733197093009949
+  },
+  {
+    "subject": "netfilter hook",
+    "predicate": "returns",
+    "object": "verdict",
+    "subject_id": "netfilter_hook",
+    "object_id": "verdict",
+    "subject_description": "A callback of the netfilter subsystem registered at points in the network stack to handle packets and return verdicts.",
+    "object_description": "The result returned by a netfilter callback that determines the subsequent traversal of a packet in the network stack.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.4652283787727356
+  },
+  {
+    "subject": "connection tracking layer",
+    "predicate": "belongs_to",
+    "object": "netfilter subsystem",
+    "subject_id": "connection_tracking_layer",
+    "object_id": "netfilter_subsystem",
+    "subject_description": "A layer of the netfilter subsystem.",
+    "object_description": "A kernel subsystem providing five hook points in the network stack, serving as the infrastructure for iptables and containing a connection tracking layer.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.46518927812576294
+  },
+  {
+    "subject": "IPv6 header",
+    "predicate": "belongs_to",
     "object": "IPv6",
-    "subject_id": "ndisc",
+    "subject_id": "ipv6_header",
     "object_id": "ipv6",
-    "perspective": "IP Layer Input Processing",
+    "subject_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "object_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.46170613169670105
+  },
+  {
+    "subject": "Ethernet header",
+    "predicate": "consists_of",
+    "object": "destination MAC address",
+    "subject_id": "ethernet_header",
+    "object_id": "destination_mac_address",
+    "subject_description": "Layer 2 header at the start of each Ethernet packet, 14 bytes long, holding the Ethernet type and the source and destination MAC addresses.",
+    "object_description": "A 6-byte field in the Ethernet header that must be known to build an outgoing packet.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.46156978607177734
+  },
+  {
+    "subject": "IPv6 header",
+    "predicate": "has_fixed_length",
+    "object": "40 bytes",
+    "subject_id": "ipv6_header",
+    "object_id": "40_bytes",
+    "subject_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "object_description": "The fixed length of the IPv6 header.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.45887574553489685
+  },
+  {
+    "subject": "IPv6 header",
+    "predicate": "has_size",
+    "object": "40 bytes (fixed)",
+    "subject_id": "ipv6_header",
+    "object_id": "40_bytes_fixed",
+    "subject_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "object_description": "Fixed size of the IPv6 header, which cannot be expanded.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.45645672082901
+  },
+  {
+    "subject": "ttl",
+    "predicate": "triggers_recalculation_of",
+    "object": "checksum",
+    "subject_id": "ttl",
+    "object_id": "checksum",
+    "subject_description": "Field of the IPv4 header decremented by 1 in each forwarding device; when it reaches 0 the packet is discarded.",
+    "object_description": "A mechanism to verify that a packet was not damaged in transit by calculating a hash from the packet and attaching it to the packet.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.4508848786354065
+  },
+  {
+    "subject": "Layer 4 socket",
+    "predicate": "creates",
+    "object": "packet",
+    "subject_id": "layer_4_socket",
+    "object_id": "packet",
+    "subject_description": "Sockets (for example TCP or UDP sockets) created by userspace applications that generate local packets.",
+    "object_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.44957882165908813
+  },
+  {
+    "subject": "Ethernet header",
+    "predicate": "contains",
+    "object": "MAC address",
+    "subject_id": "ethernet_header",
+    "object_id": "mac_address",
+    "subject_description": "Layer 2 header at the start of each Ethernet packet, 14 bytes long, holding the Ethernet type and the source and destination MAC addresses.",
+    "object_description": "A 48-bit address assigned to each Ethernet network interface, provided by the manufacturer, which can be changed by userspace commands.",
+    "description": "",
+    "perspective": "Driver level reception",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.4466537535190582
+  },
+  {
+    "subject": "dev_add_pack()",
+    "predicate": "registers",
+    "object": "IPv6 protocol handler",
+    "subject_id": "dev_add_pack",
+    "object_id": "ipv6_protocol_handler",
+    "subject_description": "A method used to register the IPv4 and IPv6 protocol handlers.",
+    "object_description": "The protocol handler for IPv6 that is registered with the dev_add_pack() method.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.4466513395309448
+  },
+  {
+    "subject": "eth_type_trans",
+    "predicate": "advances",
+    "object": "skb->data",
+    "subject_id": "eth_type_trans",
+    "object_id": "skb_data",
+    "subject_description": "Kernel method called in the Rx path of Ethernet drivers that sets pkt_type and the protocol field and advances skb->data past the Ethernet header.",
+    "object_description": "A data pointer of the SKB that points to the header of the layer in which the packet currently resides.",
+    "description": "",
+    "perspective": "Driver level reception",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.4413922429084778
+  },
+  {
+    "subject": "NAT",
+    "predicate": "uses",
+    "object": "callback",
+    "subject_id": "nat",
+    "object_id": "callback",
+    "subject_description": "A mechanism used by organizations to provide local addresses to their hosts in IPv4.",
+    "object_description": "A mechanism used by Connection Tracking and NAT.",
+    "description": "",
+    "perspective": "Driver level reception",
     "edge_type": "original",
     "source_ids": [
       "d3"
     ],
-    "score": null
+    "score": 0.44053030014038086
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has_header",
+    "object": "IPv6 header",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_header",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.44043564796447754
+  },
+  {
+    "subject": "NF_ACCEPT",
+    "predicate": "continues_traversal_of",
+    "object": "packet",
+    "subject_id": "nf_accept",
+    "object_id": "packet",
+    "subject_description": "Netfilter verdict value: the packet continues its traversal as usual.",
+    "object_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.44004982709884644
+  },
+  {
+    "subject": "checksum",
+    "predicate": "is_member_of",
+    "object": "IPv4 header",
+    "subject_id": "checksum",
+    "object_id": "ipv4_header",
+    "subject_description": "A mechanism to verify that a packet was not damaged in transit by calculating a hash from the packet and attaching it to the packet.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.4397832453250885
+  },
+  {
+    "subject": "dev_add_pack()",
+    "predicate": "semantically_related_to",
+    "object": "IPv6",
+    "subject_id": "dev_add_pack",
+    "object_id": "ipv6",
+    "subject_description": "A method used to register the IPv4 and IPv6 protocol handlers.",
+    "object_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers. A method used to register the IPv4 and IPv6 protocol handlers.",
+    "perspective": "Initial stack processing",
+    "edge_type": "semantic_bridge",
+    "source_ids": [],
+    "score": 0.43682634830474854
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "IPv6 header",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_header",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.4359108507633209
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has",
+    "object": "IPv6 header",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_header",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "Layer 3 header of an IPv6 packet, fixed length of 40 bytes, with the hop_limit field.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.43505436182022095
+  },
+  {
+    "subject": "NF_ACCEPT",
+    "predicate": "is_a",
+    "object": "verdict",
+    "subject_id": "nf_accept",
+    "object_id": "verdict",
+    "subject_description": "Netfilter verdict value: the packet continues its traversal as usual.",
+    "object_description": "The result returned by a netfilter callback that determines the subsequent traversal of a packet in the network stack.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.43479448556900024
+  },
+  {
+    "subject": "NAT",
+    "predicate": "provides_local_addresses_for",
+    "object": "IPv4",
+    "subject_id": "nat",
+    "object_id": "ipv4",
+    "subject_description": "A mechanism used by organizations to provide local addresses to their hosts in IPv4.",
+    "object_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.4342445433139801
+  },
+  {
+    "subject": "IP options",
+    "predicate": "added_to",
+    "object": "IPv4 header",
+    "subject_id": "ip_options",
+    "object_id": "ipv4_header",
+    "subject_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.434140145778656
+  },
+  {
+    "subject": "netfilter hook",
+    "predicate": "can_influence",
+    "object": "packet traversal",
+    "subject_id": "netfilter_hook",
+    "object_id": "packet_traversal",
+    "subject_description": "A callback of the netfilter subsystem registered at points in the network stack to handle packets and return verdicts.",
+    "object_description": "The processing path of a packet that can be influenced by netfilter hooks and the IPsec subsystem.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.4316590428352356
+  },
+  {
+    "subject": "skb->data",
+    "predicate": "points_to",
+    "object": "Ethernet header",
+    "subject_id": "skb_data",
+    "object_id": "ethernet_header",
+    "subject_description": "A data pointer of the SKB that points to the header of the layer in which the packet currently resides.",
+    "object_description": "Layer 2 header at the start of each Ethernet packet, 14 bytes long, holding the Ethernet type and the source and destination MAC addresses.",
+    "description": "",
+    "perspective": "Driver level reception",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.430279016494751
+  },
+  {
+    "subject": "netdev_alloc_skb",
+    "predicate": "allocates",
+    "object": "sk_buff",
+    "subject_id": "netdev_alloc_skb",
+    "object_id": "sk_buff",
+    "subject_description": "Method called by the network device driver to allocate an SKB when a packet is received.",
+    "object_description": "A packet structure in the Linux Kernel Networking stack that has a dev member and an associated sock object when transmitted.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.43016403913497925
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_minimum_length",
+    "object": "20 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "20_bytes",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "The minimum length of an IPv4 header.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.4298885464668274
+  },
+  {
+    "subject": "checksum",
+    "predicate": "depends_on",
+    "object": "IPv4 header",
+    "subject_id": "checksum",
+    "object_id": "ipv4_header",
+    "subject_description": "A mechanism to verify that a packet was not damaged in transit by calculating a hash from the packet and attaching it to the packet.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.4266272187232971
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_minimum_size",
+    "object": "20 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "20_bytes",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "The minimum length of an IPv4 header.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.4263429641723633
+  },
+  {
+    "subject": "multicast packet",
+    "predicate": "processed_by",
+    "object": "host",
+    "subject_id": "multicast_packet",
+    "object_id": "host",
+    "subject_description": "A packet classification that encompasses ICMPv6 requests sent by the NDISC protocol.",
+    "object_description": "Can process packets as part of a group, receive unicast packets, join and leave multicast groups, or be configured as a multicast router.",
+    "description": "",
+    "perspective": "Driver level reception",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.42378827929496765
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has_address",
+    "object": "IPv6 address",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_address",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A type of address discussed as a topic in IPv6 implementation.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.42134881019592285
+  },
+  {
+    "subject": "IP options",
+    "predicate": "expand",
+    "object": "IPv4 header",
+    "subject_id": "ip_options",
+    "object_id": "ipv4_header",
+    "subject_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.4207451343536377
+  },
+  {
+    "subject": "NF_ACCEPT",
+    "predicate": "lets_continue",
+    "object": "packet",
+    "subject_id": "nf_accept",
+    "object_id": "packet",
+    "subject_description": "Netfilter verdict value: the packet continues its traversal as usual.",
+    "object_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.4201391339302063
   },
   {
     "subject": "NDISC",
@@ -2287,11 +1570,1387 @@
     "object": "IPv6",
     "subject_id": "ndisc",
     "object_id": "ipv6",
-    "perspective": "IP Layer Input Processing",
+    "subject_description": "A protocol that handles Neighbor Discovery in IPv6 by relying on sending ICMPv6 requests.",
+    "object_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "description": "",
+    "perspective": "Across all",
     "edge_type": "original",
     "source_ids": [
       "d8"
     ],
-    "score": null
+    "score": 0.4191579818725586
+  },
+  {
+    "subject": "ICMPv6 request",
+    "predicate": "are",
+    "object": "multicast packet",
+    "subject_id": "icmpv6_request",
+    "object_id": "multicast_packet",
+    "subject_description": "Requests used by the NDISC protocol in IPv6, which are in fact multicast packets.",
+    "object_description": "A packet classification that encompasses ICMPv6 requests sent by the NDISC protocol.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.4159432649612427
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_size",
+    "object": "20 to 60 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "20_to_60_bytes",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "Size range of an IPv4 header: 20 bytes minimum, up to 60 bytes when IP options are added.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.4154871702194214
+  },
+  {
+    "subject": "IPv6 address",
+    "predicate": "has_size",
+    "object": "128 bit",
+    "subject_id": "ipv6_address",
+    "object_id": "128_bit",
+    "subject_description": "A type of address discussed as a topic in IPv6 implementation.",
+    "object_description": "Length of an IPv6 address, which gives IPv6 a huge address space compared to IPv4.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.4145463705062866
+  },
+  {
+    "subject": "IPv6 address",
+    "predicate": "has_length",
+    "object": "128 bit",
+    "subject_id": "ipv6_address",
+    "object_id": "128_bit",
+    "subject_description": "A type of address discussed as a topic in IPv6 implementation.",
+    "object_description": "Length of an IPv6 address, which gives IPv6 a huge address space compared to IPv4.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.4133155941963196
+  },
+  {
+    "subject": "netfilter subsystem",
+    "predicate": "features",
+    "object": "Connection Tracking",
+    "subject_id": "netfilter_subsystem",
+    "object_id": "connection_tracking",
+    "subject_description": "A kernel subsystem providing five hook points in the network stack, serving as the infrastructure for iptables and containing a connection tracking layer.",
+    "object_description": "A feature in the netfilter subsystem that uses callbacks.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.4129733443260193
+  },
+  {
+    "subject": "ICMPv6 request",
+    "predicate": "is_a",
+    "object": "multicast packet",
+    "subject_id": "icmpv6_request",
+    "object_id": "multicast_packet",
+    "subject_description": "Requests used by the NDISC protocol in IPv6, which are in fact multicast packets.",
+    "object_description": "A packet classification that encompasses ICMPv6 requests sent by the NDISC protocol.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.4123387634754181
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "uses",
+    "object": "extension headers",
+    "subject_id": "ipv6",
+    "object_id": "extension_headers",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A mechanism in IPv6 that is much more efficient than IPv4 IP options in terms of performance.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.4112996459007263
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "has",
+    "object": "IPv6 address",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_address",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A type of address discussed as a topic in IPv6 implementation.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.40871310234069824
+  },
+  {
+    "subject": "netfilter hook",
+    "predicate": "belongs_to",
+    "object": "netfilter subsystem",
+    "subject_id": "netfilter_hook",
+    "object_id": "netfilter_subsystem",
+    "subject_description": "A callback of the netfilter subsystem registered at points in the network stack to handle packets and return verdicts.",
+    "object_description": "A kernel subsystem providing five hook points in the network stack, serving as the infrastructure for iptables and containing a connection tracking layer.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.4082682132720947
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "IPv6 address",
+    "subject_id": "ipv6",
+    "object_id": "ipv6_address",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A type of address discussed as a topic in IPv6 implementation.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.40822190046310425
+  },
+  {
+    "subject": "IP options",
+    "predicate": "expands",
+    "object": "IPv4 header",
+    "subject_id": "ip_options",
+    "object_id": "ipv4_header",
+    "subject_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "object_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.4056633710861206
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_maximum_size",
+    "object": "60 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "60_bytes",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "The maximum size of an IPv4 header when IP options are added.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.40525126457214355
+  },
+  {
+    "subject": "IPv4 header",
+    "predicate": "has_maximum_length",
+    "object": "60 bytes",
+    "subject_id": "ipv4_header",
+    "object_id": "60_bytes",
+    "subject_description": "A header that is variable in length from a minimum of 20 bytes to 60 bytes due to IP options.",
+    "object_description": "The maximum size of an IPv4 header when IP options are added.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.40447986125946045
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "is_used_in",
+    "object": "IPv6",
+    "subject_id": "ndisc",
+    "object_id": "ipv6",
+    "subject_description": "A protocol that handles Neighbor Discovery in IPv6 by relying on sending ICMPv6 requests.",
+    "object_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.4038732945919037
+  },
+  {
+    "subject": "ARP",
+    "predicate": "operates_in",
+    "object": "IPv4",
+    "subject_id": "arp",
+    "object_id": "ipv4",
+    "subject_description": "Address Resolution Protocol used in IPv4 to find a MAC address from an IP address, by sending broadcast requests.",
+    "object_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.4037463366985321
+  },
+  {
+    "subject": "userspace application",
+    "predicate": "creates",
+    "object": "packet",
+    "subject_id": "userspace_application",
+    "object_id": "packet",
+    "subject_description": "An application that creates packets using the Sockets API.",
+    "object_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.40077143907546997
+  },
+  {
+    "subject": "netfilter subsystem",
+    "predicate": "features",
+    "object": "IP tables",
+    "subject_id": "netfilter_subsystem",
+    "object_id": "ip_tables",
+    "subject_description": "A kernel subsystem providing five hook points in the network stack, serving as the infrastructure for iptables and containing a connection tracking layer.",
+    "object_description": "A component covered in the netfilter subsystem.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.3996541500091553
+  },
+  {
+    "subject": "UDP socket",
+    "predicate": "is_example_of",
+    "object": "Layer 4 socket",
+    "subject_id": "udp_socket",
+    "object_id": "layer_4_socket",
+    "subject_description": "An example of a Layer 4 socket that creates packets generated by the local host.",
+    "object_description": "Sockets (for example TCP or UDP sockets) created by userspace applications that generate local packets.",
+    "description": "",
+    "perspective": "Driver level reception",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.3970066010951996
+  },
+  {
+    "subject": "ARP",
+    "predicate": "is_used_in",
+    "object": "IPv4",
+    "subject_id": "arp",
+    "object_id": "ipv4",
+    "subject_description": "Address Resolution Protocol used in IPv4 to find a MAC address from an IP address, by sending broadcast requests.",
+    "object_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.39670610427856445
+  },
+  {
+    "subject": "ARP",
+    "predicate": "handles",
+    "object": "Neighbor Discovery",
+    "subject_id": "arp",
+    "object_id": "neighbor_discovery",
+    "subject_description": "Address Resolution Protocol used in IPv4 to find a MAC address from an IP address, by sending broadcast requests.",
+    "object_description": "A process handled by the ARP protocol in IPv4 and by the NDISC protocol in IPv6.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.3958486020565033
+  },
+  {
+    "subject": "socket",
+    "predicate": "generates",
+    "object": "IPv4 packet",
+    "subject_id": "socket",
+    "object_id": "ipv4_packet",
+    "subject_description": "An entity with two main types (datagram and stream) whose kernel implementation consists of struct socket and struct sock.",
+    "object_description": "Packet of the IPv4 protocol, handled by the ip_rcv method when received.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.3948820233345032
+  },
+  {
+    "subject": "NF_ACCEPT",
+    "predicate": "allows",
+    "object": "continued packet traversal",
+    "subject_id": "nf_accept",
+    "object_id": "continued_packet_traversal",
+    "subject_description": "Netfilter verdict value: the packet continues its traversal as usual.",
+    "object_description": "The packet keeps going through the network stack as usual after a netfilter callback accepts it.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.39317119121551514
+  },
+  {
+    "subject": "NF_ACCEPT",
+    "predicate": "is_verdict_of",
+    "object": "netfilter hook",
+    "subject_id": "nf_accept",
+    "object_id": "netfilter_hook",
+    "subject_description": "Netfilter verdict value: the packet continues its traversal as usual.",
+    "object_description": "A callback of the netfilter subsystem registered at points in the network stack to handle packets and return verdicts.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.3920840919017792
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "handles",
+    "object": "Neighbor Discovery",
+    "subject_id": "ndisc",
+    "object_id": "neighbor_discovery",
+    "subject_description": "A protocol that handles Neighbor Discovery in IPv6 by relying on sending ICMPv6 requests.",
+    "object_description": "A process handled by the ARP protocol in IPv4 and by the NDISC protocol in IPv6.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.39205655455589294
+  },
+  {
+    "subject": "IPv6",
+    "predicate": "includes",
+    "object": "extension headers",
+    "subject_id": "ipv6",
+    "object_id": "extension_headers",
+    "subject_description": "Internet Protocol version 6, a network layer protocol with 128-bit addresses, a fixed 40-byte header and extension headers.",
+    "object_description": "A mechanism in IPv6 that is much more efficient than IPv4 IP options in terms of performance.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d3",
+      "d7"
+    ],
+    "score": 0.38621437549591064
+  },
+  {
+    "subject": "network_header",
+    "predicate": "has_type",
+    "object": "sk_buff_data_t",
+    "subject_id": "network_header",
+    "object_id": "sk_buff_data_t",
+    "subject_description": "A field of type sk_buff_data_t declared in include/linux/skbuff.h.",
+    "object_description": "A data type used for tail, end, transport_header, network_header, and mac_header.",
+    "description": "",
+    "perspective": "Initial stack processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.3849821388721466
+  },
+  {
+    "subject": "skb->data pointer",
+    "predicate": "is_member_of",
+    "object": "sk_buff",
+    "subject_id": "skb_data_pointer",
+    "object_id": "sk_buff",
+    "subject_description": "Pointer of the SKB to the header of the layer in which the packet currently resides.",
+    "object_description": "A packet structure in the Linux Kernel Networking stack that has a dev member and an associated sock object when transmitted.",
+    "description": "",
+    "perspective": "Initial stack processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.38370996713638306
+  },
+  {
+    "subject": "TCP socket",
+    "predicate": "is_example_of",
+    "object": "Layer 4 socket",
+    "subject_id": "tcp_socket",
+    "object_id": "layer_4_socket",
+    "subject_description": "An example of a Layer 4 socket that creates packets generated by the local host.",
+    "object_description": "Sockets (for example TCP or UDP sockets) created by userspace applications that generate local packets.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.38239818811416626
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "relies_on",
+    "object": "ICMPv6 request",
+    "subject_id": "ndisc",
+    "object_id": "icmpv6_request",
+    "subject_description": "A protocol that handles Neighbor Discovery in IPv6 by relying on sending ICMPv6 requests.",
+    "object_description": "Requests used by the NDISC protocol in IPv6, which are in fact multicast packets.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.38188064098358154
+  },
+  {
+    "subject": "netfilter subsystem",
+    "predicate": "features",
+    "object": "NAT",
+    "subject_id": "netfilter_subsystem",
+    "object_id": "nat",
+    "subject_description": "A kernel subsystem providing five hook points in the network stack, serving as the infrastructure for iptables and containing a connection tracking layer.",
+    "object_description": "A mechanism used by organizations to provide local addresses to their hosts in IPv4.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.38045090436935425
+  },
+  {
+    "subject": "netfilter subsystem",
+    "predicate": "features",
+    "object": "netfilter hook",
+    "subject_id": "netfilter_subsystem",
+    "object_id": "netfilter_hook",
+    "subject_description": "A kernel subsystem providing five hook points in the network stack, serving as the infrastructure for iptables and containing a connection tracking layer.",
+    "object_description": "A callback of the netfilter subsystem registered at points in the network stack to handle packets and return verdicts.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.3791402578353882
+  },
+  {
+    "subject": "NDISC",
+    "predicate": "relies_on_sending",
+    "object": "ICMPv6 request",
+    "subject_id": "ndisc",
+    "object_id": "icmpv6_request",
+    "subject_description": "A protocol that handles Neighbor Discovery in IPv6 by relying on sending ICMPv6 requests.",
+    "object_description": "Requests used by the NDISC protocol in IPv6, which are in fact multicast packets.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.377020001411438
+  },
+  {
+    "subject": "checksum",
+    "predicate": "verifies",
+    "object": "packet",
+    "subject_id": "checksum",
+    "object_id": "packet",
+    "subject_description": "A mechanism to verify that a packet was not damaged in transit by calculating a hash from the packet and attaching it to the packet.",
+    "object_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "description": "",
+    "perspective": "Driver level reception",
+    "edge_type": "original",
+    "source_ids": [
+      "d4"
+    ],
+    "score": 0.37291255593299866
+  },
+  {
+    "subject": "netfilter subsystem",
+    "predicate": "is_infrastructure_for",
+    "object": "iptables",
+    "subject_id": "netfilter_subsystem",
+    "object_id": "iptables",
+    "subject_description": "A kernel subsystem providing five hook points in the network stack, serving as the infrastructure for iptables and containing a connection tracking layer.",
+    "object_description": "Well-known userspace package whose infrastructure is the kernel netfilter subsystem.",
+    "description": "",
+    "perspective": "Initial stack processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.37285688519477844
+  },
+  {
+    "subject": "IPsec",
+    "predicate": "is_optional_in",
+    "object": "IPv4",
+    "subject_id": "ipsec",
+    "object_id": "ipv4",
+    "subject_description": "Network layer security solution using the ESP and AH protocols, with transport mode and tunnel mode; it can influence packet traversal.",
+    "object_description": "A protocol that implements ICMP, features an Rx and Tx path, IP options, fragmentation, defragmentation, and the task of forwarding packets.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.36941635608673096
+  },
+  {
+    "subject": "NF_HOOK",
+    "predicate": "invokes",
+    "object": "netfilter hook",
+    "subject_id": "nf_hook",
+    "object_id": "netfilter_hook",
+    "subject_description": "A macro that invokes netfilter hook callbacks to handle a packet.",
+    "object_description": "A callback of the netfilter subsystem registered at points in the network stack to handle packets and return verdicts.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.367592453956604
+  },
+  {
+    "subject": "listening socket",
+    "predicate": "handles",
+    "object": "packet",
+    "subject_id": "listening_socket",
+    "object_id": "packet",
+    "subject_description": "Handles packets delivered to the transport layer for local delivery.",
+    "object_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.36705613136291504
+  },
+  {
+    "subject": "extension headers",
+    "predicate": "replace",
+    "object": "IP options",
+    "subject_id": "extension_headers",
+    "object_id": "ip_options",
+    "subject_description": "A mechanism in IPv6 that is much more efficient than IPv4 IP options in terms of performance.",
+    "object_description": "Optional fields that can expand the IPv4 header up to 60 bytes; their processing is complex and heavy for performance.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.36186355352401733
+  },
+  {
+    "subject": "skb_pull()",
+    "predicate": "advances",
+    "object": "skb->data",
+    "subject_id": "skb_pull",
+    "object_id": "skb_data",
+    "subject_description": "A method used to advance the skb->data pointer.",
+    "object_description": "A data pointer of the SKB that points to the header of the layer in which the packet currently resides.",
+    "description": "",
+    "perspective": "Initial stack processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.3565645217895508
+  },
+  {
+    "subject": "skb->data",
+    "predicate": "is_member_of",
+    "object": "sk_buff",
+    "subject_id": "skb_data",
+    "object_id": "sk_buff",
+    "subject_description": "A data pointer of the SKB that points to the header of the layer in which the packet currently resides.",
+    "object_description": "A packet structure in the Linux Kernel Networking stack that has a dev member and an associated sock object when transmitted.",
+    "description": "",
+    "perspective": "Initial stack processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.35037118196487427
+  },
+  {
+    "subject": "kernel networking code",
+    "predicate": "semantically_related_to",
+    "object": "networking layers",
+    "subject_id": "kernel_networking_code",
+    "object_id": "networking_layers",
+    "subject_description": "Code where topics such as locking and synchronization, SMP, and atomic operations may be encountered.",
+    "object_description": "Layers that interact with the packet during its traversal in the Linux Kernel Networking stack.",
+    "description": "Code where topics such as locking and synchronization, SMP, and atomic operations may be encountered. Layers that interact with the packet during its traversal in the Linux Kernel Networking stack.",
+    "perspective": "Initial stack processing",
+    "edge_type": "semantic_bridge",
+    "source_ids": [],
+    "score": 0.3486018478870392
+  },
+  {
+    "subject": "nf_register_hook",
+    "predicate": "registers",
+    "object": "netfilter hook",
+    "subject_id": "nf_register_hook",
+    "object_id": "netfilter_hook",
+    "subject_description": "A method used to register netfilter hook callbacks, invoked for example in netfilter kernel modules.",
+    "object_description": "A callback of the netfilter subsystem registered at points in the network stack to handle packets and return verdicts.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.3458210825920105
+  },
+  {
+    "subject": "networking subsystem",
+    "predicate": "uses",
+    "object": "Netlink sockets",
+    "subject_id": "networking_subsystem",
+    "object_id": "netlink_sockets",
+    "subject_description": "Protocols whose implementation is described in the context of kernel networking.",
+    "object_description": "A mechanism providing bidirectional communication between userspace and the kernel, used by the networking subsystem and other subsystems.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.3433128893375397
+  },
+  {
+    "subject": "Generic netlink sockets",
+    "predicate": "are_advanced_form_of",
+    "object": "Netlink sockets",
+    "subject_id": "generic_netlink_sockets",
+    "object_id": "netlink_sockets",
+    "subject_description": "Advanced form of netlink sockets, met in the kernel networking source code.",
+    "object_description": "A mechanism providing bidirectional communication between userspace and the kernel, used by the networking subsystem and other subsystems.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.3390573263168335
+  },
+  {
+    "subject": "netfilter kernel module",
+    "predicate": "invokes",
+    "object": "nf_register_hooks()",
+    "subject_id": "netfilter_kernel_module",
+    "object_id": "nf_register_hooks",
+    "subject_description": "Kernel modules that invoke nf_register_hook() or nf_register_hooks() to register callbacks.",
+    "object_description": "A method used to register netfilter hook callbacks, invoked for example in netfilter kernel modules.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.3383081555366516
+  },
+  {
+    "subject": "netfilter kernel module",
+    "predicate": "invokes",
+    "object": "nf_register_hook",
+    "subject_id": "netfilter_kernel_module",
+    "object_id": "nf_register_hook",
+    "subject_description": "Kernel modules that invoke nf_register_hook() or nf_register_hooks() to register callbacks.",
+    "object_description": "A method used to register netfilter hook callbacks, invoked for example in netfilter kernel modules.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.3360254764556885
+  },
+  {
+    "subject": "userspace application",
+    "predicate": "uses",
+    "object": "Sockets API",
+    "subject_id": "userspace_application",
+    "object_id": "sockets_api",
+    "subject_description": "An application that creates packets using the Sockets API.",
+    "object_description": "An API used by a userspace application to create packets.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.33493486046791077
+  },
+  {
+    "subject": "IPsec",
+    "predicate": "can_influence",
+    "object": "packet traversal",
+    "subject_id": "ipsec",
+    "object_id": "packet_traversal",
+    "subject_description": "Network layer security solution using the ESP and AH protocols, with transport mode and tunnel mode; it can influence packet traversal.",
+    "object_description": "The processing path of a packet that can be influenced by netfilter hooks and the IPsec subsystem.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.33239635825157166
+  },
+  {
+    "subject": "Generic Segmentation Offload",
+    "predicate": "splits",
+    "object": "large packet",
+    "subject_id": "generic_segmentation_offload",
+    "object_id": "large_packet",
+    "subject_description": "Kernel networking feature, implemented by some hardware vendors, that divides a large packet into smaller ones in the Tx path.",
+    "object_description": "A packet bigger than what can be sent, which can be fragmented or divided by segmentation offload.",
+    "description": "",
+    "perspective": "Driver level reception",
+    "edge_type": "original",
+    "source_ids": [
+      "d4"
+    ],
+    "score": 0.3311735987663269
+  },
+  {
+    "subject": "IEEE 802.11n",
+    "predicate": "features",
+    "object": "packet aggregation",
+    "subject_id": "ieee_802_11n",
+    "object_id": "packet_aggregation",
+    "subject_description": "A wireless standard discussed in connection with packet aggregation.",
+    "object_description": "A feature discussed in the context of IEEE 802.11n.",
+    "description": "",
+    "perspective": "Driver level reception",
+    "edge_type": "original",
+    "source_ids": [
+      "d3"
+    ],
+    "score": 0.3308059573173523
+  },
+  {
+    "subject": "Netlink sockets",
+    "predicate": "are_used_by",
+    "object": "networking subsystem",
+    "subject_id": "netlink_sockets",
+    "object_id": "networking_subsystem",
+    "subject_description": "A mechanism providing bidirectional communication between userspace and the kernel, used by the networking subsystem and other subsystems.",
+    "object_description": "Protocols whose implementation is described in the context of kernel networking.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.329093337059021
+  },
+  {
+    "subject": "nf_register_hooks()",
+    "predicate": "registers",
+    "object": "netfilter hook",
+    "subject_id": "nf_register_hooks",
+    "object_id": "netfilter_hook",
+    "subject_description": "A method used to register netfilter hook callbacks, invoked for example in netfilter kernel modules.",
+    "object_description": "A callback of the netfilter subsystem registered at points in the network stack to handle packets and return verdicts.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.32686373591423035
+  },
+  {
+    "subject": "sk_buff",
+    "predicate": "includes",
+    "object": "packet header",
+    "subject_id": "sk_buff",
+    "object_id": "packet_header",
+    "subject_description": "A packet structure in the Linux Kernel Networking stack that has a dev member and an associated sock object when transmitted.",
+    "object_description": "A header in the SKB that can be added or removed during packet traversal in the network stack.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.32646995782852173
+  },
+  {
+    "subject": "kernel",
+    "predicate": "communicates_using",
+    "object": "Netlink sockets",
+    "subject_id": "kernel",
+    "object_id": "netlink_sockets",
+    "subject_description": "The core system component that engages in bidirectional communication with userspace via netlink sockets.",
+    "object_description": "A mechanism providing bidirectional communication between userspace and the kernel, used by the networking subsystem and other subsystems.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.32599642872810364
+  },
+  {
+    "subject": "Netlink sockets",
+    "predicate": "provides_bidirectional_communication_between",
+    "object": "kernel",
+    "subject_id": "netlink_sockets",
+    "object_id": "kernel",
+    "subject_description": "A mechanism providing bidirectional communication between userspace and the kernel, used by the networking subsystem and other subsystems.",
+    "object_description": "The core system component that engages in bidirectional communication with userspace via netlink sockets.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.32583075761795044
+  },
+  {
+    "subject": "Generic netlink sockets",
+    "predicate": "perceived_as_advanced",
+    "object": "Netlink sockets",
+    "subject_id": "generic_netlink_sockets",
+    "object_id": "netlink_sockets",
+    "subject_description": "Advanced form of netlink sockets, met in the kernel networking source code.",
+    "object_description": "A mechanism providing bidirectional communication between userspace and the kernel, used by the networking subsystem and other subsystems.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.3204382658004761
+  },
+  {
+    "subject": "struct sock",
+    "predicate": "implements",
+    "object": "socket",
+    "subject_id": "struct_sock",
+    "object_id": "socket",
+    "subject_description": "A kernel implementation of sockets that provides an interface to Layer 3.",
+    "object_description": "An entity with two main types (datagram and stream) whose kernel implementation consists of struct socket and struct sock.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.3165563642978668
+  },
+  {
+    "subject": "Netlink sockets",
+    "predicate": "provide_communication_between",
+    "object": "kernel",
+    "subject_id": "netlink_sockets",
+    "object_id": "kernel",
+    "subject_description": "A mechanism providing bidirectional communication between userspace and the kernel, used by the networking subsystem and other subsystems.",
+    "object_description": "The core system component that engages in bidirectional communication with userspace via netlink sockets.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d2"
+    ],
+    "score": 0.31610968708992004
+  },
+  {
+    "subject": "kernel networking code",
+    "predicate": "encounters",
+    "object": "atomic operations",
+    "subject_id": "kernel_networking_code",
+    "object_id": "atomic_operations",
+    "subject_description": "Code where topics such as locking and synchronization, SMP, and atomic operations may be encountered.",
+    "object_description": "A topic not directly related to networking that may be encountered while reading kernel networking code.",
+    "description": "",
+    "perspective": "Initial stack processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d4"
+    ],
+    "score": 0.3156191408634186
+  },
+  {
+    "subject": "dev_kfree_skb()",
+    "predicate": "takes_parameter",
+    "object": "sk_buff",
+    "subject_id": "dev_kfree_skb",
+    "object_id": "sk_buff",
+    "subject_description": "A function called to discard a packet that takes a pointer to an SKB as its single parameter.",
+    "object_description": "A packet structure in the Linux Kernel Networking stack that has a dev member and an associated sock object when transmitted.",
+    "description": "",
+    "perspective": "Initial stack processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.3149868845939636
+  },
+  {
+    "subject": "transport_header",
+    "predicate": "has_type",
+    "object": "sk_buff_data_t",
+    "subject_id": "transport_header",
+    "object_id": "sk_buff_data_t",
+    "subject_description": "A field of type sk_buff_data_t declared in include/linux/skbuff.h.",
+    "object_description": "A data type used for tail, end, transport_header, network_header, and mac_header.",
+    "description": "",
+    "perspective": "Initial stack processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.3136598467826843
+  },
+  {
+    "subject": "fragmentation",
+    "predicate": "applies_to",
+    "object": "large packet",
+    "subject_id": "fragmentation",
+    "object_id": "large_packet",
+    "subject_description": "Splitting a large packet into smaller ones before it is sent; it can be required by the MTU of the network device.",
+    "object_description": "A packet bigger than what can be sent, which can be fragmented or divided by segmentation offload.",
+    "description": "",
+    "perspective": "Driver level reception",
+    "edge_type": "original",
+    "source_ids": [
+      "d5"
+    ],
+    "score": 0.3120347857475281
+  },
+  {
+    "subject": "end",
+    "predicate": "has_type",
+    "object": "sk_buff_data_t",
+    "subject_id": "end",
+    "object_id": "sk_buff_data_t",
+    "subject_description": "A field of type sk_buff_data_t declared in include/linux/skbuff.h.",
+    "object_description": "A data type used for tail, end, transport_header, network_header, and mac_header.",
+    "description": "",
+    "perspective": "Initial stack processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.3084861934185028
+  },
+  {
+    "subject": "MAC address",
+    "predicate": "assigned_to",
+    "object": "Ethernet network interface",
+    "subject_id": "mac_address",
+    "object_id": "ethernet_network_interface",
+    "subject_description": "A 48-bit address assigned to each Ethernet network interface, provided by the manufacturer, which can be changed by userspace commands.",
+    "object_description": "A network interface assigned a 48-bit MAC address provided by the manufacturer.",
+    "description": "",
+    "perspective": "Driver level reception",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.3080317974090576
+  },
+  {
+    "subject": "checksum",
+    "predicate": "attaches_to_packet",
+    "object": "hash",
+    "subject_id": "checksum",
+    "object_id": "hash",
+    "subject_description": "A mechanism to verify that a packet was not damaged in transit by calculating a hash from the packet and attaching it to the packet.",
+    "object_description": "A value calculated from a packet and attached to it by the checksum mechanism.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d4"
+    ],
+    "score": 0.3065209984779358
+  },
+  {
+    "subject": "kfree_skb",
+    "predicate": "takes_parameter",
+    "object": "sk_buff",
+    "subject_id": "kfree_skb",
+    "object_id": "sk_buff",
+    "subject_description": "A function that discards a packet and takes a pointer to an SKB as its single parameter.",
+    "object_description": "A packet structure in the Linux Kernel Networking stack that has a dev member and an associated sock object when transmitted.",
+    "description": "",
+    "perspective": "Initial stack processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.30645751953125
+  },
+  {
+    "subject": "sk",
+    "predicate": "is_member_of",
+    "object": "sk_buff",
+    "subject_id": "sk",
+    "object_id": "sk_buff",
+    "subject_description": "A sock object associated with each transmitted SKB that is set to NULL if the packet is a forwarded packet.",
+    "object_description": "A packet structure in the Linux Kernel Networking stack that has a dev member and an associated sock object when transmitted.",
+    "description": "",
+    "perspective": "Initial stack processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.30130535364151
+  },
+  {
+    "subject": "checksum",
+    "predicate": "calculates",
+    "object": "hash",
+    "subject_id": "checksum",
+    "object_id": "hash",
+    "subject_description": "A mechanism to verify that a packet was not damaged in transit by calculating a hash from the packet and attaching it to the packet.",
+    "object_description": "A value calculated from a packet and attached to it by the checksum mechanism.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d4"
+    ],
+    "score": 0.3007543087005615
+  },
+  {
+    "subject": "sk_buff",
+    "predicate": "represents",
+    "object": "packet",
+    "subject_id": "sk_buff",
+    "object_id": "packet",
+    "subject_description": "A packet structure in the Linux Kernel Networking stack that has a dev member and an associated sock object when transmitted.",
+    "object_description": "Data units generated by the local host, created by Layer 4 sockets or a userspace application, and passed to Layer 3 and then the network device driver for transmission.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.2954007685184479
+  },
+  {
+    "subject": "sk_buff",
+    "predicate": "includes",
+    "object": "packet payload",
+    "subject_id": "sk_buff",
+    "object_id": "packet_payload",
+    "subject_description": "A packet structure in the Linux Kernel Networking stack that has a dev member and an associated sock object when transmitted.",
+    "object_description": "The payload of a packet included in the SKB.",
+    "description": "",
+    "perspective": "Initial stack processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.29037702083587646
+  },
+  {
+    "subject": "block acknowledgment mechanism",
+    "predicate": "is_in",
+    "object": "IEEE 802.11n",
+    "subject_id": "block_acknowledgment_mechanism",
+    "object_id": "ieee_802_11n",
+    "subject_description": "A feature of the wireless subsystem in IEEE 802.11n.",
+    "object_description": "A wireless standard discussed in connection with packet aggregation.",
+    "description": "",
+    "perspective": "Driver level reception",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.28956252336502075
+  },
+  {
+    "subject": "checksum",
+    "predicate": "is_implemented_in",
+    "object": "network device",
+    "subject_id": "checksum",
+    "object_id": "network_device",
+    "subject_description": "A mechanism to verify that a packet was not damaged in transit by calculating a hash from the packet and attaching it to the packet.",
+    "object_description": "Hardware devices in which hardware vendors implement features such as GSO and checksumming.",
+    "description": "",
+    "perspective": "Driver level reception",
+    "edge_type": "original",
+    "source_ids": [
+      "d4"
+    ],
+    "score": 0.2890471816062927
+  },
+  {
+    "subject": "mac_header",
+    "predicate": "has_type",
+    "object": "sk_buff_data_t",
+    "subject_id": "mac_header",
+    "object_id": "sk_buff_data_t",
+    "subject_description": "A field of type sk_buff_data_t declared in include/linux/skbuff.h.",
+    "object_description": "A data type used for tail, end, transport_header, network_header, and mac_header.",
+    "description": "",
+    "perspective": "Initial stack processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.2861216366291046
+  },
+  {
+    "subject": "sk_buff",
+    "predicate": "has_associated",
+    "object": "sk",
+    "subject_id": "sk_buff",
+    "object_id": "sk",
+    "subject_description": "A packet structure in the Linux Kernel Networking stack that has a dev member and an associated sock object when transmitted.",
+    "object_description": "A sock object associated with each transmitted SKB that is set to NULL if the packet is a forwarded packet.",
+    "description": "",
+    "perspective": "Initial stack processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d7"
+    ],
+    "score": 0.27939438819885254
+  },
+  {
+    "subject": "checksum",
+    "predicate": "verifies",
+    "object": "packet integrity",
+    "subject_id": "checksum",
+    "object_id": "packet_integrity",
+    "subject_description": "A mechanism to verify that a packet was not damaged in transit by calculating a hash from the packet and attaching it to the packet.",
+    "object_description": "Property that a packet was not damaged in transit, verified by a checksum.",
+    "description": "",
+    "perspective": "IPv4 parsing and validation",
+    "edge_type": "original",
+    "source_ids": [
+      "d4"
+    ],
+    "score": 0.27753716707229614
+  },
+  {
+    "subject": "HWMP",
+    "predicate": "deals_with",
+    "object": "MAC address",
+    "subject_id": "hwmp",
+    "object_id": "mac_address",
+    "subject_description": "Hybrid Wireless Mesh Protocol, a Layer 2 routing protocol for wireless mesh networks that deals with MAC addresses.",
+    "object_description": "A 48-bit address assigned to each Ethernet network interface, provided by the manufacturer, which can be changed by userspace commands.",
+    "description": "",
+    "perspective": "Driver level reception",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.27611881494522095
+  },
+  {
+    "subject": "struct socket",
+    "predicate": "implements",
+    "object": "socket",
+    "subject_id": "struct_socket",
+    "object_id": "socket",
+    "subject_description": "A kernel implementation of sockets that provides an interface to userspace.",
+    "object_description": "An entity with two main types (datagram and stream) whose kernel implementation consists of struct socket and struct sock.",
+    "description": "",
+    "perspective": "Pre-routing and lookup preparation",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.27460312843322754
+  },
+  {
+    "subject": "tail",
+    "predicate": "has_type",
+    "object": "sk_buff_data_t",
+    "subject_id": "tail",
+    "object_id": "sk_buff_data_t",
+    "subject_description": "A field of type sk_buff_data_t declared in include/linux/skbuff.h.",
+    "object_description": "A data type used for tail, end, transport_header, network_header, and mac_header.",
+    "description": "",
+    "perspective": "Initial stack processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.2698320746421814
+  },
+  {
+    "subject": "sk_buff",
+    "predicate": "is_defined_in",
+    "object": "include/linux/skbuff.h",
+    "subject_id": "sk_buff",
+    "object_id": "include_linux_skbuff_h",
+    "subject_description": "A packet structure in the Linux Kernel Networking stack that has a dev member and an associated sock object when transmitted.",
+    "object_description": "The header file where the structure fields and types are declared.",
+    "description": "",
+    "perspective": "Initial stack processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.26593613624572754
+  },
+  {
+    "subject": "sk_buff",
+    "predicate": "stands_for",
+    "object": "socket buffer",
+    "subject_id": "sk_buff",
+    "object_id": "socket_buffer",
+    "subject_description": "A packet structure in the Linux Kernel Networking stack that has a dev member and an associated sock object when transmitted.",
+    "object_description": "The term for which SKB stands, referring to the sk_buff structure.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.2643611431121826
+  },
+  {
+    "subject": "locking and synchronization",
+    "predicate": "semantically_related_to",
+    "object": "kernel",
+    "subject_id": "locking_and_synchronization",
+    "object_id": "kernel",
+    "subject_description": "A topic not directly related to networking that may be encountered while reading kernel networking code.",
+    "object_description": "The core system component that engages in bidirectional communication with userspace via netlink sockets.",
+    "description": "The core system component that engages in bidirectional communication with userspace via netlink sockets. A topic not directly related to networking that may be encountered while reading kernel networking code.",
+    "perspective": "Driver level reception",
+    "edge_type": "semantic_bridge",
+    "source_ids": [],
+    "score": 0.2615535259246826
+  },
+  {
+    "subject": "Mesh network",
+    "predicate": "uses",
+    "object": "HWMP",
+    "subject_id": "mesh_network",
+    "object_id": "hwmp",
+    "subject_description": "A special topology supported by the wireless subsystem that uses HWMP.",
+    "object_description": "Hybrid Wireless Mesh Protocol, a Layer 2 routing protocol for wireless mesh networks that deals with MAC addresses.",
+    "description": "",
+    "perspective": "Driver level reception",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.2448965311050415
+  },
+  {
+    "subject": "block acknowledgment mechanism",
+    "predicate": "is_feature_of",
+    "object": "wireless subsystem",
+    "subject_id": "block_acknowledgment_mechanism",
+    "object_id": "wireless_subsystem",
+    "subject_description": "A feature of the wireless subsystem in IEEE 802.11n.",
+    "object_description": "Linux subsystem for IEEE 802.11 with its own tree and mailing list, supporting power save mode and special topologies such as mesh.",
+    "description": "",
+    "perspective": "Driver level reception",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.24283570051193237
+  },
+  {
+    "subject": "socket buffer",
+    "predicate": "is_same_as",
+    "object": "sk_buff",
+    "subject_id": "socket_buffer",
+    "object_id": "sk_buff",
+    "subject_description": "The term for which SKB stands, referring to the sk_buff structure.",
+    "object_description": "A packet structure in the Linux Kernel Networking stack that has a dev member and an associated sock object when transmitted.",
+    "description": "",
+    "perspective": "Across all",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.2235182523727417
+  },
+  {
+    "subject": "mac_header",
+    "predicate": "declared_in",
+    "object": "include/linux/skbuff.h",
+    "subject_id": "mac_header",
+    "object_id": "include_linux_skbuff_h",
+    "subject_description": "A field of type sk_buff_data_t declared in include/linux/skbuff.h.",
+    "object_description": "The header file where the structure fields and types are declared.",
+    "description": "",
+    "perspective": "Initial stack processing",
+    "edge_type": "original",
+    "source_ids": [
+      "d6"
+    ],
+    "score": 0.2073439061641693
+  },
+  {
+    "subject": "wireless subsystem",
+    "predicate": "supports",
+    "object": "Mesh network",
+    "subject_id": "wireless_subsystem",
+    "object_id": "mesh_network",
+    "subject_description": "Linux subsystem for IEEE 802.11 with its own tree and mailing list, supporting power save mode and special topologies such as mesh.",
+    "object_description": "A special topology supported by the wireless subsystem that uses HWMP.",
+    "description": "",
+    "perspective": "Driver level reception",
+    "edge_type": "original",
+    "source_ids": [
+      "d8"
+    ],
+    "score": 0.16438964009284973
   }
 ]

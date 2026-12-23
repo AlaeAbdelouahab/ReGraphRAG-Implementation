@@ -1,17 +1,22 @@
 {
-  "Netfilter Verdict Codes and Execution Flow": [
-    "What are the standard return verdicts of a Linux Netfilter hook callback and their effects?",
-    "How does returning NF_QUEUE or NF_STOLEN from a Netfilter callback alter packet traversal?",
-    "What occurs within the kernel networking stack when a Netfilter hook returns NF_DROP?"
+  "Hook registration and priority": [
+    "How are netfilter hook callbacks registered in the Linux kernel?",
+    "What determines the execution order of multiple hooks at the same hook point?",
+    "How do hook priorities affect packet processing sequence? "
   ],
-  "Hook Locations and Routing Pipeline Interaction": [
-    "Which Netfilter hook points process an incoming packet from ingress to local delivery?",
-    "How does a hook callback executed at NF_INET_PRE_ROUTING influence IP routing decisions?",
-    "How does Netfilter callback priority determine the order of packet traversal through registered hooks?"
+  "Verdict outcomes and control flow": [
+    "What are the possible return values of a netfilter hook callback?",
+    "How does an NF_DROP verdict halt packet traversal?",
+    "How does an NF_QUEUE verdict divert a packet to user space?"
   ],
-  "Packet Manipulation and Metadata Modification": [
-    "How do sk_buff header modifications inside a Netfilter callback change downstream packet handling?",
-    "How does altering skb mark or nfmark in a Netfilter callback affect policy routing?",
-    "How can a Netfilter hook callback associate connection tracking states with a received packet?"
+  "Stateful inspection and connection tracking": [
+    "How do netfilter hooks interact with the conntrack subsystem?",
+    "How does packet traversal change for established versus new connections?",
+    "Where are state tracking hooks placed in the packet path?"
+  ],
+  "Network stack integration": [
+    "At which precise points in the IP stack are netfilter hooks invoked?",
+    "How does a callback modify packet contents during traversal?",
+    "What happens to a packet after all hooks at a specific traversal point return NF_ACCEPT?"
   ]
 }

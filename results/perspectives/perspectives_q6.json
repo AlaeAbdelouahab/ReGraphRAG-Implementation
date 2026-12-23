@@ -1,15 +1,22 @@
 {
-  "Packet Entry Points and Initial Handlers": [
-    "What is the function and role of ip_rcv in the Linux kernel for IPv4 packets?",
-    "What is the function and role of ipv6_rcv in the Linux kernel for IPv6 packets?",
-    "How does the netfilter hook framework intercept packets initially in ip_rcv versus ipv6_rcv?"
+  "Entry points and netfilter hooks": [
+    "How does ip_rcv register with the network subsystem?",
+    "How does ipv6_rcv handle incoming IPv6 packets differently at registration?",
+    "What are the early Netfilter hooks for IPv4 versus IPv6?"
   ],
-  "Layer 3 Header Processing and Validation": [
-    "How does the Linux kernel validate checksums and header lengths for IPv4 versus IPv6 packets?",
-    "How are IPv4 options handled during early packet reception compared to IPv6 extension headers?"
+  "Packet validation and checksums": [
+    "How does IPv4 validate packet integrity and checksums in ip_rcv?",
+    "How does IPv6 handle checksum validation in ipv6_rcv?",
+    "What header length and version checks are performed on IPv4 versus IPv6 packets?"
   ],
-  "Routing Lookup Mechanism": [
-    "How does ip_route_input_noref perform routing lookup for IPv4 packets in the Linux kernel?",
-    "How does ip6_route_input perform routing lookup for IPv6 packets in the Linux kernel?"
+  "Addressing and extension headers": [
+    "How are IPv4 options handled before routing?",
+    "How does the Linux kernel process IPv6 extension headers during reception?",
+    "How are link-layer and network-layer addresses prepared for lookup in both protocols?"
+  ],
+  "Routing decision integration": [
+    "How does ip_rcv hand off a packet to the IPv4 routing subsystem?",
+    "How does ipv6_rcv invoke the IPv6 routing lookup functions?",
+    "What are the structural differences between IPv4 and IPv6 route cache lookups in the kernel?"
   ]
 }

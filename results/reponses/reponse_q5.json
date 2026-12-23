@@ -1,12 +1,7 @@
 {
+  "question_id": "q5",
   "question": "How do ICMP, neighbor discovery and multicast differ between IPv4 and IPv6?",
-  "answer": "ICMP is implemented in both IPv4 and IPv6 [d2]. For neighbor discovery, IPv4 uses ARP [d3], whereas IPv6 uses ICMP for Neighbour Discovery [d7] (also referred to as NDISC [d3]), along with DAD [d3]. For multicast membership, IPv4 uses IGMP [d5], whereas IPv6 deals with Mld [d7] and uses ICMP in IPv6 for MLD [d7].",
-  "sources_used": [
-    "d2",
-    "d3",
-    "d5",
-    "d7",
-    "d8"
-  ],
-  "missing": []
+  "mode": "complet",
+  "n_triplets": 112,
+  "answer": "Based on the provided Perspective-wise Knowledge Graph, the differences between IPv4 and IPv6 concerning ICMP, neighbor discovery, and multicast are detailed below across multiple perspectives:\n\n### 1. ICMP Architecture and Functions\n* **IPv4:** Implements ICMP to send network layer error and control messages (such as the ICMPv4 \"Time Exceeded\" message with the \"TTL Count Exceeded\" code when a packet's TTL reaches zero). \n* **IPv6:** Also implements ICMP (ICMPv6), but expands its role significantly beyond basic error reporting. According to the *Neighbor Discovery and Address Resolution* and *Across all* perspectives, ICMP in IPv6 is directly utilized for core network functions such as Neighbour Discovery (ND) and Multicast Listener Discovery (MLD).\n\n### 2. Neighbor Discovery and Address Resolution\n* **IPv4:** Relies on the Address Resolution Protocol (ARP) to find a neighbor's MAC address from an IP address, which depends on sending **broadcast requests** to all hosts on the local network.\n* **IPv6:** Replaces ARP with Neighbour Discovery (NDISC). NDISC relies on sending **ICMPv6 requests** (which are classified as multicast packets) to handle Neighbor Discovery, and also utilizes mechanisms like Duplicate Address Detection (DAD) to ensure an address is not already in use.\n\n### 3. Multicast and Group Management\n* **IPv4:** Multicast membership (hosts joining and leaving groups) is handled by the Internet Group Management Protocol (IGMP), working in conjunction with multicast routing and userspace daemons (like `mrouted` or `pimd`) to forward multicast traffic.\n* **IPv6:** Multicast listener management is handled by Multicast Listener Discovery (MLD), a protocol that utilizes ICMP and is integrated into the IPv6 subsystem. Furthermore, IPv6 natively integrates multicast into its infrastructure, with NDISC protocols depending specifically on ICMPv6 multicast requests.\n\n---\n*Limitation Note:* The provided knowledge graph does not contain detailed procedural steps for all internal state transitions of MLD or NDISC beyond their protocol definitions and associations with ICMPv6."
 }
